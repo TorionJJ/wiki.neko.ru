@@ -662,35 +662,41 @@ body.edit-mode .dup-card-btn { display: block; }
 .login-btn-cancel { background: var(--bg-input, #12161c); color: inherit; }
 .login-btn-submit { background: var(--accent-blue, #3b82f6); color: #fff; }
 
-/* ===== Поиск в шапке — красивый и на всю ширину ===== */
+/* ===== Поиск в шапке ===== */
 .header-search {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
-  margin: 0 24px;
+  margin: 0 16px 0 32px;        /* смещаем блок чуть правее от названия */
 }
 .header-search .main-search-box {
+  position: relative;           /* якорь для лупы внутри поля */
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: 100% !important;
-  max-width: 720px !important;
+  width: 100%;
+  max-width: 1080px;            /* было 720 — расширение примерно на 50% */
   margin: 0 !important;
   padding: 0 !important;
 }
 .header-search .search-icon {
-  font-size: 16px;
-  opacity: .8;
+  position: absolute;
+  left: 14px;                   /* лупа живёт внутри капсулы */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  opacity: .7;
+  pointer-events: none;         /* клик проходит мимо иконки прямо в поле */
+  z-index: 1;
 }
 .header-search input {
   flex: 1;
   width: 100% !important;
   max-width: none !important;
   box-sizing: border-box;
-  padding: 10px 16px;
+  padding: 10px 16px 10px 42px; /* слева место под лупу */
   border: 1px solid rgba(255,255,255,.18);
-  border-radius: 22px;                 /* капсула */
-  background: rgba(255,255,255,.08);   /* полупрозрачное стекло на тёмной шапке */
+  border-radius: 22px;
+  background: rgba(255,255,255,.08);
   color: #fff;
   font-size: 14px;
   outline: none;
@@ -703,12 +709,12 @@ body.edit-mode .dup-card-btn { display: block; }
   box-shadow: 0 0 0 3px rgba(59,130,246,.25);
 }
 
-/* ===== Вкладки: в самом верху, прижаты к шапке (60px), не пропадают ===== */
+/* ===== Вкладки: в самом верху, прилипают под шапкой ===== */
 .widget-panel {
   position: sticky;
-  top: 60px;                  /* высота top-header */
+  top: 60px;                    /* высота top-header */
   z-index: 400;
-  margin: -1px 0 16px !important;   /* -1px гасит возможную волосяную щель */
+  margin: -1px 0 16px !important;
   padding: 0 !important;
   background: #fff;
   border-radius: 0 !important;
@@ -719,8 +725,10 @@ body.edit-mode .dup-card-btn { display: block; }
   border-radius: 0 !important;
   margin: 0 !important;
 }
-/* вкладки — первая полоса контента: баннер и карточки идут ниже */
-.content-wrapper > .widget-panel:first-child { margin-top: 0 !important; }
+/* выжигаем пустую полосу над вкладками */
+.main-content   { margin-top: 0 !important; padding-top: 0 !important; }
+.content-wrapper{ margin-top: 0 !important; padding-top: 0 !important; }
+
 
 /* ===== Адаптив ===== */
 @media (max-width: 900px) {
