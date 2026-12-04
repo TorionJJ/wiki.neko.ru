@@ -23,6 +23,15 @@ async function saveToGitHub() {
     const clonePanel = clone.querySelector('#btnPanelSave');
     if (clonePanel) clonePanel.disabled = false;
 
+    // В копии — исходное состояние: видна только кнопка «Вход»
+    const cloneLogin = clone.querySelector('#loginBtn');
+    if (cloneLogin) cloneLogin.style.display = '';
+    cloneSave.style.display = 'none';
+    const cloneEdit = clone.querySelector('#adminEditBtn');
+    if (cloneEdit) cloneEdit.style.display = 'none';
+    const cloneLogout = clone.querySelector('#logoutBtn');
+    if (cloneLogout) cloneLogout.style.display = 'none';
+
     // Снимаем редактируемость только с контента страницы
     clone.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
     // А редактор внутри модалки оставляем живым
@@ -41,16 +50,6 @@ async function saveToGitHub() {
 
     // 2. Только теперь переключаем кнопку на живой странице
     btn.disabled = true;
-    
-    // В копии всегда исходное состояние: только «Вход»
-    const cloneLogin = clone.querySelector('#loginBtn');
-    if (cloneLogin) cloneLogin.style.display = '';
-    const cloneSave = clone.querySelector('#headerSaveBtn');
-    if (cloneSave) cloneSave.style.display = 'none';
-    const cloneEdit = clone.querySelector('#adminEditBtn');
-    if (cloneEdit) cloneEdit.style.display = 'none';
-    const cloneLogout = clone.querySelector('#logoutBtn');
-    if (cloneLogout) cloneLogout.style.display = 'none';
     btn.innerHTML = '⏳ <span class="edit-text">Сохранение…</span>';
 
     // 3. Отправляем в облачную функцию
