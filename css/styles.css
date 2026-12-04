@@ -661,3 +661,56 @@ body.edit-mode .dup-card-btn { display: block; }
 }
 .login-btn-cancel { background: var(--bg-input, #12161c); color: inherit; }
 .login-btn-submit { background: var(--accent-blue, #3b82f6); color: #fff; }
+
+/* ===== Поиск в шапке ===== */
+.header-search {
+  flex: 1;
+  margin: 0 20px;
+  max-width: 760px;
+  min-width: 120px;
+}
+.header-search .main-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.header-search input {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 16px;
+  border: 1px solid var(--border, #333a45);
+  border-radius: 10px;
+  background: var(--bg-input, #12161c);
+  color: var(--text-main, #e6e9ee);
+  font-size: 14px;
+  outline: none;
+}
+.header-search input:focus { border-color: var(--accent-blue, #3b82f6); }
+
+/* ===== Вкладки: на всю ширину, прилипают под шапкой ===== */
+.widget-panel {
+  position: sticky;
+  top: 0;
+  z-index: 400;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 900px) {
+  .header { flex-wrap: wrap; }
+  .header-search {
+    order: 3;              /* поиск уходит на вторую строку шапки */
+    flex-basis: 100%;
+    margin: 8px 12px;
+    max-width: none;
+  }
+  .widget-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+}
+
