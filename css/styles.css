@@ -662,55 +662,60 @@ body.edit-mode .dup-card-btn { display: block; }
 .login-btn-cancel { background: var(--bg-input, #12161c); color: inherit; }
 .login-btn-submit { background: var(--accent-blue, #3b82f6); color: #fff; }
 
-/* ===== Поиск в шапке ===== */
+/* ===== Поиск в шапке — на всю ширину ===== */
 .header-search {
-  flex: 1;
-  margin: 0 20px;
-  max-width: 760px;
-  min-width: 120px;
+  flex: 1 1 auto;
+  width: 100%;
+  margin: 0 24px;
 }
 .header-search .main-search-box {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 .header-search input {
   flex: 1;
-  width: 100%;
+  width: 100% !important;
+  max-width: none !important;
   box-sizing: border-box;
-  padding: 9px 16px;
-  border: 1px solid var(--border, #333a45);
-  border-radius: 10px;
-  background: var(--bg-input, #12161c);
-  color: var(--text-main, #e6e9ee);
-  font-size: 14px;
-  outline: none;
 }
-.header-search input:focus { border-color: var(--accent-blue, #3b82f6); }
 
-/* ===== Вкладки: на всю ширину, прилипают под шапкой ===== */
+/* ===== Вкладки: прижаты к шапке (60px), не пропадают при скролле ===== */
 .widget-panel {
   position: sticky;
-  top: 0;
+  top: 60px;               /* высота top-header */
   z-index: 400;
+  margin: 0 !important;
+  padding: 0 !important;
   background: #fff;
   box-shadow: 0 2px 8px rgba(0,0,0,.08);
 }
+.widget-panel .widget-tabs {
+  width: 100%;
+  border-radius: 0 !important;
+  margin: 0;
+}
+
+/* убираем пробел между шапкой и панелью вкладок */
+.main-content { padding-top: 0 !important; }
+.content-wrapper { padding-top: 0 !important; margin-top: 0 !important; }
+.widget-panel { margin-bottom: 20px; }
 
 /* ===== Адаптив ===== */
 @media (max-width: 900px) {
-  .header { flex-wrap: wrap; }
+  .top-header { flex-wrap: wrap; }
   .header-search {
     order: 3;              /* поиск уходит на вторую строку шапки */
     flex-basis: 100%;
     margin: 8px 12px;
     max-width: none;
   }
+  /* при переносе поиска на вторую строку шапка становится выше — панель съезжает вниз */
+  .widget-panel { top: 108px; }
   .widget-tabs {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    white-space: nowrap;
-  }
-}
+    overflow-x:
 
