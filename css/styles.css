@@ -662,60 +662,79 @@ body.edit-mode .dup-card-btn { display: block; }
 .login-btn-cancel { background: var(--bg-input, #12161c); color: inherit; }
 .login-btn-submit { background: var(--accent-blue, #3b82f6); color: #fff; }
 
-/* ===== Поиск в шапке — на всю ширину ===== */
+/* ===== Поиск в шапке — красивый и на всю ширину ===== */
 .header-search {
   flex: 1 1 auto;
-  width: 100%;
+  display: flex;
+  align-items: center;
   margin: 0 24px;
 }
 .header-search .main-search-box {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   width: 100% !important;
-  max-width: none !important;
+  max-width: 720px !important;
   margin: 0 !important;
   padding: 0 !important;
+}
+.header-search .search-icon {
+  font-size: 16px;
+  opacity: .8;
 }
 .header-search input {
   flex: 1;
   width: 100% !important;
   max-width: none !important;
   box-sizing: border-box;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 22px;                 /* капсула */
+  background: rgba(255,255,255,.08);   /* полупрозрачное стекло на тёмной шапке */
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+.header-search input::placeholder { color: rgba(255,255,255,.55); }
+.header-search input:focus {
+  background: rgba(255,255,255,.14);
+  border-color: var(--accent-blue, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.25);
 }
 
-/* ===== Вкладки: прижаты к шапке (60px), не пропадают при скролле ===== */
+/* ===== Вкладки: в самом верху, прижаты к шапке (60px), не пропадают ===== */
 .widget-panel {
   position: sticky;
-  top: 60px;               /* высота top-header */
+  top: 60px;                  /* высота top-header */
   z-index: 400;
-  margin: 0 !important;
+  margin: -1px 0 16px !important;   /* -1px гасит возможную волосяную щель */
   padding: 0 !important;
   background: #fff;
+  border-radius: 0 !important;
   box-shadow: 0 2px 8px rgba(0,0,0,.08);
 }
 .widget-panel .widget-tabs {
   width: 100%;
   border-radius: 0 !important;
-  margin: 0;
+  margin: 0 !important;
 }
-
-/* убираем пробел между шапкой и панелью вкладок */
-.main-content { padding-top: 0 !important; }
-.content-wrapper { padding-top: 0 !important; margin-top: 0 !important; }
-.widget-panel { margin-bottom: 20px; }
+/* вкладки — первая полоса контента: баннер и карточки идут ниже */
+.content-wrapper > .widget-panel:first-child { margin-top: 0 !important; }
 
 /* ===== Адаптив ===== */
 @media (max-width: 900px) {
   .top-header { flex-wrap: wrap; }
   .header-search {
-    order: 3;              /* поиск уходит на вторую строку шапки */
+    order: 3;
     flex-basis: 100%;
-    margin: 8px 12px;
-    max-width: none;
+    margin: 8px 12px 10px;
   }
-  /* при переносе поиска на вторую строку шапка становится выше — панель съезжает вниз */
-  .widget-panel { top: 108px; }
+  .widget-panel { top: 108px; }   /* поправить после замера, см. ниже */
   .widget-tabs {
-    overflow-x:
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+}
 
