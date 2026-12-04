@@ -618,3 +618,46 @@ body.edit-mode .dup-card-btn { display: block; }
   .logo .icon { width: 26px; height: 26px; font-size: 15px; }
   .page-tabs { max-width: 30vw; }
 }
+
+/* ===== Модалка входа ===== */
+.login-box {
+  background: var(--bg-card, #1e2229);
+  color: var(--text-main, #e6e9ee);
+  border: 1px solid var(--border, #333a45);
+  border-radius: 14px;
+  padding: 28px 32px;
+  width: 320px;
+  max-width: 90vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  text-align: center;
+}
+.login-box h3 { margin: 0 0 18px; font-size: 18px; }
+.login-box input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border, #333a45);
+  border-radius: 8px;
+  background: var(--bg-input, #12161c);
+  color: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.login-box input:focus { border-color: var(--accent-blue, #3b82f6); }
+.login-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.login-actions button {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.login-btn-cancel { background: var(--bg-input, #12161c); color: inherit; }
+.login-btn-submit { background: var(--accent-blue, #3b82f6); color: #fff; }
