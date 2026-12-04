@@ -14,11 +14,11 @@
 <body class="theme-combo">
 
 <header class="top-header">
-  <div style="display:flex; align-items:center; gap:15px;">
+  <div style="display:flex; align-items:center; gap:15px; flex:1;">
     <button class="mobile-menu-btn" id="mobileMenuBtn" title="Меню">☰</button>
     <div class="logo"><div class="icon">Б</div>База знаний</div>
 	  <div class="header-search">
-  <span class="search-icon">🔍</span>
+  <span class="search-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64d0e9" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.6" y1="15.6" x2="21" y2="21"/></svg></span>
   <input type="text" id="mainSearchInput" placeholder="Фильтр + поиск по базе знаний">
 	</div>
 
@@ -29,11 +29,11 @@
       <button class="page-tab" data-page="podbor">🔧 Подбор ГП</button>
       <button class="page-tab" data-page="info">📋 Информация ГО</button>
     </div>
-    <button class="header-edit-btn" id="loginBtn" style="background: var(--accent-blue); color: rgb(255, 255, 255);" title="Вход для администратора">🔑 Вход</button>
     <button class="header-edit-btn" id="headerSaveBtn" style="background: var(--accent-blue); color: rgb(255, 255, 255); display: none;" title="Сохранить изменения">💾 Сохранить</button>
     <button class="header-edit-btn" id="adminEditBtn" title="Режим редактирования" style="display: none;">✏️ <span class="edit-text">Редактировать</span></button>
-    <button class="header-edit-btn" id="logoutBtn" title="Выйти" style="display: none;">🚪 Выйти</button>
     <button class="header-theme-btn" id="headerThemeBtn" title="Настроить цвет сайта">🎨</button>
+    <button class="header-edit-btn" id="loginBtn" title="Вход для администратора">🔑 Вход</button>
+    <button class="header-edit-btn" id="logoutBtn" title="Выйти" style="display: none;">🚪 Выйти</button>
   </div>
 </header>
 
@@ -698,16 +698,27 @@
 
 <div id="loginModal" class="modal-overlay">
   <div class="login-box">
-    <h3>🔑 Вход для администратора</h3>
+    <h3>🔐 Вход для редактирования</h3>
     <input type="text" id="loginInput" placeholder="Логин" autocomplete="username">
-    <input type="password" id="passwordInput" placeholder="Пароль" autocomplete="current-password">
-        <div class="login-actions">
-      <button type="button" id="loginCancelBtn" class="login-btn-cancel">Отмена</button>
-      <button type="button" id="loginSubmitBtn" class="login-btn-submit">🔓 Войти</button>
+    <div class="login-pass-wrap">
+      <input type="password" id="passwordInput" placeholder="Пароль" autocomplete="current-password">
+      <button type="button" class="login-eye" id="loginEyeBtn" title="Показать пароль" onclick="togglePasswordVisibility()">👁️</button>
     </div>
+    <button type="button" id="loginSubmitBtn" class="login-btn-submit">Войти</button>
+    <button type="button" id="loginCancelBtn" class="login-btn-cancel">Отмена</button>
   </div>
 </div>
 
+<script>
+  /* Глазик: показать/скрыть пароль (локальная логика, js-файлы не меняем) */
+  function togglePasswordVisibility() {
+    var inp = document.getElementById('passwordInput');
+    var btn = document.getElementById('loginEyeBtn');
+    var show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    if (btn) btn.textContent = show ? '🙈' : '👁️';
+  }
+</script>
 
 <script src="js/data.js"></script>
 <script src="js/initial-data.js"></script>
