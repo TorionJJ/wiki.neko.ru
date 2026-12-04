@@ -694,13 +694,13 @@
 <div class="img-zoom-overlay" id="imgZoomOverlay"><img id="imgZoomImg" src="" alt=""></div>
 
 <div id="loginModal" class="modal-overlay">
-  <div class="ТОТ_КЛАСС_ЧТО_У_РАБОЧЕЙ_МОДАЛКИ_ВНУТРИ">
-    <h3>🔑 Вход</h3>
+  <div class="login-box">
+    <h3>🔑 Вход для администратора</h3>
     <input type="text" id="loginInput" placeholder="Логин" autocomplete="username">
     <input type="password" id="passwordInput" placeholder="Пароль" autocomplete="current-password">
-    <div class="ТОТ_КЛАСС_ЧТО_У_КНОПОК_ОТМЕНА_СОХРАНИТЬ">
-      <button type="button" class="cev-btn-cancel" onclick="closeModal('loginModal')">Отмена</button>
-      <button type="button" class="cev-btn-save" onclick="tryLogin()">🔓 Войти</button>
+    <div class="login-actions">
+      <button type="button" class="login-btn-cancel" onclick="closeModal('loginModal')">Отмена</button>
+      <button type="button" class="login-btn-submit" onclick="tryLogin()">🔓 Войти</button>
     </div>
   </div>
 </div>
