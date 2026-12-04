@@ -714,7 +714,7 @@ body.edit-mode .dup-card-btn { display: block; }
   position: sticky;
   top: 60px;                    /* высота top-header */
   z-index: 400;
-  margin: -1px 0 16px !important;
+  margin-top: -60px !important;
   padding: 0 !important;
   background: #fff;
   border-radius: 0 !important;
