@@ -1936,15 +1936,21 @@ function downloadCurrentHTML() {
   }
   existingScript.textContent = JSON.stringify(data).replace(/<\//g, '<\\/');
   var html = '<!DOCTYPE html>\n' + clone.outerHTML;
-  var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'index.html';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(a.href);
-  showToast('✅ Файл скачан с вшитыми данными!');
+
+  fetch('https://functions.yandexcloud.net/d4e168tihi9m95q033j6', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ htmlContent: html })
+  })
+  .then(res => res.json())
+  .then(resp => {
+    if (resp.success) {
+      showToast('✅ Сохранено на GitHub!');
+    } else {
+      showToast('❌ Ошибка: ' + resp.error);
+    }
+  })
+  .catch(err => showToast('❌ Ошибка сети: ' + err.message));
 }
 
 /* =============== ХЕЛПЕРЫ РЕДАКТОРА =============== */
