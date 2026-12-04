@@ -71,7 +71,7 @@
         <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('sec-geberit', this)">🛒</span>
         <span contenteditable="false" data-edit-type="sidebar-title" data-sec-id="sec-geberit">Подбор товара</span>
         <button class="sec-del-btn" onclick="deleteSection(event, 'sec-geberit')" title="Удалить">✖</button></a></div>
-    <div class="sidebar-bottom-controls" id="sidebarBottomControls" style="display: flex;">
+    <div class="sidebar-bottom-controls" id="sidebarBottomControls" style="display: none;">
       <button class="btn-add-cat" onclick="addCategory()">+ Добавить категорию</button>
       <button class="btn-add-scenario" onclick="createScenarioFirst()">🎯 Добавить сценарий</button>
       <button class="btn-clear-all" onclick="clearAllCategories()">🗑️ Удалить все категории</button>
@@ -91,7 +91,7 @@
         </div>
       </div>
       <button class="add-banner-btn" onclick="addTopBanner()">+ Добавить верхний баннер</button>
-      <div class="top-banners-area" id="topBannersArea"><div class="banner-item banner-red" data-banner-id="b-sochi-prepay" draggable="true">
+      <div class="top-banners-area" id="topBannersArea"><div class="banner-item banner-red" data-banner-id="b-sochi-prepay" draggable="false">
     <span class="banner-icon">⚠️</span>
     <span class="banner-text">Город Сочи, улица Урожайная (по всей улице);
 Город Сочи, Адлерский район, село Веселое (по всей территории села):
@@ -116,7 +116,7 @@
           <button onclick="deleteSection(event, 'sec-1796130089388')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
         </div>
       </div>
-      <div class="section-flow" id="flow-sec-1796130089388"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row"><div class="card-item size-M card-has-table" data-id="c-1796132409821" data-sec-id="sec-1796130089388" data-type="card" draggable="true">
+      <div class="section-flow" id="flow-sec-1796130089388"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row"><div class="card-item size-M card-has-table" data-id="c-1796132409821" data-sec-id="sec-1796130089388" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -136,7 +136,7 @@
         <button onclick="event.stopPropagation(); openCardEditor('sec-1796130089388','c-1796132409821')">✏️ Изменить</button>
         <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-1796130089388','c-1796132409821')">🗑️</button>
       </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-M card-has-table" data-id="c-1796132873724" data-sec-id="sec-1796130089388" data-type="card" draggable="true">
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-M card-has-table" data-id="c-1796132873724" data-sec-id="sec-1796130089388" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -156,7 +156,7 @@
         <button onclick="event.stopPropagation(); openCardEditor('sec-1796130089388','c-1796132873724')">✏️ Изменить</button>
         <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-1796130089388','c-1796132873724')">🗑️</button>
       </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-Full card-has-table" data-id="c-1796198682018-396" data-sec-id="sec-1796130089388" data-type="card" draggable="true">
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-Full card-has-table" data-id="c-1796198682018-396" data-sec-id="sec-1796130089388" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -190,7 +190,7 @@
           <button onclick="deleteSection(event, 'sec-scripts')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
         </div>
       </div>
-      <div class="section-flow" id="flow-sec-scripts"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row"><div class="card-item size-S" data-id="c1" data-sec-id="sec-scripts" data-type="card" draggable="true">
+      <div class="section-flow" id="flow-sec-scripts"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row"><div class="card-item size-S" data-id="c1" data-sec-id="sec-scripts" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -210,7 +210,7 @@
         <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c1')">✏️ Изменить</button>
         <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c1')">🗑️</button>
       </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S" data-id="c-1795899199161" data-sec-id="sec-scripts" data-type="card" draggable="true">
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S" data-id="c-1795899199161" data-sec-id="sec-scripts" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -230,7 +230,7 @@
         <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c-1795899199161')">✏️ Изменить</button>
         <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c-1795899199161')">🗑️</button>
       </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S" data-id="c-1795899649792" data-sec-id="sec-scripts" data-type="card" draggable="true">
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S" data-id="c-1795899649792" data-sec-id="sec-scripts" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -250,7 +250,7 @@
         <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c-1795899649792')">✏️ Изменить</button>
         <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c-1795899649792')">🗑️</button>
       </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S" data-id="c-1795899778060" data-sec-id="sec-scripts" data-type="card" draggable="true">
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S" data-id="c-1795899778060" data-sec-id="sec-scripts" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -270,7 +270,7 @@
         <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c-1795899778060')">✏️ Изменить</button>
         <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c-1795899778060')">🗑️</button>
       </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S" data-id="c-1795900708092" data-sec-id="sec-scripts" data-type="card" draggable="true">
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S" data-id="c-1795900708092" data-sec-id="sec-scripts" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -290,7 +290,7 @@
         <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c-1795900708092')">✏️ Изменить</button>
         <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c-1795900708092')">🗑️</button>
       </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S" data-id="c-1795900890427" data-sec-id="sec-scripts" data-type="card" draggable="true">
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S" data-id="c-1795900890427" data-sec-id="sec-scripts" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -324,7 +324,7 @@
           <button onclick="deleteSection(event, 'sec-regions')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
         </div>
       </div>
-      <div class="section-flow" id="flow-sec-regions"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row"><div class="card-item size-M" data-id="c-stub-delivery" data-sec-id="sec-regions" data-type="card" draggable="true">
+      <div class="section-flow" id="flow-sec-regions"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row"><div class="card-item size-M" data-id="c-stub-delivery" data-sec-id="sec-regions" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -344,7 +344,7 @@
         <button onclick="event.stopPropagation(); openCardEditor('sec-regions','c-stub-delivery')">✏️ Изменить</button>
         <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-regions','c-stub-delivery')">🗑️</button>
       </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-M" data-id="c-stub-delivery-2" data-sec-id="sec-regions" data-type="card" draggable="true">
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-M" data-id="c-stub-delivery-2" data-sec-id="sec-regions" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -378,7 +378,7 @@
           <button onclick="deleteSection(event, 'sec-geberit')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
         </div>
       </div>
-      <div class="section-flow" id="flow-sec-geberit"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row"><div class="card-item size-M" data-id="c-stub-products" data-sec-id="sec-geberit" data-type="card" draggable="true">
+      <div class="section-flow" id="flow-sec-geberit"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row"><div class="card-item size-M" data-id="c-stub-products" data-sec-id="sec-geberit" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
@@ -424,7 +424,7 @@
   <div class="side-panel-body" id="panelBody"></div>
 </div>
 
-<aside class="admin-panel open" id="adminPanel">
+<aside class="admin-panel" id="adminPanel">
   <div class="admin-panel-header">
     <h3>🛠️ Панель редактирования</h3>
     <button class="btn-close-panel" id="closeAdminPanelBtn" title="Скрыть панель">×</button>
@@ -665,7 +665,7 @@
 </div>
 
 <div class="emoji-picker-panel" id="emojiPickerPanel" style="top: 616.767px; left: 852.117px;"><button type="button">😀</button><button type="button">😃</button><button type="button">😄</button><button type="button">😁</button><button type="button">😆</button><button type="button">😅</button><button type="button">😂</button><button type="button">🤣</button><button type="button">😊</button><button type="button">😇</button><button type="button">🙂</button><button type="button">🙃</button><button type="button">😉</button><button type="button">😌</button><button type="button">😍</button><button type="button">🥰</button><button type="button">😘</button><button type="button">😗</button><button type="button">😙</button><button type="button">😚</button><button type="button">😋</button><button type="button">😛</button><button type="button">😝</button><button type="button">😜</button><button type="button">🤪</button><button type="button">🤨</button><button type="button">🧐</button><button type="button">🤓</button><button type="button">😎</button><button type="button">🤩</button><button type="button">🥳</button><button type="button">😏</button><button type="button">😒</button><button type="button">😞</button><button type="button">😔</button><button type="button">😟</button><button type="button">😕</button><button type="button">🙁</button><button type="button">☹️</button><button type="button">😣</button><button type="button">😖</button><button type="button">😫</button><button type="button">😩</button><button type="button">🥺</button><button type="button">😢</button><button type="button">😭</button><button type="button">😤</button><button type="button">😠</button><button type="button">😡</button><button type="button">🤬</button><button type="button">🤯</button><button type="button">😳</button><button type="button">🥵</button><button type="button">🥶</button><button type="button">😱</button><button type="button">😨</button><button type="button">😰</button><button type="button">😥</button><button type="button">😓</button><button type="button">🤗</button><button type="button">🤔</button><button type="button">🤭</button><button type="button">🤫</button><button type="button">🤥</button><button type="button">😶</button><button type="button">😐</button><button type="button">😑</button><button type="button">😬</button><button type="button">🙄</button><button type="button">😯</button><button type="button">😦</button><button type="button">😧</button><button type="button">😮</button><button type="button">😲</button><button type="button">🥱</button><button type="button">😴</button><button type="button">🤤</button><button type="button">😪</button><button type="button">😵</button><button type="button">🤐</button><button type="button">🥴</button><button type="button">🤢</button><button type="button">🤮</button><button type="button">🤧</button><button type="button">😷</button><button type="button">🤒</button><button type="button">🤕</button><button type="button">🤑</button><button type="button">🤠</button><button type="button">😈</button><button type="button">👿</button><button type="button">👹</button><button type="button">👺</button><button type="button">🤡</button><button type="button">💩</button><button type="button">👻</button><button type="button">💀</button><button type="button">☠️</button><button type="button">👽</button><button type="button">👾</button><button type="button">🤖</button><button type="button">🎃</button><button type="button">😺</button><button type="button">😸</button><button type="button">😹</button><button type="button">😻</button><button type="button">😼</button><button type="button">😽</button><button type="button">🙀</button><button type="button">😿</button><button type="button">😾</button><button type="button">👋</button><button type="button">🤚</button><button type="button">🖐</button><button type="button">✋</button><button type="button">🖖</button><button type="button">👌</button><button type="button">🤏</button><button type="button">✌️</button><button type="button">🤞</button><button type="button">🤟</button><button type="button">🤘</button><button type="button">🤙</button><button type="button">👈</button><button type="button">👉</button><button type="button">👆</button><button type="button">🖕</button><button type="button">👇</button><button type="button">☝️</button><button type="button">👍</button><button type="button">👎</button><button type="button">✊</button><button type="button">👊</button><button type="button">🤛</button><button type="button">🤜</button><button type="button">👏</button><button type="button">🙌</button><button type="button">👐</button><button type="button">🤲</button><button type="button">🤝</button><button type="button">🙏</button><button type="button">✍️</button><button type="button">💅</button><button type="button">🤳</button><button type="button">💪</button><button type="button">🦾</button><button type="button">🦿</button><button type="button">🦵</button><button type="button">🦶</button><button type="button">👂</button><button type="button">🦻</button><button type="button">👃</button><button type="button">🧠</button><button type="button">🦷</button><button type="button">🦴</button><button type="button">👀</button><button type="button">👁</button><button type="button">👅</button><button type="button">👄</button><button type="button">💋</button><button type="button">🩸</button><button type="button">❤️</button><button type="button">🧡</button><button type="button">💛</button><button type="button">💚</button><button type="button">💙</button><button type="button">💜</button><button type="button">🖤</button><button type="button">🤍</button><button type="button">🤎</button><button type="button">💔</button><button type="button">❣️</button><button type="button">💕</button><button type="button">💞</button><button type="button">💓</button><button type="button">💗</button><button type="button">💖</button><button type="button">💘</button><button type="button">💝</button><button type="button">💟</button><button type="button">☮️</button><button type="button">✝️</button><button type="button">☪️</button><button type="button">🕉</button><button type="button">☸️</button><button type="button">✡️</button><button type="button">🔯</button><button type="button">🕎</button><button type="button">☯️</button><button type="button">☦️</button><button type="button">🛐</button><button type="button">⛎</button><button type="button">♈</button><button type="button">♉</button><button type="button">♊</button><button type="button">♋</button><button type="button">♌</button><button type="button">♍</button><button type="button">♎</button><button type="button">♏</button><button type="button">♐</button><button type="button">♑</button><button type="button">♒</button><button type="button">♓</button><button type="button">🆔</button><button type="button">⚛️</button><button type="button">🉑</button><button type="button">☢️</button><button type="button">☣️</button><button type="button">📴</button><button type="button">📳</button><button type="button">🈶</button><button type="button">🈚</button><button type="button">🈸</button><button type="button">🈺</button><button type="button">🈷️</button><button type="button">✴️</button><button type="button">🆚</button><button type="button">💮</button><button type="button">🉐</button><button type="button">㊙️</button><button type="button">㊗️</button><button type="button">🈴</button><button type="button">🈵</button><button type="button">🈹</button><button type="button">🈲</button><button type="button">🅰️</button><button type="button">🅱️</button><button type="button">🆎</button><button type="button">🆑</button><button type="button">🅾️</button><button type="button">🆘</button><button type="button">❌</button><button type="button">⭕</button><button type="button">🛑</button><button type="button">⛔</button><button type="button">📛</button><button type="button">🚫</button><button type="button">💯</button><button type="button">💢</button><button type="button">♨️</button><button type="button">🚷</button><button type="button">🚯</button><button type="button">🚳</button><button type="button">🚱</button><button type="button">🔞</button><button type="button">📵</button><button type="button">🚭</button><button type="button">❗</button><button type="button">❕</button><button type="button">❓</button><button type="button">❔</button><button type="button">‼️</button><button type="button">⁉️</button><button type="button">🔅</button><button type="button">🔆</button><button type="button">〽️</button><button type="button">⚠️</button><button type="button">🚸</button><button type="button">🔱</button><button type="button">⚜️</button><button type="button">🔰</button><button type="button">♻️</button><button type="button">✅</button><button type="button">🈯</button><button type="button">💹</button><button type="button">❇️</button><button type="button">✳️</button><button type="button">❎</button><button type="button">🌐</button><button type="button">💠</button><button type="button">Ⓜ️</button><button type="button">🌀</button><button type="button">💤</button><button type="button">🏧</button><button type="button">🚾</button><button type="button">♿</button><button type="button">🅿️</button><button type="button">🛗</button><button type="button">🈳</button><button type="button">🈂️</button><button type="button">🛂</button><button type="button">🛃</button><button type="button">🛄</button><button type="button">🛅</button><button type="button">🚹</button><button type="button">🚺</button><button type="button">🚼</button><button type="button">🚻</button><button type="button">🚮</button><button type="button">🎦</button><button type="button">📶</button><button type="button">🈁</button><button type="button">🔣</button><button type="button">ℹ️</button><button type="button">🔤</button><button type="button">🔡</button><button type="button">🔠</button><button type="button">🆖</button><button type="button">🆗</button><button type="button">🆙</button><button type="button">🆒</button><button type="button">🆕</button><button type="button">🆓</button><button type="button">0️⃣</button><button type="button">1️⃣</button><button type="button">2️⃣</button><button type="button">3️⃣</button><button type="button">4️⃣</button><button type="button">5️⃣</button><button type="button">6️⃣</button><button type="button">7️⃣</button><button type="button">8️⃣</button><button type="button">9️⃣</button><button type="button">🔟</button><button type="button">🔢</button><button type="button">#️⃣</button><button type="button">*️⃣</button><button type="button">⏏️</button><button type="button">▶️</button><button type="button">⏸</button><button type="button">⏯</button><button type="button">⏹</button><button type="button">⏺</button><button type="button">⏭</button><button type="button">⏮</button><button type="button">⏩</button><button type="button">⏪</button><button type="button">⏫</button><button type="button">⏬</button><button type="button">◀️</button><button type="button">🔼</button><button type="button">🔽</button><button type="button">➡️</button><button type="button">⬅️</button><button type="button">⬆️</button><button type="button">⬇️</button><button type="button">↗️</button><button type="button">↘️</button><button type="button">↙️</button><button type="button">↖️</button><button type="button">↕️</button><button type="button">↔️</button><button type="button">↩️</button><button type="button">↪️</button><button type="button">⤴️</button><button type="button">⤵️</button><button type="button">🔀</button><button type="button">🔁</button><button type="button">🔂</button><button type="button">🔄</button><button type="button">🔃</button><button type="button">🎵</button><button type="button">🎶</button><button type="button">➕</button><button type="button">➖</button><button type="button">➗</button><button type="button">✖️</button><button type="button">♾</button><button type="button">💲</button><button type="button">💱</button><button type="button">™️</button><button type="button">©️</button><button type="button">®️</button><button type="button">👁️‍🗨️</button><button type="button">🔚</button><button type="button">🔙</button><button type="button">🔛</button><button type="button">🔝</button><button type="button">🔜</button><button type="button">〰️</button><button type="button">➰</button><button type="button">➿</button><button type="button">✔️</button><button type="button">☑️</button><button type="button">🔘</button><button type="button">🔴</button><button type="button">🟠</button><button type="button">🟡</button><button type="button">🟢</button><button type="button">🔵</button><button type="button">🟣</button><button type="button">⚫</button><button type="button">⚪</button><button type="button">🟤</button><button type="button">🔺</button><button type="button">🔻</button><button type="button">🔸</button><button type="button">🔹</button><button type="button">🔶</button><button type="button">🔷</button><button type="button">🔳</button><button type="button">🔲</button><button type="button">▪️</button><button type="button">▫️</button><button type="button">◾</button><button type="button">◽</button><button type="button">◼️</button><button type="button">◻️</button><button type="button">🟥</button><button type="button">🟧</button><button type="button">🟨</button><button type="button">🟩</button><button type="button">🟦</button><button type="button">🟪</button><button type="button">⬛</button><button type="button">⬜</button><button type="button">🟫</button><button type="button">🔈</button><button type="button">🔇</button><button type="button">🔉</button><button type="button">🔊</button><button type="button">🔔</button><button type="button">🔕</button><button type="button">📣</button><button type="button">📢</button><button type="button">💬</button><button type="button">💭</button><button type="button">🗯</button><button type="button">♠️</button><button type="button">♣️</button><button type="button">♥️</button><button type="button">♦️</button><button type="button">🃏</button><button type="button">🎴</button><button type="button">🀄</button><button type="button">🕐</button><button type="button">🕑</button><button type="button">🕒</button><button type="button">🕓</button><button type="button">🕔</button><button type="button">🕕</button><button type="button">🕖</button><button type="button">🕗</button><button type="button">🕘</button><button type="button">🕙</button><button type="button">🕚</button><button type="button">🕛</button><button type="button">🕜</button><button type="button">🕝</button><button type="button">🕞</button><button type="button">🕟</button><button type="button">🕠</button><button type="button">🕡</button><button type="button">🕢</button><button type="button">🕣</button><button type="button">🕤</button><button type="button">🕥</button><button type="button">🕦</button><button type="button">🕧</button></div>
-<div class="toast show" id="toast">Сохранено</div>
+<div class="toast" id="toast">✅ Сохранено на GitHub!</div>
 <div class="img-zoom-overlay" id="imgZoomOverlay"><img id="imgZoomImg" src="" alt=""></div>
 
 <script src="js/data.js"></script>
