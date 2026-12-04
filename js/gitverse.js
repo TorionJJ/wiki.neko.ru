@@ -62,3 +62,54 @@ async function saveToGitHub() {
     btn.innerHTML = oldText;
   }
 }
+/* =============== АВТОРИЗАЦИЯ =============== */
+async function loginRequest(login, password) {
+  const res = await fetch(CLOUD_FN_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'login', login, password })
+  });
+  return res.json();
+}
+
+function isAuthed() { return sessionStorage.getItem('kb_auth') === '1'; }
+
+function applyAuthUI() {
+  const authed = isAuthed();
+  $('#loginBtn').style.display = authed ? 'none' : '';
+  $('#headerSaveBtn').style.display = authed ? '' : 'none';
+  $('#adminEditBtn').style.display = authed ? '' : 'none';
+  $('#logoutBtn').style.display = authed ? '' : 'none';
+}
+
+async function tryLogin() {
+  const login = $('#loginInput').value.trim();
+  const password = $('#passwordInput').value;
+  if (!login || !password) { showToast('Введите логин и пароль'); return; }
+  const btn = $('#loginSubmitBtn');
+  btn.disabled = true;
+  try {
+    const resp = await loginRequest(login, password);
+    if (resp.success) {
+      sessionStorage.setItem('kb_auth', '1');
+      closeModal('loginModal');
+      $('#passwordInput').value = '';
+      applyAuthUI();
+      showToast('✅ Вход выполнен');
+    } else {
+      showToast('❌ ' + (resp.error || 'Неверный логин или пароль'));
+    }
+  } catch (e) {
+    showToast('❌ Ошибка сети: ' + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('kb_auth');
+  if (editModeOn) exitEditMode();   // выходим из редактирования, если было включено
+  applyAuthUI();
+  showToast('Вы вышли из режима администратора');
+}
+
