@@ -60,7 +60,7 @@ async function saveToGitHub() {
     });
     const resp = await res.json();
     if (resp.success) {
-      showToast('✅ Сохранено на GitHub!');
+      showToast('✅ Сохранено!');
     } else {
       showToast('❌ Ошибка: ' + (resp.error || 'неизвестная'));
     }
