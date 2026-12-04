@@ -108,8 +108,8 @@ body.edit-mode .sidebar-bottom-controls { display: flex; }
 .mobile-menu-btn { display: none; background: none; border: none; color: inherit; font-size: 24px; cursor: pointer; }
 
 .widget-panel {
-  background: var(--card-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow);
-  margin: 0 -32px 20px; overflow: visible; transition: background 0.25s;  /* от края до края */
+  background: var(--card-bg); border-radius: 0; box-shadow: var(--shadow);
+  margin: 0 -32px 20px; overflow: visible; transition: background 0.25s;  /* от края до края, прямые углы */
   position: sticky; top: 0; z-index: 60; padding-top: 4px;
 }
 .widget-tabs {
@@ -625,19 +625,19 @@ body.edit-mode .dup-card-btn { display: block; }
   .page-tabs { max-width: 30vw; }
 }
 
-/* ===== Модалка входа: по дизайн-макету ===== */
+/* ===== Модалка входа: компактная карточка по центру, контент виден за полупрозрачной подложкой ===== */
 #loginModal.modal-overlay {
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(15, 23, 42, 0.55);
 }
 body.theme-dark #loginModal.modal-overlay {
-  background: rgba(43, 47, 54, 0.97);
+  background: rgba(0, 0, 0, 0.6);
 }
 .login-box {
-  background: transparent; color: var(--text-main);
-  border: none; border-radius: 12px; padding: 28px 32px;
-  width: 420px; max-width: 92vw; box-shadow: none; text-align: left;
+  background: #fff; color: #222;
+  border: none; border-radius: 16px; padding: 28px 28px 22px;
+  width: 360px; max-width: 92vw; box-shadow: 0 12px 40px rgba(0,0,0,0.3); text-align: left;
 }
-.login-box h3 { margin: 0 0 20px; font-size: 20px; text-align: center; color: var(--text-main); }
+.login-box h3 { margin: 0 0 18px; font-size: 19px; text-align: center; color: #222; }
 .login-box input {
   display: block; width: 100%; box-sizing: border-box; margin: 0 0 14px;
   padding: 13px 16px; border: 1.5px solid var(--accent-blue, #2fc6f6); border-radius: 10px;
@@ -671,6 +671,7 @@ body.theme-dark #loginModal.modal-overlay {
 
 /* ===== Поиск в шапке: как на макете — светлое поле, справа перед вкладками ===== */
 .header-search {
+  position: relative;  /* якорь для иконки лупы */
   flex: 0 1 280px;
   min-width: 180px;
   margin: 0 10px 0 auto;   /* прижимает поле к правому краю группы, к вкладкам */
