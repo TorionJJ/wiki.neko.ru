@@ -9,16 +9,25 @@ async function saveToGitHub() {
   const oldText = btn.innerHTML;
 
   try {
-    // 1. Копию страницы собираем ДО изменения кнопки
+    // 1. Копия страницы собирается ДО любых изменений интерфейса
     const clone = document.documentElement.cloneNode(true);
     clone.querySelector('body').classList.remove('edit-mode');
-    const editables = clone.querySelectorAll('[contenteditable]');
-    for (var i = 0; i < editables.length; i++) editables[i].setAttribute('contenteditable', 'false');
-    // Подстраховка: сбрасываем кнопки в копии в нормальное состояние
+
+    // Закрываем все модалки в копии — чтобы опубликованная страница не открывалась с зависшим окном
+    clone.querySelectorAll('.modal.active').forEach(el => el.classList.remove('active'));
+
+    // Возвращаем кнопки в нормальное состояние в копии
     const cloneSave = clone.querySelector('#headerSaveBtn');
     if (cloneSave) { cloneSave.disabled = false; cloneSave.innerHTML = '💾 Сохранить'; }
     const clonePanel = clone.querySelector('#btnPanelSave');
     if (clonePanel) clonePanel.disabled = false;
+
+    // Снимаем редактируемость только с контента страницы
+    clone.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
+    // А редактор внутри модалки оставляем живым
+    const cloneFull = clone.querySelector('#cardFullInput');
+    if (cloneFull) cloneFull.setAttribute('contenteditable', 'true');
+
     let embedded = clone.querySelector('#wikiEmbeddedData');
     if (!embedded) {
       embedded = document.createElement('script');
@@ -29,7 +38,7 @@ async function saveToGitHub() {
     embedded.textContent = JSON.stringify(data).replace(/<\//g, '<\\/');
     const html = '<!DOCTYPE html>\n' + clone.outerHTML;
 
-    // 2. И только теперь переключаем кнопку на живой странице
+    // 2. Только теперь переключаем кнопку на живой странице
     btn.disabled = true;
     btn.innerHTML = '⏳ <span class="edit-text">Сохранение…</span>';
 
