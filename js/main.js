@@ -125,9 +125,16 @@ function init() {
   bindEvents();
   setupEmojiPicker();
   setupImageResize();
+  applyAuthUI();
 }
 
 function bindEvents() {
+  $('#loginBtn').onclick = () => openModal('loginModal');
+  $('#loginCancelBtn').onclick = () => closeModal('loginModal');
+  $('#loginSubmitBtn').onclick = tryLogin;
+  $('#passwordInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+  $('#logoutBtn').onclick = doLogout;
+
   $('#sidebarMenu').addEventListener('click', e => {
     const a = e.target.closest('a[data-sec-id]');
     if (a) setActiveSection(a.dataset.secId);
