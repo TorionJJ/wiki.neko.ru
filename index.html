@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>База знаний — Сантехника-Онлайн</title>
+<style>
+:root {
+  --accent-green: #9dcf00; --accent-green-hover: #8abb00; --accent-blue: #2fc6f6;
+  --radius-lg: 12px; --radius-md: 8px; --shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+body.theme-combo {
+  --bg-main: #eef2f4; --sidebar-bg: #2f3749; --sidebar-hover: #3e4a60;
+  --sidebar-text: #a8b4c9; --sidebar-text-active: #ffffff; --sidebar-group: #7a8a9e;
+  --text-main: #333333; --text-muted: #828b95; --text-light: #ffffff;
+  --card-bg: #ffffff; --card-title: #222222; --border: #e2e5e8;
+  --header-bg: rgba(47,55,73,0.95); --search-bg: rgba(47,55,73,0.95); --section-title: #222222;
+}
+body.theme-light {
+  --bg-main: #f0f2f5; --sidebar-bg: #ffffff; --sidebar-hover: #e8ecf1;
+  --sidebar-text: #5a657a; --sidebar-text-active: #1a1f2e; --sidebar-group: #9aa5b8;
+  --text-main: #2b2f36; --text-muted: #7a8494; --text-light: #2b2f36;
+  --card-bg: #ffffff; --card-title: #2b2f36; --border: #dfe3e8;
+  --header-bg: rgba(255,255,255,0.97); --search-bg: #e8ecf1; --section-title: #2b2f36;
+}
+body.theme-dark {
+  --bg-main: #2b2f36; --sidebar-bg: #23272e; --sidebar-hover: #3a404a;
+  --sidebar-text: #9aa5b8; --sidebar-text-active: #ffffff; --sidebar-group: #6b7688;
+  --text-main: #e4e8ef; --text-muted: #9aa5b8; --text-light: #e4e8ef;
+  --card-bg: #333842; --card-title: #ffffff; --border: #454c58;
+  --header-bg: rgba(35,39,46,0.98); --search-bg: #3a404a; --section-title: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg-main); color: var(--text-main); font-size: 14px; line-height: 1.5;
+  height: 100vh; overflow: hidden; transition: background 0.25s, color 0.25s;
+}
+.top-header {
+  position: fixed; top: 0; left: 0; right: 0; height: 60px;
+  background: var(--header-bg); backdrop-filter: blur(10px); color: var(--text-light);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+body.theme-light .top-header { color: var(--text-main); border-bottom: 1px solid var(--border); }
+.logo { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; letter-spacing: 0.5px; }
+.logo .icon { background: var(--accent-blue); width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; font-size: 16px; color: #fff; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.header-theme-btn {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: inherit;
+  width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 18px;
+  display: grid; place-items: center; transition: 0.2s;
+}
+.header-theme-btn:hover { background: rgba(255,255,255,0.25); transform: scale(1.05); }
+body.theme-light .header-theme-btn { background: #e8ecf1; border-color: #d0d4da; }
+body.theme-light .header-theme-btn:hover { background: #dde2e8; }
+.header-edit-btn {
+  background: var(--accent-green); color: #222; border: none; border-radius: 10px;
+  padding: 0 16px; height: 40px; font-weight: 700; font-size: 13px; cursor: pointer;
+  display: flex; align-items: center; gap: 7px; transition: 0.2s; white-space: nowrap;
+}
+.header-edit-btn:hover { background: var(--accent-green-hover); transform: scale(1.04); }
+.page-tabs { display: flex; gap: 6px; margin-right: 10px; align-items: center; }
+.page-tab {
+  padding: 7px 13px; border: none; border-radius: 20px; cursor: pointer;
+  font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.15); color: #fff;
+  transition: 0.2s; white-space: nowrap;
+}
+.page-tab:hover { background: rgba(255,255,255,0.25); }
+.page-tab.active { background: var(--accent-green); color: #1f2a00; }
+body.theme-light .page-tab { background: #e8ecf1; color: #2b2f36; }
+body.theme-light .page-tab:hover { background: #dde2e8; }
+body.theme-light .page-tab.active { background: var(--accent-green); color: #1f2a00; }
+.app-layout { display: flex; height: 100vh; padding-top: 60px; position: relative; }
+.sidebar {
+  width: 260px; background: var(--sidebar-bg); display: flex; flex-direction: column;
+  flex-shrink: 0; overflow-y: auto; transition: background 0.25s;
+  border-right: 1px solid var(--border);
+}
+.sidebar-menu { padding: 16px 12px; flex: 1; }
+.sidebar-menu .group-title {
+  font-size: 11px; text-transform: uppercase; color: var(--sidebar-group); font-weight: 700;
+  letter-spacing: 0.5px; padding: 16px 12px 8px; display: flex; align-items: center; justify-content: space-between;
+}
+.sidebar-menu a {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; color: var(--sidebar-text);
+  text-decoration: none; font-size: 13.5px; border-radius: var(--radius-md); transition: 0.2s;
+  margin-bottom: 2px; cursor: pointer;
+}
+.sidebar-menu a:hover { color: var(--sidebar-text-active); background: var(--sidebar-hover); }
+.sidebar-menu a.active { color: var(--sidebar-text-active); background: var(--sidebar-hover); }
+.sidebar-menu a .ico { font-size: 16px; width: 20px; text-align: center; opacity: 0.8; }
+.sidebar-bottom-controls { display: none; padding: 16px; border-top: 1px solid var(--border); flex-direction: column; gap: 10px; }
+body.edit-mode .sidebar-bottom-controls { display: flex; }
+.sidebar-bottom-controls button {
+  width: 100%; padding: 10px; border-radius: 6px; border: 1px solid transparent;
+  font-weight: 600; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.btn-add-cat { background: rgba(47,198,246,0.1); color: var(--accent-blue); border-color: var(--accent-blue); }
+.btn-add-cat:hover { background: rgba(47,198,246,0.2); }
+.btn-clear-all { background: rgba(239,68,68,0.1); color: #ef4444; border-color: #ef4444; }
+.btn-clear-all:hover { background: rgba(239,68,68,0.2); }
+.btn-add-scenario { background: rgba(245,158,11,0.1); color: #f59e0b; border-color: #f59e0b; }
+.btn-add-scenario:hover { background: rgba(245,158,11,0.2); }
+.main-content { flex: 1; overflow-y: auto; padding: 24px 32px; position: relative; scroll-behavior: smooth; }
+.content-wrapper { max-width: 1400px; margin: 0 auto; }
+.mobile-menu-btn { display: none; background: none; border: none; color: inherit; font-size: 24px; cursor: pointer; }
+.widget-panel {
+  background: var(--card-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  margin-bottom: 20px; overflow: visible; transition: background 0.25s;
+  position: sticky; top: 0; z-index: 60; padding-top: 4px;
+}
+.widget-tabs {
+  display: flex; border-bottom: 1px solid var(--border); padding: 0 20px; overflow-x: auto;
+  align-items: center; background: var(--card-bg); border-radius: var(--radius-lg) var(--radius-lg) 0 0; min-height: 52px;
+}
+.widget-tabs a {
+  padding: 16px 20px; color: var(--text-muted); font-size: 12px; font-weight: 700; text-transform: uppercase;
+  text-decoration: none; border-bottom: 2px solid transparent; cursor: pointer; transition: 0.2s;
+  letter-spacing: 0.5px; white-space: nowrap; display: flex; align-items: center; gap: 8px;
+}
+.widget-tabs a:hover { color: var(--text-main); }
+.widget-tabs a.active { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+.search-area { margin-bottom: 20px; }
+.current-section-title { font-size: 24px; font-weight: 700; color: var(--section-title); margin-bottom: 16px; }
+.main-search-box {
+  display: flex; align-items: center; background: var(--search-bg); border-radius: var(--radius-md);
+  padding: 0 16px; height: 48px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.main-search-box input { background: transparent; border: none; color: #fff; font-size: 15px; width: 100%; outline: none; margin-left: 12px; }
+.main-search-box input::placeholder { color: #a8b4c9; }
+.main-search-box .search-icon { font-size: 18px; color: #a8b4c9; }
+body.theme-light .main-search-box input { color: var(--text-main); }
+body.theme-light .main-search-box input::placeholder { color: #7a8494; }
+.top-banners-area { margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
+.banner-item {
+  padding: 12px 18px; border-radius: var(--radius-md); border: 2px solid;
+  font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 12px;
+  position: relative; transition: 0.2s; white-space: pre-line;
+}
+.banner-item .banner-text { flex: 1; }
+.banner-item .banner-icon { font-size: 20px; flex-shrink: 0; }
+.banner-item .banner-edit-tools { display: none; gap: 6px; margin-left: 10px; }
+body.edit-mode .banner-item .banner-edit-tools { display: flex; }
+.banner-item .banner-edit-tools button { background: rgba(255,255,255,0.6); border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 700; }
+.banner-item .banner-edit-tools button:hover { background: rgba(255,255,255,0.9); }
+.banner-red { background: #f8c6c6; border-color: #b91c1c; color: #000; }
+.banner-blue { background: #cfe2f3; border-color: #2563eb; color: #000; }
+.banner-yellow { background: #fef08a; border-color: #ca8a04; color: #000; }
+.banner-green { background: #dcfce7; border-color: #16a34a; color: #000; }
+.add-banner-btn {
+  display: none; background: transparent; border: 1px dashed var(--accent-blue); color: var(--accent-blue);
+  padding: 8px 14px; border-radius: var(--radius-md); cursor: pointer; font-size: 13px; font-weight: 700; margin-bottom: 10px;
+}
+body.edit-mode .add-banner-btn { display: inline-block; }
+.add-banner-btn:hover { background: rgba(47,198,246,0.1); }
+.section-block { margin-bottom: 40px; scroll-margin-top: 80px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+.section-title { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: var(--section-title); }
+.section-edit-controls { display: none; gap: 6px; align-items: center; }
+body.edit-mode .section-edit-controls { display: flex; }
+.section-edit-controls button { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main); padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.section-edit-controls button:hover { background: var(--bg-main); }
+.section-flow { display: flex; flex-direction: column; gap: 16px; }
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  grid-auto-flow: row dense;
+  min-height: 40px;
+}
+.cards-row > .card-item.size-S    { grid-column: span 1; }
+.cards-row > .card-item.size-M    { grid-column: span 2; }
+.cards-row > .card-item.size-L    { grid-column: span 4; }
+.cards-row > .card-item.size-Full { grid-column: 1 / -1; }
+.cards-row > .add-card-btn { grid-column: span 1; }
+.card-item {
+  background: var(--card-bg); border-radius: var(--radius-lg); padding: 0; overflow: hidden;
+  box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  cursor: pointer; display: flex; flex-direction: column; position: relative;
+  border: 1px solid var(--border);
+}
+.card-item:hover { box-shadow: 0 12px 28px rgba(47,198,246,0.25); transform: translateY(-4px); border-color: var(--accent-blue); }
+.card-item:active { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(47,198,246,0.2); }
+.card-item.hidden { display: none !important; }
+.card-item::after {
+  content: "↗"; position: absolute; top: 10px; right: 10px; width: 28px; height: 28px;
+  background: var(--accent-blue); color: #fff; border-radius: 50%; display: grid; place-items: center;
+  font-size: 14px; font-weight: 700; opacity: 0; transform: scale(0.7) rotate(-45deg);
+  transition: opacity 0.2s, transform 0.2s; pointer-events: none; z-index: 3; box-shadow: 0 2px 8px rgba(47,198,246,0.4);
+}
+.card-item:hover::after { opacity: 1; transform: scale(1) rotate(0); }
+.card-item::before {
+  content: "Нажмите для просмотра"; position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(47,198,246,0.95), rgba(47,198,246,0));
+  color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  text-align: center; padding: 20px 0 8px; opacity: 0; transform: translateY(100%);
+  transition: opacity 0.25s, transform 0.25s; pointer-events: none; z-index: 3; border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.card-item:hover::before { opacity: 1; transform: translateY(0); }
+body.theme-dark .card-item::before { background: linear-gradient(to top, rgba(47,198,246,0.9), rgba(51,56,66,0)); }
+.card-content { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.card-badge {
+  align-self: flex-start; font-size: 10px; font-weight: 700; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 4px; margin-bottom: 12px; letter-spacing: 0.5px;
+}
+.badge-info { background: #eaf8fd; color: #1daee0; }
+.badge-doc { background: #f0fdf4; color: #10b981; }
+.badge-script { background: #fffbeb; color: #f59e0b; }
+.badge-xls { background: #ecfdf5; color: #10b981; }
+.card-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--card-title); }
+.card-desc { font-size: 13px; color: var(--text-muted); flex-grow: 1; }
+.card-size-btns { display: none; gap: 3px; margin-left: auto; }
+body.edit-mode .card-size-btns { display: flex; }
+.card-size-btns button { background: rgba(0,0,0,0.06); border: 1px solid var(--border); color: var(--text-main); padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 10px; font-weight: 700; }
+.card-size-btns button.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+body.theme-dark .card-size-btns button { background: rgba(255,255,255,0.1); }
+.add-card-btn {
+  display: none; background: rgba(47,198,246,0.1); border: 1px dashed var(--accent-blue); color: var(--accent-blue);
+  padding: 12px; border-radius: var(--radius-md); cursor: pointer; font-size: 14px; font-weight: 700;
+  transition: 0.2s; text-align: center; align-items: center; justify-content: center; min-height: 120px;
+}
+.add-card-btn:hover { background: rgba(47,198,246,0.2); }
+body.edit-mode .add-card-btn { display: flex; }
+.add-item-between {
+  display: none; background: transparent; border: 1px dashed var(--border); color: var(--text-muted);
+  padding: 6px 12px; border-radius: var(--radius-md); cursor: pointer; font-size: 12px; font-weight: 700;
+  text-align: center; transition: 0.15s; width: 100%;
+}
+body.edit-mode .add-item-between { display: block; }
+.add-item-between:hover { border-color: var(--accent-blue); color: var(--accent-blue); background: rgba(47,198,246,0.05); }
+.card-edit-tools { display: none; margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 12px; gap: 8px; flex-wrap: wrap; }
+body.edit-mode .card-edit-tools { display: flex; }
+.card-edit-tools button { background: var(--bg-main); border: 1px solid var(--border); padding: 6px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; color: var(--text-main); }
+.card-edit-tools button:hover { background: var(--border); }
+.card-edit-tools .btn-del { color: #ef4444; margin-left: auto; }
+.banner-item .banner-move-tools { display: none; gap: 4px; }
+body.edit-mode .banner-item .banner-move-tools { display: flex; }
+.banner-item .banner-move-tools button { background: rgba(255,255,255,0.6); border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 700; }
+.banner-item .banner-move-tools button:hover { background: rgba(255,255,255,0.9); }
+.drag-handle { display: none; cursor: grab; padding: 4px; color: var(--text-muted); }
+body.edit-mode .drag-handle { display: inline-block; }
+.drag-handle:active { cursor: grabbing; }
+.card-head-row { cursor: grab; }
+body.is-dragging, body.is-dragging .card-head-row { user-select: none; cursor: grabbing; }
+.card-item.dragging { opacity: 0.35; }
+.card-item.drag-over, .banner-item.drag-over, .scenario-block.drag-over { outline: 2px dashed var(--accent-blue); outline-offset: -2px; }
+.cards-row.drag-over-empty { outline: 2px dashed var(--accent-blue); outline-offset: -4px; background: rgba(47,198,246,0.05); border-radius: var(--radius-lg); }
+.mode-indicator {
+  display: none; position: fixed; left: 16px; bottom: 16px; z-index: 1005;
+  align-items: center; gap: 10px; background: var(--sidebar-bg); color: var(--sidebar-text-active);
+  padding: 8px 8px 8px 14px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  font-size: 13px; font-weight: 700;
+}
+body.edit-mode .mode-indicator { display: flex; }
+.mode-indicator::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-green); flex-shrink: 0; }
+.mode-indicator button {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: inherit;
+  padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 12.5px;
+  font-family: inherit; white-space: nowrap; transition: 0.15s;
+}
+.mode-indicator button:hover { background: rgba(255,255,255,0.25); }
+.mode-indicator .mi-done { background: var(--accent-green); border-color: transparent; color: #222; }
+.mode-indicator .mi-done:hover { background: var(--accent-green-hover); }
+.card-has-table { cursor: copy !important; }
+.card-item.card-has-table.size-L    { grid-column: 1 / -1 !important; }
+.card-item.card-has-table.size-Full { grid-column: 1 / -1 !important; }
+.card-has-table::after { content: "📋" !important; background: var(--accent-green) !important; }
+.backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.backdrop.show { opacity: 1; pointer-events: auto; }
+.side-panel {
+  position: fixed; top: 0; right: -640px; width: 640px; max-width: 90vw; height: 100vh;
+  background: var(--card-bg); box-shadow: -5px 0 25px rgba(0,0,0,0.15); z-index: 1001;
+  transition: right 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); display: flex; flex-direction: column;
+}
+.side-panel.open { right: 0; }
+.side-panel-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border); background: var(--bg-main); }
+.side-panel-header h3 { font-size: 18px; font-weight: 700; margin: 0; color: var(--text-main); }
+.btn-close-panel { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted); }
+.side-panel-body { padding: 24px; overflow-y: auto; flex: 1; font-size: 14px; line-height: 1.6; color: var(--text-main); }
+.side-panel-body h4 { margin: 16px 0 8px; color: var(--text-main); font-size: 16px; }
+.side-panel-body p { margin-bottom: 12px; }
+.side-panel-body ul, .side-panel-body ol { margin-left: 20px; margin-bottom: 16px; }
+.admin-panel {
+  position: fixed; top: 0; right: -430px; width: 410px; max-width: 92vw; height: 100vh;
+  background: var(--card-bg); box-shadow: -5px 0 25px rgba(0,0,0,0.18); z-index: 1002;
+  transition: right 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); display: flex; flex-direction: column;
+}
+.admin-panel.open { right: 0; }
+.admin-panel-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; background: var(--sidebar-bg); border-bottom: 3px solid var(--accent-green); }
+.admin-panel-header h3 { font-size: 15px; font-weight: 700; color: var(--sidebar-text-active); display: flex; align-items: center; gap: 8px; margin: 0; }
+.admin-panel-body { flex: 1; overflow-y: auto; padding: 16px; }
+.admin-panel-footer { padding: 14px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; background: var(--bg-main); }
+.admin-panel-footer button { width: 100%; padding: 11px; border-radius: 8px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.admin-btn-save { background: var(--accent-green); color: #222; }
+.admin-btn-save:hover { background: var(--accent-green-hover); }
+.admin-mode-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; background: var(--bg-main); border: 1px solid var(--border);
+  border-radius: var(--radius-md); margin-bottom: 14px;
+}
+.admin-mode-row .mode-label { font-weight: 700; font-size: 13px; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+.switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch .slider { position: absolute; inset: 0; background: #b9c0cc; border-radius: 26px; transition: 0.25s; cursor: pointer; }
+.switch .slider::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+.switch input:checked + .slider { background: var(--accent-green); }
+.switch input:checked + .slider::before { transform: translateX(20px); }
+.tree-group-title { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px; margin: 4px 0 10px; }
+.tree-cat { margin-bottom: 12px; }
+.tree-cat-head, .tree-sec-head, .tree-card { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-md); font-size: 13px; color: var(--text-main); transition: 0.15s; }
+.tree-cat-head { background: var(--bg-main); border: 1px solid var(--border); font-weight: 700; }
+.tree-cat-head .tree-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-sec { margin-left: 12px; border-left: 2px solid var(--border); padding-left: 6px; margin-top: 4px; }
+.tree-sec-head { cursor: pointer; font-weight: 600; }
+.tree-sec-head:hover, .tree-card:hover { background: rgba(47,198,246,0.08); }
+.tree-sec-head .tree-name, .tree-card .tree-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.tree-card { margin-left: 16px; padding: 6px 8px; font-size: 12.5px; }
+.tree-tools { display: flex; gap: 2px; flex-shrink: 0; }
+.tree-tools button { background: transparent; border: none; cursor: pointer; font-size: 13px; padding: 2px 4px; border-radius: 4px; color: var(--text-muted); transition: 0.15s; }
+.tree-tools button:hover { background: rgba(47,198,246,0.12); }
+.tree-tools button.tree-del:hover { color: #ef4444; background: rgba(239,68,68,0.1); }
+.tree-count { font-size: 11px; color: var(--text-muted); background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1px 7px; flex-shrink: 0; }
+.tree-empty { text-align: center; color: var(--text-muted); font-size: 13px; padding: 24px 10px; line-height: 1.5; }
+.admin-hint { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-top: 12px; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.pin-shake { animation: shake 0.3s; }
+body.edit-mode [contenteditable="true"]:not(#cardFullInput) {
+  outline: 2px dashed var(--accent-blue); outline-offset: 2px; border-radius: 4px; padding: 2px 4px; min-width: 20px; display: inline-block;
+}
+body.edit-mode [contenteditable="true"]:not(#cardFullInput):focus { outline: 2px solid var(--accent-green); background: rgba(157,207,0,0.05); }
+.cat-del-btn, .sec-del-btn, .tab-del-btn, .add-sec-cat-btn, .emoji-btn {
+  display: none; background: transparent; border: none; color: var(--sidebar-text); cursor: pointer;
+  font-size: 12px; padding: 2px 4px; border-radius: 4px; transition: 0.2s;
+}
+.emoji-btn { font-size: 16px; cursor: pointer; }
+.cat-del-btn:hover, .sec-del-btn:hover, .tab-del-btn:hover { color: #ef4444; background: rgba(239,68,68,0.1); }
+.add-sec-cat-btn { color: var(--accent-blue); font-weight: 700; margin-left: 8px; }
+.add-sec-cat-btn:hover { color: #fff; background: rgba(47,198,246,0.3); }
+body.edit-mode .cat-del-btn, body.edit-mode .sec-del-btn, body.edit-mode .tab-del-btn,
+body.edit-mode .add-sec-cat-btn, body.edit-mode .emoji-btn { display: inline-block; }
+.widget-tabs .tab-edit-tools { display: none; margin-left: 8px; gap: 4px; }
+body.edit-mode .widget-tabs .tab-edit-tools { display: inline-flex; }
+.widget-tabs .tab-edit-tools button { background: var(--bg-main); border: none; cursor: pointer; font-size: 10px; padding: 2px 4px; border-radius: 4px; color: var(--text-main); }
+.widget-tabs .tab-edit-tools button:hover { background: var(--border); color: #ef4444; }
+.add-tab-btn-inline {
+  display: none; background: transparent; border: 1px dashed var(--accent-blue); color: var(--accent-blue);
+  padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; margin: auto 10px;
+}
+body.edit-mode .add-tab-btn-inline { display: block; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 4000; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.active { display: flex; }
+.modal-box {
+  background: var(--card-bg); border-radius: 12px; padding: 24px; width: 480px; max-width: 100%;
+  max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.2); color: var(--text-main);
+}
+.modal-box h3 { margin-bottom: 16px; font-size: 18px; color: var(--text-main); }
+.modal-box p { margin-bottom: 16px; color: var(--text-muted); font-size: 14px; }
+.modal-box > button { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; text-align: left; }
+.modal-btn-primary { background: var(--accent-green); color: #222; }
+.modal-btn-primary:hover { background: var(--accent-green-hover); }
+.modal-btn-cancel { background: transparent; color: #ef4444; text-align: center; border: 1px solid #ef4444; margin-top: 10px; }
+.modal-btn-cancel:hover { background: rgba(239,68,68,0.1); }
+.theme-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.theme-btn {
+  padding: 16px 8px; border-radius: 8px; border: 2px solid var(--border); background: var(--card-bg);
+  cursor: pointer; text-align: center; font-weight: 700; font-size: 13px; color: var(--text-main);
+  transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.theme-btn:hover { border-color: var(--accent-blue); }
+.theme-btn.active { border-color: var(--accent-blue); background: rgba(47,198,246,0.1); }
+.theme-btn .theme-preview { width: 100%; height: 40px; border-radius: 4px; display: flex; overflow: hidden; }
+.theme-btn .theme-preview .tp-sidebar { width: 30%; }
+.theme-btn .theme-preview .tp-main { width: 70%; }
+.tp-dark-side { background: #23272e; } .tp-dark-main { background: #2b2f36; }
+.tp-light-side { background: #ffffff; border: 1px solid #dfe3e8; } .tp-light-main { background: #f0f2f5; }
+.tp-combo-side { background: #2f3749; } .tp-combo-main { background: #eef2f4; }
+.banner-presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+.banner-preset {
+  padding: 12px; border-radius: 8px; border: 2px solid var(--border); cursor: pointer;
+  font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px; transition: 0.2s; color: #000;
+}
+.banner-preset:hover { transform: scale(1.02); }
+.banner-preset.active { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(47,198,246,0.2); }
+.banner-preset[data-preset="red"] { background: #f8c6c6; border-color: #b91c1c; }
+.banner-preset[data-preset="blue"] { background: #cfe2f3; border-color: #2563eb; }
+.banner-preset[data-preset="yellow"] { background: #fef08a; border-color: #ca8a04; }
+.banner-preset[data-preset="green"] { background: #dcfce7; border-color: #16a34a; }
+.form-field { margin-bottom: 14px; }
+.form-field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-field input[type="text"], .form-field textarea, .form-field select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 14px; font-family: inherit; outline: none; background: var(--bg-main); color: var(--text-main);
+}
+.form-field textarea { min-height: 120px; resize: vertical; }
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--accent-blue); background: var(--card-bg); }
+.size-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.size-btn {
+  flex: 1; min-width: 140px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card-bg); cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--text-main);
+  transition: 0.15s; font-family: inherit;
+}
+.size-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+.size-btn.active { border-color: #86c5f3; background: rgba(47,198,246,0.10); color: #1e88cf; }
+.cev-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 2px; }
+.cev-header h3 { margin: 0; font-size: 20px; color: var(--text-main); }
+.cev-label { display: block; font-size: 13.5px; font-weight: 600; color: var(--text-main); margin: 18px 0 8px; }
+.cev-input {
+  width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+  background: var(--card-bg); color: var(--text-main); outline: none; font-family: inherit; transition: border-color 0.15s;
+}
+.cev-input:focus { border-color: var(--accent-blue); }
+.cev-collapsible-row {
+  display: flex; align-items: center; gap: 12px; background: var(--bg-main); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px; margin: 18px 0 0; cursor: pointer; user-select: none;
+}
+.cev-collapsible-row input { width: 17px; height: 17px; accent-color: var(--accent-blue); cursor: pointer; flex-shrink: 0; }
+.cev-collapsible-row span { font-size: 13.5px; font-weight: 600; color: var(--text-main); }
+.cev-editor-shell { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg); }
+.cev-toolbar { display: flex; flex-wrap: wrap; gap: 7px; padding: 10px; background: var(--bg-main); border-bottom: 1px solid var(--border); align-items: center; }
+.tb-btn {
+  background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main); border-radius: 6px;
+  padding: 8px 13px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 600; transition: 0.15s; font-family: inherit; line-height: 1;
+}
+.tb-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+.tb-btn:active { transform: scale(0.96); }
+.tb-btn.tb-b { font-weight: 800; }
+.tb-btn.tb-i { font-style: italic; font-family: Georgia, "Times New Roman", serif; font-size: 15px; }
+.tb-btn.tb-u { text-decoration: underline; }
+.tb-sep { width: 1px; height: 24px; background: var(--border); margin: 0 3px; flex-shrink: 0; }
+.cell-color-wrap {
+  display: inline-flex; align-items: center; gap: 7px; background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 8px 5px 12px; font-size: 12.5px; font-weight: 600; color: var(--text-main);
+}
+.cell-color-wrap input[type="color"] { width: 30px; height: 26px; border: 1px solid var(--border); border-radius: 4px; padding: 1px; background: var(--card-bg); cursor: pointer; }
+.cell-color-wrap .tb-btn { padding: 6px 11px; }
+#cardFullInput { min-height: 170px; max-height: 380px; padding: 14px 16px; outline: none; overflow-y: auto; font-size: 14px; line-height: 1.55; background: var(--card-bg); color: var(--text-main); }
+.cev-footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.cev-btn-cancel { background: #e9edf1; color: #3a4149; border: none; border-radius: 8px; padding: 12px 28px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.15s; font-family: inherit; }
+.cev-btn-cancel:hover { background: #dce1e7; }
+.cev-btn-save {
+  background: #2d9cf4; color: #fff; border: none; border-radius: 8px; padding: 12px 22px; font-weight: 700;
+  font-size: 14px; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 8px; font-family: inherit;
+}
+.cev-btn-save:hover { background: #1e88dd; }
+.card-title-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.card-title-row .card-title { margin-bottom: 0; flex: 1; }
+.card-fold-arrow {
+  flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--bg-main); color: var(--text-main); cursor: pointer; font-size: 10px;
+  display: grid; place-items: center; padding: 0; transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+.card-fold-arrow:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+.card-item.fold-open .card-fold-arrow { transform: rotate(90deg); background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+.card-collapsible::after, .card-collapsible::before { display: none !important; }
+.card-fold { display: none; margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.card-item.fold-open .card-fold { display: block; animation: foldIn 0.22s ease; }
+@keyframes foldIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.side-panel-body table, .card-full-text table {
+  width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; background: var(--card-bg);
+  border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); table-layout: fixed;
+}
+.side-panel-body th, .card-full-text th { background: var(--accent-blue); color: #fff; font-weight: 700; padding: 10px; text-align: left; border: 1px solid var(--border); }
+.side-panel-body td, .card-full-text td { padding: 10px; border: 1px solid var(--border); vertical-align: top; word-break: break-word; overflow-wrap: break-word; }
+.side-panel-body tr:nth-child(even), .card-full-text tr:nth-child(even) { background: var(--bg-main); }
+.card-full-text { overflow-x: auto; width: 100%; }
+.card-item.size-S .card-full-text th, .card-item.size-M .card-full-text th,
+.card-item.size-S .card-full-text td, .card-item.size-M .card-full-text td { padding: 6px; font-size: 11px; }
+#cardFullInput table { width: 100%; border-collapse: collapse; margin: 10px 0; table-layout: auto; }
+#cardFullInput td, #cardFullInput th { border: 1px solid var(--border); padding: 8px; min-width: 40px; vertical-align: top; word-break: break-word; }
+#cardFullInput td:focus { outline: 2px solid var(--accent-blue); background: rgba(47,198,246,0.05); }
+.toast {
+  position: fixed; bottom: -60px; left: 50%; transform: translateX(-50%); background: #333; color: #fff;
+  padding: 12px 24px; border-radius: 8px; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: bottom 0.3s; z-index: 5000;
+}
+.toast.show { bottom: 30px; }
+.img-zoom-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 5000; display: none; align-items: center; justify-content: center; }
+.img-zoom-overlay img { max-width: 95%; max-height: 95%; border-radius: 8px; }
+.empty-state { display: none; text-align: center; padding: 50px; color: var(--text-muted); }
+.empty-state h2 { font-size: 24px; margin-bottom: 10px; color: var(--text-main); }
+.empty-state p { margin-bottom: 20px; }
+.empty-state button { background: var(--accent-green); color: #222; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+
+/* ===== СЦЕНАРИИ (дерево решений) ===== */
+.scenario-block { background: var(--card-bg); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 16px; box-shadow: var(--shadow); border: 1px solid var(--border); transition: box-shadow 0.2s, border-color 0.2s; }
+body.edit-mode .scenario-block { cursor: pointer; }
+body.edit-mode .scenario-block:hover { border-color: var(--accent-blue); }
+.scenario-block.dragging { opacity: 0.35; }
+.scenario-question { text-align: center; font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 20px; }
+.scenario-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.scenario-answer { border: 2px solid var(--border); border-radius: 12px; overflow: hidden; transition: all 0.2s; }
+.scenario-answer.picked { border-color: var(--accent-blue); box-shadow: 0 4px 16px rgba(47,198,246,0.2); }
+.scenario-answer-btn { display: block; width: 100%; padding: 20px; font-size: 16px; font-weight: 700; color: var(--text-main); cursor: pointer; background: var(--card-bg); transition: all 0.2s; text-align: center; border: none; font-family: inherit; }
+.scenario-answer-btn:hover { background: rgba(47,198,246,0.08); color: var(--accent-blue); }
+body.edit-mode .scenario-answer-btn { cursor: default; }
+body.edit-mode .scenario-answer-btn:hover { background: var(--card-bg); color: var(--text-main); }
+.scenario-result { padding: 18px; background: rgba(47,198,246,0.08); border-top: 2px solid var(--accent-blue); animation: scenarioFadeIn 0.3s ease; }
+.scenario-result-title { font-size: 16px; font-weight: 700; color: var(--accent-blue); margin-bottom: 8px; }
+.scenario-result-text { font-size: 14px; line-height: 1.6; color: var(--text-main); }
+.scenario-result-text table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.scenario-result-text th, .scenario-result-text td { border: 1px solid var(--border); padding: 8px; }
+.scenario-result-text th { background: var(--accent-blue); color: #fff; }
+.scenario-edit-tools { display: none; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+body.edit-mode .scenario-edit-tools { display: flex; }
+.scenario-edit-tools button { background: var(--bg-main); border: 1px solid var(--border); padding: 6px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; color: var(--text-main); }
+.scenario-edit-tools button:hover { background: var(--border); }
+.scenario-edit-tools .btn-del { color: #ef4444; margin-left: auto; }
+@keyframes scenarioFadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.scenario-next-wrap { padding: 14px; border-top: 2px dashed var(--accent-blue); background: rgba(47,198,246,0.04); animation: scenarioFadeIn 0.3s ease; }
+.scenario-next-wrap .scenario-question { font-size: 16px; margin-bottom: 12px; }
+.scenario-next-wrap .scenario-answers { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.scenario-next-wrap .scenario-answer-btn { padding: 12px; font-size: 14px; }
+.scenario-next-wrap .scenario-result { padding: 12px; }
+.scenario-next-wrap .scenario-result-title { font-size: 14px; }
+.scenario-next-wrap .scenario-result-text { font-size: 13px; }
+@media (max-width: 600px) { .scenario-answers { grid-template-columns: 1fr; } .scenario-question { font-size: 18px; } }
+
+/* ===== РЕСАЙЗ КАРТИНОК ===== */
+#cardFullInput img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 8px 0;
+  cursor: pointer;
+  transition: outline 0.15s;
+}
+#cardFullInput img.img-selected {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+.img-handle {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: var(--accent-blue);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  z-index: 99999;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  display: none;
+}
+.img-handle.visible { display: block; }
+.img-handle[data-dir="se"] { cursor: nwse-resize; }
+.img-handle[data-dir="sw"] { cursor: nesw-resize; }
+.img-handle[data-dir="e"]  { cursor: ew-resize; }
+.img-handle[data-dir="w"]  { cursor: ew-resize; }
+.img-handle[data-dir="n"]  { cursor: ns-resize; }
+.img-handle[data-dir="s"]  { cursor: ns-resize; }
+.img-handle[data-dir="ne"] { cursor: nesw-resize; }
+.img-handle[data-dir="nw"] { cursor: nwse-resize; }
+
+/* ===== ПАНЕЛЬ ЭМОДЗИ ===== */
+.emoji-picker-panel {
+  display: none; position: absolute; background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 10000;
+  padding: 8px; max-width: 320px; max-height: 200px; overflow-y: auto;
+  grid-template-columns: repeat(8, 1fr); gap: 4px;
+}
+.emoji-picker-panel.show { display: grid; }
+.emoji-picker-panel button {
+  background: transparent; border: none; font-size: 20px; cursor: pointer;
+  padding: 4px; border-radius: 4px; transition: background 0.1s;
+}
+.emoji-picker-panel button:hover { background: rgba(47,198,246,0.15); }
+
+/* Дублирование карточек */
+.dup-card-btn {
+  position: absolute; top: 12px; right: 48px;
+  background: var(--accent-green); color: #222; border: none; border-radius: 4px;
+  padding: 4px 8px; font-size: 11px; font-weight: bold; cursor: pointer;
+  display: none; z-index: 10; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+body.edit-mode .dup-card-btn { display: block; }
+.dup-card-btn:hover { background: var(--accent-green-hover); transform: scale(1.05); }
+
+@media (max-width: 900px) {
+  .cards-row { grid-template-columns: repeat(2, 1fr); }
+  .cards-row > .card-item.size-S { grid-column: span 1; }
+  .cards-row > .card-item.size-M { grid-column: span 2; }
+  .cards-row > .card-item.size-L, .cards-row > .card-item.size-Full { grid-column: 1 / -1; }
+  .sidebar { position: absolute; left: -260px; top: 0; height: 100%; z-index: 800; transition: left 0.3s; }
+  .sidebar.open { left: 0; }
+  .main-content { padding: 20px 15px; }
+  .side-panel { width: 100%; max-width: 100%; }
+  .mobile-menu-btn { display: block; }
+  .widget-tabs a { padding: 16px 12px; font-size: 11px; }
+  .theme-buttons { grid-template-columns: 1fr; }
+  .banner-presets { grid-template-columns: 1fr; }
+
+  .page-tabs {
+    display: flex;
+    overflow-x: auto;
+    max-width: 45vw;
+    gap: 4px;
+    margin-right: 4px;
+    scrollbar-width: none;
+  }
+  .page-tabs::-webkit-scrollbar { display: none; }
+  .page-tab { padding: 6px 10px; font-size: 11px; flex-shrink: 0; }
+
+  .header-right { gap: 6px; }
+  .header-edit-btn { padding: 0 10px; font-size: 12px; }
+}
+@media (max-width: 600px) {
+  .cards-row { grid-template-columns: 1fr; }
+  .cards-row > .card-item.size-S, .cards-row > .card-item.size-M, .cards-row > .card-item.size-L, .cards-row > .card-item.size-Full { grid-column: 1 / -1; }
+  .header-edit-btn .edit-text { display: none; }
+  .header-edit-btn { padding: 0 12px; font-size: 16px; }
+}
+</style>
+</head>
+<body class="theme-combo">
+
+<header class="top-header">
+  <div style="display:flex; align-items:center; gap:15px;">
+    <button class="mobile-menu-btn" id="mobileMenuBtn" title="Меню">☰</button>
+    <div class="logo"><div class="icon">Б</div>База знаний</div>
+  </div>
+  <div class="header-right">
+    <div class="page-tabs" id="pageTabs">
+      <button class="page-tab active" data-page="main">📚 База знаний</button>
+      <button class="page-tab" data-page="podbor">🔧 Подбор ГП</button>
+      <button class="page-tab" data-page="info">📋 Информация ГО</button>
+    </div>
+    <button class="header-edit-btn" id="headerSaveBtn" style="background: var(--accent-blue); color: #fff;" title="Скачать HTML с правками">💾 <span class="edit-text">Сохранить</span></button>
+    <button class="header-edit-btn" id="adminEditBtn" title="Режим редактирования">✏️ <span class="edit-text">Редактировать</span></button>
+    <button class="header-theme-btn" id="headerThemeBtn" title="Настроить цвет сайта">🎨</button>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-menu" id="sidebarMenu"></div>
+    <div class="sidebar-bottom-controls" id="sidebarBottomControls">
+      <button class="btn-add-cat" onclick="addCategory()">+ Добавить категорию</button>
+      <button class="btn-add-scenario" onclick="createScenarioFirst()">🎯 Добавить сценарий</button>
+      <button class="btn-clear-all" onclick="clearAllCategories()">🗑️ Удалить все категории</button>
+    </div>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="content-wrapper">
+      <div class="widget-panel">
+        <div class="widget-tabs" id="widgetTabs"><button class="add-tab-btn-inline">+ Вкладка</button></div>
+      </div>
+      <div class="search-area" id="topSearchArea">
+        <div class="current-section-title" id="currentSectionTitle">Загрузка…</div>
+        <div class="main-search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="mainSearchInput" placeholder="Фильтр + поиск по базе знаний">
+        </div>
+      </div>
+      <button class="add-banner-btn" onclick="addTopBanner()">+ Добавить верхний баннер</button>
+      <div class="top-banners-area" id="topBannersArea"></div>
+      <div id="sectionsContainer"></div>
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <h2>Раздел пуст</h2>
+        <p>На этой странице пока нет категорий.</p>
+        <button onclick="addCategory()">+ Создать категорию</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="mode-indicator" id="modeIndicator">
+  <span>Режим редактирования</span>
+  <button type="button" class="mi-panel" onclick="toggleAdminPanel()" title="Открыть / закрыть панель">☰ Панель</button>
+  <button type="button" class="mi-done" onclick="exitEditMode()" title="Выключить режим редактирования">Готово</button>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="side-panel" id="sidePanel">
+  <div class="side-panel-header">
+    <h3 id="panelTitle">Просмотр</h3>
+    <button class="btn-close-panel" id="closePanelBtn" title="Закрыть">×</button>
+  </div>
+  <div class="side-panel-body" id="panelBody"></div>
+</div>
+
+<aside class="admin-panel" id="adminPanel">
+  <div class="admin-panel-header">
+    <h3>🛠️ Панель редактирования</h3>
+    <button class="btn-close-panel" id="closeAdminPanelBtn" title="Скрыть панель">×</button>
+  </div>
+  <div class="admin-panel-body">
+    <div class="admin-mode-row">
+      <div class="mode-label">✏️ Режим редактирования</div>
+      <label class="switch" title="Включить или выключить режим редактирования">
+        <input type="checkbox" id="editModeToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="tree-group-title">Структура базы знаний</div>
+    <div id="adminTree"></div>
+    <div class="admin-hint">Клик по названию — перейти к блоку, ✏️ — изменить, 🗑️ — удалить. Крестик в шапке только скрывает панель — режим редактирования остаётся.</div>
+  </div>
+  <div class="admin-panel-footer">
+    <button class="admin-btn-save" id="btnPanelSave">💾 Сохранить в код (скачать HTML)</button>
+  </div>
+</aside>
+
+<div class="modal-overlay" id="themeModal">
+  <div class="modal-box">
+    <h3>🎨 Цвет сайта</h3>
+    <p>Выберите оформление под себя — настройка сохранится только на этом устройстве.</p>
+    <div class="theme-buttons">
+      <div class="theme-btn" data-theme="theme-light" onclick="applyTheme('theme-light')">
+        <div class="theme-preview"><div class="tp-sidebar tp-light-side"></div><div class="tp-main tp-light-main"></div></div>⬜ Светло-серый
+      </div>
+      <div class="theme-btn" data-theme="theme-dark" onclick="applyTheme('theme-dark')">
+        <div class="theme-preview"><div class="tp-sidebar tp-dark-side"></div><div class="tp-main tp-dark-main"></div></div>⬛ Тёмно-серый
+      </div>
+      <div class="theme-btn active" data-theme="theme-combo" onclick="applyTheme('theme-combo')">
+        <div class="theme-preview"><div class="tp-sidebar tp-combo-side"></div><div class="tp-main tp-combo-main"></div></div>🌗 Комбо
+      </div>
+    </div>
+    <button class="modal-btn-cancel" onclick="closeModal('themeModal')">Закрыть</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="bannerModal">
+  <div class="modal-box">
+    <h3 id="bannerModalTitle">Новый баннер</h3>
+    <div class="form-field">
+      <label for="bannerTextInput">Текст баннера</label>
+      <textarea id="bannerTextInput" placeholder="Введите текст баннера..."></textarea>
+    </div>
+    <div class="form-field">
+      <label>Цвет</label>
+      <div class="banner-presets" id="bannerPresets">
+        <div class="banner-preset active" data-preset="red" onclick="selectBannerPreset('red')">🔴 Важно / Запрет</div>
+        <div class="banner-preset" data-preset="blue" onclick="selectBannerPreset('blue')">🔵 Инфо / Памятка</div>
+        <div class="banner-preset" data-preset="yellow" onclick="selectBannerPreset('yellow')">🟡 Внимание</div>
+        <div class="banner-preset" data-preset="green" onclick="selectBannerPreset('green')">🟢 Разрешено</div>
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="bannerIconInput">Иконка (смайл, опционально)</label>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="bannerIconInput" placeholder="Например: ⚠️ или 📌" maxlength="4" style="flex:1;">
+        <button type="button" class="btn-add-cat" style="padding: 0 12px;" onclick="openEmojiPicker(this, 'bannerIconInput')">😀</button>
+      </div>
+    </div>
+    <button class="modal-btn-primary" onclick="saveBanner()">💾 Сохранить баннер</button>
+    <button class="modal-btn-cancel" onclick="closeModal('bannerModal')">Отмена</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cardEditModal">
+  <div class="modal-box" style="width: 800px; max-width: 96vw; padding: 26px 30px;">
+    <div class="cev-header">
+      <h3>✏️ Редактирование блока</h3>
+      <button type="button" class="btn-close-panel" title="Закрыть" onclick="closeModal('cardEditModal')">×</button>
+    </div>
+    <label class="cev-label">Размер блока</label>
+    <div class="size-buttons" id="cardSizeButtons" data-selected="M">
+      <button type="button" class="size-btn" data-size="S" onclick="selectCardSize('S')">S — Компактный</button>
+      <button type="button" class="size-btn active" data-size="M" onclick="selectCardSize('M')">M — Средний</button>
+      <button type="button" class="size-btn" data-size="L" onclick="selectCardSize('L')">L — Большой</button>
+      <button type="button" class="size-btn" data-size="Full" onclick="selectCardSize('Full')">Full — На всю ширину</button>
+    </div>
+    <label class="cev-label" for="cardTitleInput">Заголовок</label>
+    <input type="text" id="cardTitleInput" class="cev-input" placeholder="Заголовок блока">
+    <label class="cev-label" for="cardDescInput">Краткий текст на карточке</label>
+    <input type="text" id="cardDescInput" class="cev-input" placeholder="Короткий текст, который виден прямо на карточке">
+    <label class="cev-collapsible-row" for="cardCollapsible" title="Полный текст будет храниться внутри карточки и раскрываться по стрелочке">
+      <input type="checkbox" id="cardCollapsible">
+      <span>📁 Раскрывающийся блок (со стрелочкой ▶)</span>
+    </label>
+    <label class="cev-label">Полный текст внутри (можно вставлять таблицы и картинки)</label>
+    <div class="cev-editor-shell">
+      <div class="cev-toolbar">
+        <button type="button" class="tb-btn tb-b" title="Жирный" onmousedown="event.preventDefault()" onclick="document.execCommand('bold')">Ж</button>
+        <button type="button" class="tb-btn tb-i" title="Курсив" onmousedown="event.preventDefault()" onclick="document.execCommand('italic')">К</button>
+        <button type="button" class="tb-btn tb-u" title="Подчёркнутый" onmousedown="event.preventDefault()" onclick="document.execCommand('underline')">П</button>
+        <span class="tb-sep"></span>
+        <button type="button" class="tb-btn" title="Маркированный список" onmousedown="event.preventDefault()" onclick="document.execCommand('insertUnorderedList')">• Список</button>
+        <button type="button" class="tb-btn" title="Нумерованный список" onmousedown="event.preventDefault()" onclick="document.execCommand('insertOrderedList')">1. Список</button>
+        <span class="tb-sep"></span>
+        <button type="button" class="tb-btn" title="Вставить ссылку" onmousedown="event.preventDefault()" onclick="insertLink()">🔗 Ссылка</button>
+        <button type="button" class="tb-btn" title="Вставить картинку по ссылке" onmousedown="event.preventDefault()" onclick="insertImageByUrl()">🖼️ Картинка</button>
+        <button type="button" class="tb-btn" title="Загрузить картинку с компьютера" onmousedown="event.preventDefault()" onclick="document.getElementById('imgFileInput').click()">📁 Файл</button>
+        <button type="button" class="tb-btn" title="Вставить таблицу с выбором размера" onmousedown="event.preventDefault()" onclick="insertQuickTable()">📊 Таблица</button>
+        <span class="cell-color-wrap">Цвет ячейки: <input type="color" id="cellColorPicker" value="#fef08a"><button type="button" class="tb-btn" onmousedown="event.preventDefault()" onclick="applyCellColorBtn()">Применить</button></span>
+        <button type="button" class="tb-btn" title="Вставить смайлик" onmousedown="event.preventDefault()" onclick="openEmojiPicker(this, 'cardFullInput')">😀 Смайлик</button>
+        <button type="button" class="tb-btn" title="Убрать форматирование" onmousedown="event.preventDefault()" onclick="document.execCommand('removeFormat')">🖌 Очистить</button>
+        <span style="flex:1;"></span>
+        <button type="button" class="tb-btn" title="Отменить" onmousedown="event.preventDefault()" onclick="document.execCommand('undo')">↶</button>
+        <button type="button" class="tb-btn" title="Повторить" onmousedown="event.preventDefault()" onclick="document.execCommand('redo')">↷</button>
+      </div>
+      <div id="cardFullInput" contenteditable="true"></div>
+    </div>
+    <input type="file" id="imgFileInput" accept="image/*" style="display:none;" onchange="insertImageFromFile(event)">
+    <div class="cev-footer">
+      <button type="button" class="cev-btn-cancel" onclick="closeModal('cardEditModal')">Отмена</button>
+      <button type="button" class="cev-btn-save" onclick="saveCardEdit()">💾 Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="scenarioEditModal">
+  <div class="modal-box" style="width:760px;max-width:95vw;">
+    <div class="cev-header">
+      <h3>🎯 Редактирование сценария</h3>
+      <button type="button" class="btn-close-panel" onclick="closeModal('scenarioEditModal')">×</button>
+    </div>
+    <label class="cev-label">Вопрос (условие)</label>
+    <input type="text" id="scenarioQuestionInput" class="cev-input" placeholder="Например: Какой тип клиента?">
+    <label class="cev-label">Дерево ответов</label>
+    <div id="scenarioAnswersList"></div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:10px;">💡 У каждого уровня ответов своя кнопка «+ Добавить ответ». В поле типа можно переключать: финальный результат или переход к следующему вопросу (дерево).</p>
+    <div class="cev-footer">
+      <button type="button" class="cev-btn-cancel" onclick="closeModal('scenarioEditModal')">Отмена</button>
+      <button type="button" class="cev-btn-save" onclick="saveScenarioEdit()">💾 Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="emoji-picker-panel" id="emojiPickerPanel"></div>
+<div class="toast" id="toast"></div>
+<div class="img-zoom-overlay" id="imgZoomOverlay"><img id="imgZoomImg" src="" alt=""></div>
+
+<script>
+const LS_KEY_DATA = 'wiki_data_v1';
+const LS_KEY_THEME = 'wiki_theme_v1';
+const LS_KEY_EDIT_MODE = 'wiki_edit_mode_v1';
+const LS_KEY_PAGE = 'wiki_current_page_v1';
+
+let DATA = null;
+let currentSectionId = null;
+let currentCardCtx = null;
+let currentScenarioCtx = null;
+let scenarioTreeBuffer = null;
+let editModeOn = false;
+let currentPage = localStorage.getItem(LS_KEY_PAGE) || 'main';
+
+let bannerModalCtx = { scope: 'top', secId: '', itemId: null, insertAfterId: undefined, preset: 'red' };
+let draggedItem = null;
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const uid = (prefix = 'id') => prefix + '-' + Date.now() + '-' + Math.floor(Math.random()*1000);
+const esc = (str) => String(str == null ? '' : str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+
+function showToast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2200); }
+function openModal(id) { $('#'+id).classList.add('active'); }
+function closeModal(id) { $('#'+id).classList.remove('active'); }
+
+/* =============== ВЫБОР СМАЙЛИКОВ =============== */
+const EMOJIS = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🤩','🥳','😏','😒','😞','😔','😟','😕','🙁','☹️','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','🤐','🥴','🤢','🤮','🤧','😷','🤒','🤕','🤑','🤠','😈','👿','👹','👺','🤡','💩','👻','💀','☠️','👽','👾','🤖','🎃','😺','😸','😹','😻','😼','😽','🙀','😿','😾','👋','🤚','🖐','✋','🖖','👌','🤏','✌️','🤞','🤟','🤘','🤙','👈','👉','👆','🖕','👇','☝️','👍','👎','✊','👊','🤛','🤜','👏','🙌','👐','🤲','🤝','🙏','✍️','💅','🤳','💪','🦾','🦿','🦵','🦶','👂','🦻','👃','🧠','🦷','🦴','👀','👁','👅','👄','💋','🩸','❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️','💕','💞','💓','💗','💖','💘','💝','💟','☮️','✝️','☪️','🕉','☸️','✡️','🔯','🕎','☯️','☦️','🛐','⛎','♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓','🆔','⚛️','🉑','☢️','☣️','📴','📳','🈶','🈚','🈸','🈺','🈷️','✴️','🆚','💮','🉐','㊙️','㊗️','🈴','🈵','🈹','🈲','🅰️','🅱️','🆎','🆑','🅾️','🆘','❌','⭕','🛑','⛔','📛','🚫','💯','💢','♨️','🚷','🚯','🚳','🚱','🔞','📵','🚭','❗','❕','❓','❔','‼️','⁉️','🔅','🔆','〽️','⚠️','🚸','🔱','⚜️','🔰','♻️','✅','🈯','💹','❇️','✳️','❎','🌐','💠','Ⓜ️','🌀','💤','🏧','🚾','♿','🅿️','🛗','🈳','🈂️','🛂','🛃','🛄','🛅','🚹','🚺','🚼','🚻','🚮','🎦','📶','🈁','🔣','ℹ️','🔤','🔡','🔠','🆖','🆗','🆙','🆒','🆕','🆓','0️⃣','1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟','🔢','#️⃣','*️⃣','⏏️','▶️','⏸','⏯','⏹','⏺','⏭','⏮','⏩','⏪','⏫','⏬','◀️','🔼','🔽','➡️','⬅️','⬆️','⬇️','↗️','↘️','↙️','↖️','↕️','↔️','↩️','↪️','⤴️','⤵️','🔀','🔁','🔂','🔄','🔃','🎵','🎶','➕','➖','➗','✖️','♾','💲','💱','™️','©️','®️','👁️‍🗨️','🔚','🔙','🔛','🔝','🔜','〰️','➰','➿','✔️','☑️','🔘','🔴','🟠','🟡','🟢','🔵','🟣','⚫','⚪','🟤','🔺','🔻','🔸','🔹','🔶','🔷','🔳','🔲','▪️','▫️','◾','◽','◼️','◻️','🟥','🟧','🟨','🟩','🟦','🟪','⬛','⬜','🟫','🔈','🔇','🔉','🔊','🔔','🔕','📣','📢','💬','💭','🗯','♠️','♣️','♥️','♦️','🃏','🎴','🀄','🕐','🕑','🕒','🕓','🕔','🕕','🕖','🕗','🕘','🕙','🕚','🕛','🕜','🕝','🕞','🕟','🕠','🕡','🕢','🕣','🕤','🕥','🕦','🕧'];
+
+function setupEmojiPicker() {
+  const panel = $('#emojiPickerPanel');
+  if (!panel) return;
+  panel.innerHTML = '';
+  EMOJIS.forEach(emoji => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = emoji;
+    btn.onclick = (e) => {
+      e.preventDefault();
+      insertEmoji(emoji);
+      panel.classList.remove('show');
+    };
+    panel.appendChild(btn);
+  });
+}
+
+let emojiTarget = null;
+function openEmojiPicker(btn, targetId) {
+  const panel = $('#emojiPickerPanel');
+  emojiTarget = targetId;
+  const rect = btn.getBoundingClientRect();
+  panel.style.top = (rect.bottom + window.scrollY + 5) + 'px';
+  panel.style.left = (rect.left + window.scrollX - 100) + 'px';
+  panel.classList.toggle('show');
+  if (panel.classList.contains('show')) {
+    setTimeout(() => document.addEventListener('click', closeEmojiPickerOutside), 10);
+  }
+}
+
+function closeEmojiPickerOutside(e) {
+  const panel = $('#emojiPickerPanel');
+  if (!panel.contains(e.target) && !e.target.closest('button[onclick*="openEmojiPicker"]')) {
+    panel.classList.remove('show');
+    document.removeEventListener('click', closeEmojiPickerOutside);
+  }
+}
+
+function insertEmoji(emoji) {
+  if (!emojiTarget) return;
+  if (emojiTarget === 'cardFullInput') {
+    const editor = $('#cardFullInput');
+    editor.focus();
+    document.execCommand('insertText', false, emoji);
+  } else {
+    const input = $('#' + emojiTarget);
+    if (input) {
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      const val = input.value;
+      input.value = val.substring(0, start) + emoji + val.substring(end);
+      input.selectionStart = input.selectionEnd = start + emoji.length;
+      input.focus();
+    }
+  }
+}
+
+/* =============== ХРАНИЛИЩЕ =============== */
+function loadData() {
+  const embedded = document.getElementById('wikiEmbeddedData');
+  if (embedded && embedded.textContent.trim()) {
+    try { DATA = JSON.parse(embedded.textContent); return; } catch(e) { console.warn('Ошибка чтения вшитых данных', e); }
+  }
+  try { const raw = localStorage.getItem(LS_KEY_DATA); if (raw) { DATA = JSON.parse(raw); return; } } catch(e) {}
+  DATA = null;
+}
+function saveData() { try { localStorage.setItem(LS_KEY_DATA, JSON.stringify(DATA)); } catch(e) { showToast('Ошибка сохранения'); } }
+
+/* =============== СТАРТОВЫЕ ДАННЫЕ =============== */
+function getInitialData() {
+  return {
+    topBanners: [{ id: 'b-sochi-prepay', color: 'red', icon: '⚠️', text: 'Город Сочи, улица Урожайная (по всей улице);\nГород Сочи, Адлерский район, село Веселое (по всей территории села):\nсотруднику необходимо проинформировать клиента о том, что отгрузка данного заказа возможна только после внесения 100% предоплаты.' }],
+    categories: [
+      { id: 'cat-scripts', title: 'БЫСТРЫЙ СТАРТ / СКРИПТЫ', page: 'main', sections: [
+        { id: 'sec-1796130089388', emoji: '📌', title: 'Расчёт зарплаты', items: [
+          { type: 'card', id: 'c-1796132409821', size: 'M', badge: 'INFO', badgeClass: 'badge-info', title: 'Мотивация ЧАТЫ ГП', desc: '', collapsible: false, fullHTML: '<table><tbody><tr><th>Конверсия из чата в заказ</th><th>% от валовой</th></tr><tr><td><b>&lt; 11%</b></td><td>2,9%</td></tr><tr><td><b>от 11%</b></td><td>3,4%</td></tr><tr><td><b>от 13%</b></td><td>3,7%</td></tr><tr><td><b>от 16%</b></td><td>3,8%</td></tr><tr><td><b>от 18%</b></td><td>3,9%</td></tr><tr><td><b>от 20%</b></td><td>4%</td></tr></tbody></table>' },
+          { type: 'card', id: 'c-1796132873724', size: 'M', badge: 'INFO', badgeClass: 'badge-info', title: 'Единороги', desc: '', collapsible: false, fullHTML: '<table><tbody><tr><th>Стоимость продаж</th><th>Дополнительный % от стоимости продаж</th></tr><tr><td>до 500 000 р.</td><td>1,5% от суммы отгрузки</td></tr><tr><td>от 500 000 р. до 1 000 000 р.</td><td>2% от суммы отгрузки</td></tr><tr><td>от 1 000 000 р.</td><td>3% от суммы отгрузки</td></tr></tbody></table>' },
+          { type: 'card', id: 'c-1796198682018-396', size: 'Full', badge: 'INFO', badgeClass: 'badge-info', title: 'ОПТ/КОРП', desc: '', collapsible: false, fullHTML: '<table><tbody><tr><th>Направление</th><th>Ставка</th></tr><tr><td>Опт / Корп</td><td>1,9% от валовой</td></tr></tbody></table>' }
+        ]},
+        { id: 'sec-scripts', emoji: '⚙️', title: 'Основные скрипты', items: [
+          { type: 'card', id: 'c1', size: 'S', badge: 'INFO', badgeClass: 'badge-info', title: 'Заказы до 2024 года, включая 2024', desc: 'Алгоритм обработки обращений, связанных с качеством товара, приобретённого до 2024 года:', fullHTML: '', collapsible: false },
+          { type: 'card', id: 'c-1795899199161', size: 'S', badge: 'INFO', badgeClass: 'badge-info', title: 'Обмен и возврат', desc: 'Потребитель вправе отказаться от товара в любое время до его передачи, а после передачи товара — в течение семи дней.', fullHTML: '', collapsible: false },
+          { type: 'card', id: 'c-1795899649792', size: 'S', badge: 'INFO', badgeClass: 'badge-info', title: 'Рекламация в ЛК', desc: 'Обращение можно зарегистрировать через личный кабинет.', fullHTML: '', collapsible: false },
+          { type: 'card', id: 'c-1795899778060', size: 'S', badge: 'INFO', badgeClass: 'badge-info', title: 'Подтверждение в MAX', desc: 'В MAX можно подтвердить доставку без звонка: за день до доставки вам поступит уведомление в приложение. Звонить не будут.', fullHTML: '', collapsible: false },
+          { type: 'card', id: 'c-1795900708092', size: 'S', badge: 'INFO', badgeClass: 'badge-info', title: 'Товар на выбор', desc: 'Мы не осуществляем доставку товара «на выбор» или «посмотреть». Все характеристики и фотографии товаров размещены на сайте — с ними можно ознакомиться заранее.', fullHTML: '', collapsible: false },
+          { type: 'card', id: 'c-1795900890427', size: 'S', badge: 'INFO', badgeClass: 'badge-info', title: 'Точное время доставки', desc: 'За день до доставки позвоните нам на линию — вас соединят с водителем, и он назовёт точное время доставки.', fullHTML: '', collapsible: false }
+        ]}
+      ]},
+      { id: 'cat-delivery', title: 'ДОСТАВКА И УСЛОВИЯ', page: 'main', sections: [
+        { id: 'sec-regions', emoji: '🚚', title: 'Доставка и условия', items: [
+          { type: 'card', id: 'c-stub-delivery', size: 'M', badge: 'INFO', badgeClass: 'badge-info', title: 'Раздел в наполнении', desc: 'Здесь появятся скрипты и правила по доставке и условиям работы.', fullHTML: '', collapsible: false },
+          { type: 'card', id: 'c-stub-delivery-2', size: 'M', badge: 'INFO', badgeClass: 'badge-info', title: 'Второй блок M', desc: 'Два блока M стоят в одной строке.', fullHTML: '', collapsible: false }
+        ]}
+      ]},
+      { id: 'cat-products', title: 'ТОВАРЫ И ПОДБОР', page: 'main', sections: [
+        { id: 'sec-geberit', emoji: '🛒', title: 'Подбор товара', items: [
+          { type: 'card', id: 'c-stub-products', size: 'M', badge: 'INFO', badgeClass: 'badge-info', title: 'Раздел в наполнении', desc: 'Здесь появятся инструкции по подбору и заказу товара.', fullHTML: '', collapsible: false }
+        ]}
+      ]},
+      { id: 'cat-podbor', title: 'ПОДБОР ГП', page: 'podbor', sections: [
+        { id: 'sec-podbor-1', emoji: '🔧', title: 'Алгоритм подбора', items: [
+          { type: 'card', id: 'c-podbor-1', size: 'M', badge: 'INFO', badgeClass: 'badge-info', title: 'Раздел в наполнении', desc: 'Здесь появится инструкция по подбору ГП.', fullHTML: '', collapsible: false }
+        ]}
+      ]},
+      { id: 'cat-info', title: 'ИНФОРМАЦИЯ ГО', page: 'info', sections: [
+        { id: 'sec-info-1', emoji: '📋', title: 'Общая информация', items: [
+          { type: 'card', id: 'c-info-1', size: 'M', badge: 'INFO', badgeClass: 'badge-info', title: 'Раздел в наполнении', desc: 'Здесь появится информация по ГО.', fullHTML: '', collapsible: false }
+        ]}
+      ]}
+    ]
+  };
+}
+
+/* =============== МИГРАЦИЯ =============== */
+function migrateData() {
+  if (!DATA) return;
+  let changed = false;
+  (DATA.categories || []).forEach(cat => {
+    if (cat.page === undefined) {
+      if (cat.id === 'cat-podbor') cat.page = 'podbor';
+      else if (cat.id === 'cat-info') cat.page = 'info';
+      else cat.page = 'main';
+      changed = true;
+    }
+    (cat.sections || []).forEach(sec => {
+      if (Array.isArray(sec.items) && !sec.cards) {
+        sec.items = sec.items.map(it => it.type ? it : { type: 'card', ...it });
+      } else {
+        const items = [];
+        (sec.bannersTop || []).forEach(b => items.push({ type: 'banner', ...b }));
+        (sec.cards || []).forEach(c => items.push({ type: 'card', ...c }));
+        (sec.bannersBottom || []).forEach(b => items.push({ type: 'banner', ...b }));
+        sec.items = items;
+        delete sec.cards; delete sec.bannersTop; delete sec.bannersBottom;
+        changed = true;
+      }
+    });
+  });
+  if (changed) saveData();
+}
+
+function getVisibleCategories() {
+  if (!DATA) return [];
+  return DATA.categories.filter(c => c.page === currentPage);
+}
+
+/* =============== РЕНДЕР =============== */
+function renderAll() {
+  renderSidebar();
+  renderTabs();
+  renderSections();
+  renderTopBanners();
+  renderAdminTree();
+  updatePageTabs();
+}
+
+function updatePageTabs() {
+  $$('.page-tab').forEach(b => b.classList.toggle('active', b.dataset.page === currentPage));
+}
+
+function switchPage(page) {
+  currentPage = page;
+  localStorage.setItem(LS_KEY_PAGE, page);
+  currentSectionId = null;
+  if (window.innerWidth <= 900) $('#sidebar').classList.remove('open');
+  renderAll();
+  const first = getVisibleCategories()[0];
+  if (first && first.sections[0]) setActiveSection(first.sections[0].id);
+}
+
+function renderSidebar() {
+  const menu = $('#sidebarMenu');
+  const controls = $('#sidebarBottomControls');
+  menu.innerHTML = '';
+  controls.style.display = editModeOn ? 'flex' : 'none';
+  const cats = getVisibleCategories();
+  if (cats.length === 0) {
+    $('#emptyState').style.display = 'block';
+    const hint = document.createElement('div');
+    hint.className = 'tree-empty';
+    hint.style.cssText = 'color:var(--sidebar-text);padding:16px;text-align:center;font-size:13px;line-height:1.5;';
+    hint.innerHTML = 'На этой странице пока нет категорий.<br><br>' + (editModeOn ? '<button class="btn-add-cat" style="width:100%;" onclick="addCategory()">+ Добавить категорию</button>' : 'Включите режим редактирования (✏️), чтобы добавить контент.');
+    menu.appendChild(hint);
+    return;
+  }
+  $('#emptyState').style.display = 'none';
+  cats.forEach(cat => {
+    const g = document.createElement('div');
+    g.className = 'group-title'; g.dataset.catId = cat.id;
+    g.innerHTML = `
+      <div style="display:flex; align-items:center; gap:6px; flex:1;">
+        <span class="drag-handle">⋮⋮</span>
+        <span contenteditable="true" data-edit-type="cat-title" data-cat-id="${esc(cat.id)}">${esc(cat.title)}</span>
+      </div>
+      <div style="display:flex; gap:4px;">
+        <button class="add-sec-cat-btn" onclick="addSection('${esc(cat.id)}')" title="Добавить раздел">+</button>
+        <button class="cat-del-btn" onclick="deleteCategory('${esc(cat.id)}')" title="Удалить">✖</button>
+      </div>`;
+    menu.appendChild(g);
+    cat.sections.forEach(sec => {
+      const a = document.createElement('a');
+      a.href = '#' + sec.id; a.dataset.target = sec.id; a.dataset.secId = sec.id;
+      if (sec.id === currentSectionId) a.classList.add('active');
+      a.innerHTML = `
+        <span class="drag-handle">⋮⋮</span>
+        <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('${esc(sec.id)}', this)">${esc(sec.emoji)}</span>
+        <span contenteditable="true" data-edit-type="sidebar-title" data-sec-id="${esc(sec.id)}">${esc(sec.title)}</span>
+        <button class="sec-del-btn" onclick="deleteSection(event, '${esc(sec.id)}')" title="Удалить">✖</button>`;
+      menu.appendChild(a);
+    });
+  });
+}
+
+function renderTabs() {
+  const tabs = $('#widgetTabs');
+  const addBtn = tabs.querySelector('.add-tab-btn-inline');
+  tabs.querySelectorAll('a').forEach(a => a.remove());
+  const cats = getVisibleCategories();
+  if (!cats.length || !cats.some(c => c.sections.length)) {
+    const placeholder = document.createElement('a');
+    placeholder.style.cssText = 'cursor:default;color:var(--text-muted);font-style:italic;';
+    placeholder.textContent = editModeOn ? 'Пока нет разделов — добавьте категорию и раздел' : 'Пока нет разделов';
+    tabs.insertBefore(placeholder, addBtn);
+  }
+  cats.forEach(cat => cat.sections.forEach(sec => {
+    const a = document.createElement('a');
+    a.href = '#' + sec.id; a.dataset.target = sec.id;
+    a.innerHTML = `<span contenteditable="true" data-edit-type="tab-title" data-tab-id="${esc(sec.id)}">${esc(sec.title)}</span>`;
+    tabs.insertBefore(a, addBtn);
+  }));
+  addBtn.onclick = () => {
+    let catsNow = getVisibleCategories();
+    if (!catsNow.length) {
+      const title = prompt('Сначала создадим категорию. Название:', 'Новая категория');
+      if (!title) return;
+      DATA.categories.push({ id: uid('cat'), title: title.trim(), sections: [], page: currentPage });
+      saveData();
+      catsNow = getVisibleCategories();
+    }
+    const secTitle = prompt('Название вкладки (раздела):', 'Новая вкладка');
+    if (!secTitle) return;
+    catsNow[0].sections.push({ id: uid('sec'), emoji: '📄', title: secTitle.trim(), items: [] });
+    saveData(); renderAll(); showToast('Вкладка добавлена');
+  };
+}
+
+function renderSections() {
+  const container = $('#sectionsContainer');
+  container.innerHTML = '';
+  getVisibleCategories().forEach(cat => cat.sections.forEach(sec => {
+    const section = document.createElement('section');
+    section.className = 'section-block'; section.id = sec.id;
+    section.innerHTML = `
+      <div class="section-header">
+        <div class="section-title">
+          <span>${esc(sec.emoji)}</span>
+          <span contenteditable="true" data-edit-type="section-title" data-sec-id="${esc(sec.id)}">${esc(sec.title)}</span>
+        </div>
+        <div class="section-edit-controls">
+          <button onclick="moveSection('${esc(sec.id)}', -1)" title="Вверх">↑</button>
+          <button onclick="moveSection('${esc(sec.id)}', 1)" title="Вниз">↓</button>
+          <button onclick="openSectionEmojiPicker('${esc(sec.id)}', this)" title="Сменить смайл">😀</button>
+          <button onclick="deleteSection(event, '${esc(sec.id)}')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
+        </div>
+      </div>
+      <div class="section-flow" id="flow-${esc(sec.id)}"></div>
+      <button class="add-banner-btn" onclick="addSectionItemBanner('${esc(sec.id)}', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button>`;
+    container.appendChild(section);
+    renderSectionItems(sec, section.querySelector('.section-flow'));
+  }));
+}
+
+function renderSectionItems(sec, flow) {
+  flow.innerHTML = '';
+  const addTop = document.createElement('button');
+  addTop.className = 'add-item-between';
+  addTop.textContent = '+ Баннер в начало раздела';
+  addTop.onclick = () => addSectionItemBanner(sec.id, null);
+  flow.appendChild(addTop);
+  let row = null;
+  sec.items.forEach(item => {
+    if (item.type === 'banner') {
+      if (row) { finalizeCardsRow(row, sec); row = null; }
+      flow.appendChild(makeBannerEl(item, 'section', sec.id));
+      const addAfter = document.createElement('button');
+      addAfter.className = 'add-item-between';
+      addAfter.textContent = '+ Баннер после баннера';
+      addAfter.onclick = () => addSectionItemBanner(sec.id, item.id);
+      flow.appendChild(addAfter);
+    } else if (item.type === 'scenario') {
+      if (row) { finalizeCardsRow(row, sec); row = null; }
+      flow.appendChild(makeScenarioEl(sec, item));
+    } else {
+      if (!row) { row = document.createElement('div'); row.className = 'cards-row'; flow.appendChild(row); }
+      row.appendChild(makeCardEl(sec, item));
+    }
+  });
+  if (row) finalizeCardsRow(row, sec);
+  const addCard = document.createElement('button');
+  addCard.className = 'add-card-btn';
+  addCard.style.width = '100%';
+  addCard.textContent = '+ Добавить карточку';
+  addCard.onclick = () => addCardToSection(sec.id);
+  flow.appendChild(addCard);
+  const addSc = document.createElement('button');
+  addSc.className = 'add-card-btn';
+  addSc.style.cssText = 'width:100%;margin-top:8px;border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,0.08);';
+  addSc.textContent = '🎯 Добавить сценарий';
+  addSc.onclick = () => createScenarioInSection(sec.id);
+  flow.appendChild(addSc);
+}
+
+function finalizeCardsRow(row, sec) {
+  const addBtn = document.createElement('button');
+  addBtn.className = 'add-card-btn';
+  addBtn.textContent = '+ Карточка';
+  addBtn.onclick = () => addCardToSection(sec.id);
+  row.appendChild(addBtn);
+}
+
+function reorderSectionItems(secId, draggedId, targetId) {
+  const sec = findSection(secId); if (!sec) return;
+  const from = sec.items.findIndex(x => x.id === draggedId);
+  const to = sec.items.findIndex(x => x.id === targetId);
+  if (from < 0 || to < 0 || from === to) return;
+  const [moved] = sec.items.splice(from, 1);
+  sec.items.splice(to, 0, moved);
+  saveData(); renderAll();
+}
+
+function makeCardEl(sec, card) {
+  const el = document.createElement('div');
+  el.className = 'card-item size-' + card.size;
+  el.dataset.id = card.id;
+  el.dataset.secId = sec.id;
+  el.dataset.type = 'card';
+  el.draggable = editModeOn;
+
+  const hasFull = !!card.fullHTML;
+  const hasDesc = !!(card.desc && card.desc.trim());
+  let bodyHTML = '';
+  let showFold = false;
+  if (hasFull && hasDesc && card.collapsible) {
+    showFold = true; el.classList.add('card-collapsible');
+    bodyHTML = `<div class="card-desc">${esc(card.desc)}</div><div class="card-fold">${card.fullHTML}</div>`;
+  } else if (hasFull && !hasDesc) {
+    bodyHTML = `<div class="card-full-text" style="margin-top:10px;">${card.fullHTML}</div>`;
+    el.classList.add('card-has-table');
+  } else if (hasDesc) {
+    bodyHTML = `<div class="card-desc">${esc(card.desc)}</div>`;
+  }
+  const foldArrow = showFold ? `<button class="card-fold-arrow" onclick="event.stopPropagation(); toggleCardFold(this)" title="Развернуть/свернуть">▶</button>` : '';
+
+  el.innerHTML = `
+    <div class="card-content">
+      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
+        <div class="card-badge ${esc(card.badgeClass || 'badge-info')}">${esc(card.badge || 'INFO')}</div>
+        <div class="card-size-btns">
+          ${['S','M','L','Full'].map(s => `<button class="${card.size===s?'active':''}" onclick="event.stopPropagation(); changeCardSize('${esc(sec.id)}','${esc(card.id)}','${s}')">${s}</button>`).join('')}
+        </div>
+        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
+      </div>
+      <div class="card-title-row">
+        <div class="card-title">${esc(card.title)}</div>
+        ${foldArrow}
+      </div>
+      ${bodyHTML}
+      <div class="card-edit-tools">
+        <button onclick="event.stopPropagation(); moveSectionItem('${esc(sec.id)}','${esc(card.id)}',-1)" title="Выше">↑</button>
+        <button onclick="event.stopPropagation(); moveSectionItem('${esc(sec.id)}','${esc(card.id)}',1)" title="Ниже">↓</button>
+        <button onclick="event.stopPropagation(); openCardEditor('${esc(sec.id)}','${esc(card.id)}')">✏️ Изменить</button>
+        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, '${esc(sec.id)}','${esc(card.id)}')">🗑️</button>
+      </div>
+    </div>`;
+
+  const dupBtn = document.createElement('button');
+  dupBtn.className = 'dup-card-btn';
+  dupBtn.textContent = '📋 Дублировать';
+  dupBtn.onclick = (e) => { e.stopPropagation(); duplicateCard(sec.id, card.id); };
+  el.appendChild(dupBtn);
+
+  el.addEventListener('click', (e) => {
+    if (e.target.closest('button') || e.target.closest('[contenteditable]') || e.target.closest('.drag-handle') || e.target.classList.contains('dup-card-btn')) return;
+    if (e.target.closest('.panel-img')) return;
+    if (editModeOn) { openCardEditor(sec.id, card.id); return; }
+    openCardPanel(sec, card);
+  });
+
+  el.addEventListener('dragstart', (e) => {
+    if (!editModeOn) { e.preventDefault(); return; }
+    draggedItem = { secId: sec.id, itemId: card.id };
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', card.id);
+    setTimeout(() => el.classList.add('dragging'), 0);
+    document.body.classList.add('is-dragging');
+  });
+  el.addEventListener('dragend', () => {
+    el.classList.remove('dragging');
+    document.body.classList.remove('is-dragging');
+    $$('.card-item.drag-over, .banner-item.drag-over, .scenario-block.drag-over, .cards-row.drag-over-empty').forEach(x => x.classList.remove('drag-over', 'drag-over-empty'));
+    draggedItem = null;
+  });
+  el.addEventListener('dragover', (e) => {
+    if (!editModeOn || !draggedItem) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    el.classList.add('drag-over');
+  });
+  el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+  el.addEventListener('drop', (e) => {
+    if (!editModeOn || !draggedItem) return;
+    e.preventDefault(); e.stopPropagation();
+    el.classList.remove('drag-over');
+    if (draggedItem.secId === sec.id && draggedItem.itemId !== card.id) {
+      reorderSectionItems(sec.id, draggedItem.itemId, card.id);
+    }
+    draggedItem = null;
+  });
+  return el;
+}
+
+function duplicateCard(secId, cardId) {
+  const sec = findSection(secId); if (!sec) return;
+  const card = sec.items.find(x => x.id === cardId && x.type === 'card');
+  if (!card) return;
+  const copy = JSON.parse(JSON.stringify(card));
+  copy.id = uid('c');
+  const idx = sec.items.findIndex(x => x.id === cardId);
+  sec.items.splice(idx + 1, 0, copy);
+  saveData(); renderAll();
+  showToast('Карточка продублирована');
+}
+
+function toggleCardFold(btn) { btn.closest('.card-item').classList.toggle('fold-open'); }
+
+/* =============== СЦЕНАРИИ (ДЕРЕВО) =============== */
+function makeScenarioEl(sec, scenario) {
+  const el = document.createElement('div');
+  el.className = 'scenario-block';
+  el.dataset.id = scenario.id;
+  el.dataset.secId = sec.id;
+  el.dataset.type = 'scenario';
+  el.draggable = editModeOn;
+  el.appendChild(buildScenarioNode(scenario));
+
+  const dupBtn = document.createElement('button');
+  dupBtn.className = 'dup-card-btn';
+  dupBtn.style.top = '-16px';
+  dupBtn.textContent = '📋 Дублировать';
+  dupBtn.onclick = (e) => { e.stopPropagation(); duplicateScenario(sec.id, scenario.id); };
+  el.appendChild(dupBtn);
+
+  el.addEventListener('click', (e) => {
+    if (!editModeOn) return;
+    if (e.target.closest('button')) return;
+    if (e.target.closest('.scenario-answer')) return;
+    if (e.target.classList.contains('dup-card-btn')) return;
+    editScenario(sec.id, scenario.id);
+  });
+
+  el.addEventListener('dragstart', (e) => {
+    if (!editModeOn) { e.preventDefault(); return; }
+    draggedItem = { secId: sec.id, itemId: scenario.id };
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', scenario.id);
+    setTimeout(() => el.classList.add('dragging'), 0);
+    document.body.classList.add('is-dragging');
+  });
+  el.addEventListener('dragend', () => {
+    el.classList.remove('dragging');
+    document.body.classList.remove('is-dragging');
+    $$('.card-item.drag-over, .banner-item.drag-over, .scenario-block.drag-over, .cards-row.drag-over-empty').forEach(x => x.classList.remove('drag-over', 'drag-over-empty'));
+    draggedItem = null;
+  });
+  el.addEventListener('dragover', (e) => {
+    if (!editModeOn || !draggedItem) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    el.classList.add('drag-over');
+  });
+  el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+  el.addEventListener('drop', (e) => {
+    if (!editModeOn || !draggedItem) return;
+    e.preventDefault(); e.stopPropagation();
+    el.classList.remove('drag-over');
+    if (draggedItem.secId === sec.id && draggedItem.itemId !== scenario.id) {
+      reorderSectionItems(sec.id, draggedItem.itemId, scenario.id);
+    }
+    draggedItem = null;
+  });
+  const tools = document.createElement('div');
+  tools.className = 'scenario-edit-tools';
+  tools.innerHTML =
+    '<button type="button" onclick="event.stopPropagation(); moveSectionItem(\'' + esc(sec.id) + '\',\'' + esc(scenario.id) + '\',-1)" title="Выше">↑</button>' +
+    '<button type="button" onclick="event.stopPropagation(); moveSectionItem(\'' + esc(sec.id) + '\',\'' + esc(scenario.id) + '\',1)" title="Ниже">↓</button>' +
+    '<button type="button" onclick="event.stopPropagation(); editScenario(\'' + esc(sec.id) + '\',\'' + esc(scenario.id) + '\')">✏️ Изменить</button>' +
+    '<button type="button" class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event,\'' + esc(sec.id) + '\',\'' + esc(scenario.id) + '\')">🗑️</button>';
+  el.appendChild(tools);
+  return el;
+}
+
+function duplicateScenario(secId, scenarioId) {
+  const sec = findSection(secId); if (!sec) return;
+  const sc = sec.items.find(x => x.id === scenarioId && x.type === 'scenario');
+  if (!sc) return;
+  const copy = JSON.parse(JSON.stringify(sc));
+  copy.id = uid('sc');
+  const idx = sec.items.findIndex(x => x.id === scenarioId);
+  sec.items.splice(idx + 1, 0, copy);
+  saveData(); renderAll();
+  showToast('Сценарий продублирован');
+}
+
+function buildScenarioNode(node) {
+  const wrap = document.createElement('div');
+  const q = document.createElement('div');
+  q.className = 'scenario-question';
+  q.textContent = node.question || 'Условие';
+  wrap.appendChild(q);
+  const ansWrap = document.createElement('div');
+  ansWrap.className = 'scenario-answers';
+  (node.answers || []).forEach(ans => {
+    const ansEl = document.createElement('div');
+    ansEl.className = 'scenario-answer';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'scenario-answer-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = esc(ans.icon || '👉') + ' ' + esc(ans.text || '');
+    ansEl.appendChild(btn);
+    const detail = document.createElement('div');
+    detail.style.display = 'none';
+    ansEl.appendChild(detail);
+    if (ans.next) {
+      const nextWrap = document.createElement('div');
+      nextWrap.className = 'scenario-next-wrap';
+      nextWrap.appendChild(buildScenarioNode(ans.next));
+      detail.appendChild(nextWrap);
+    } else {
+      const res = document.createElement('div');
+      res.className = 'scenario-result';
+      res.innerHTML = '<div class="scenario-result-title">' + esc(ans.resultTitle || ans.text || '') + '</div><div class="scenario-result-text">' + (ans.result || '') + '</div>';
+      detail.appendChild(res);
+    }
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (editModeOn) return;
+      const wasPicked = ansEl.classList.contains('picked');
+      ansWrap.querySelectorAll('.scenario-answer').forEach(a => {
+        a.classList.remove('picked');
+        const d = a.querySelector(':scope > div');
+        if (d) d.style.display = 'none';
+        const b = a.querySelector(':scope > .scenario-answer-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasPicked) {
+        ansEl.classList.add('picked');
+        detail.style.display = 'block';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+    ansWrap.appendChild(ansEl);
+  });
+  wrap.appendChild(ansWrap);
+  return wrap;
+}
+
+/* =============== БАННЕРЫ =============== */
+function renderTopBanners() {
+  const area = $('#topBannersArea');
+  area.innerHTML = '';
+  (DATA.topBanners || []).forEach(b => area.appendChild(makeBannerEl(b, 'top', '')));
+}
+
+function makeBannerEl(b, scope, secId) {
+  const div = document.createElement('div');
+  div.className = 'banner-item banner-' + (b.color || 'red');
+  div.dataset.bannerId = b.id;
+  div.draggable = editModeOn;
+  div.innerHTML = `
+    <span class="banner-icon">${esc(b.icon || '📌')}</span>
+    <span class="banner-text">${esc(b.text || '')}</span>
+    <div class="banner-move-tools">
+      ${scope === 'section' ? `<button onclick="moveSectionItem('${esc(secId)}','${esc(b.id)}',-1)" title="Выше">↑</button>
+      <button onclick="moveSectionItem('${esc(secId)}','${esc(b.id)}',1)" title="Ниже">↓</button>` : ''}
+      <button onclick="duplicateBanner('${scope}','${esc(secId)}','${esc(b.id)}')" title="Дублировать">📋</button>
+      <button onclick="deleteSectionItem(event, '${esc(secId)}','${esc(b.id)}')" title="Удалить">🗑️</button>
+      <button onclick="editBanner('${scope}','${esc(secId)}','${esc(b.id)}')" title="Изменить">✏️</button>
+    </div>`;
+  if (scope === 'section') {
+    div.addEventListener('dragstart', (e) => {
+      if (!editModeOn) { e.preventDefault(); return; }
+      draggedItem = { secId, itemId: b.id };
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', b.id);
+      setTimeout(() => div.classList.add('dragging'), 0);
+      document.body.classList.add('is-dragging');
+    });
+    div.addEventListener('dragend', () => {
+      div.classList.remove('dragging');
+      document.body.classList.remove('is-dragging');
+      $$('.card-item.drag-over, .banner-item.drag-over, .scenario-block.drag-over, .cards-row.drag-over-empty').forEach(x => x.classList.remove('drag-over', 'drag-over-empty'));
+      draggedItem = null;
+    });
+    div.addEventListener('dragover', (e) => {
+      if (!editModeOn || !draggedItem) return;
+      e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+      div.classList.add('drag-over');
+    });
+    div.addEventListener('dragleave', () => div.classList.remove('drag-over'));
+    div.addEventListener('drop', (e) => {
+      if (!editModeOn || !draggedItem) return;
+      e.preventDefault(); e.stopPropagation();
+      div.classList.remove('drag-over');
+      if (draggedItem.secId === secId && draggedItem.itemId !== b.id) {
+        reorderSectionItems(secId, draggedItem.itemId, b.id);
+      }
+      draggedItem = null;
+    });
+  }
+  return div;
+}
+
+function duplicateBanner(scope, secId, bannerId) {
+  if (scope === 'top') {
+    const b = DATA.topBanners.find(x => x.id === bannerId);
+    if (!b) return;
+    const copy = JSON.parse(JSON.stringify(b));
+    copy.id = uid('b');
+    const idx = DATA.topBanners.findIndex(x => x.id === bannerId);
+    DATA.topBanners.splice(idx + 1, 0, copy);
+  } else {
+    const sec = findSection(secId); if (!sec) return;
+    const b = sec.items.find(x => x.id === bannerId && x.type === 'banner');
+    if (!b) return;
+    const copy = JSON.parse(JSON.stringify(b));
+    copy.id = uid('b');
+    const idx = sec.items.findIndex(x => x.id === bannerId);
+    sec.items.splice(idx + 1, 0, copy);
+  }
+  saveData(); renderAll(); showToast('Баннер продублирован');
+}
+
+function renderAdminTree() {
+  const tree = $('#adminTree');
+  tree.innerHTML = '';
+  const cats = getVisibleCategories();
+  if (!cats.length) { tree.innerHTML = '<div class="tree-empty">Раздел пуст.<br>Нажмите «+ Добавить категорию» в сайдбаре.</div>'; return; }
+  cats.forEach(cat => {
+    const catDiv = document.createElement('div');
+    catDiv.className = 'tree-cat';
+    catDiv.innerHTML = `<div class="tree-cat-head">
+      <span class="tree-name">${esc(cat.title)}</span>
+      <span class="tree-count">${cat.sections.length}</span>
+      <div class="tree-tools">
+        <button onclick="addSection('${esc(cat.id)}')" title="Добавить раздел">➕</button>
+        <button onclick="renameCategory('${esc(cat.id)}')" title="Переименовать">✏️</button>
+        <button class="tree-del" onclick="deleteCategory('${esc(cat.id)}')" title="Удалить">🗑️</button>
+      </div></div>`;
+    const secWrap = document.createElement('div');
+    secWrap.className = 'tree-sec';
+    cat.sections.forEach(sec => {
+      const secDiv = document.createElement('div');
+      secDiv.innerHTML = `<div class="tree-sec-head">
+        <span class="tree-name" onclick="scrollToSection('${esc(sec.id)}')">${esc(sec.emoji)} ${esc(sec.title)}</span>
+        <span class="tree-count">${sec.items.length}</span>
+        <div class="tree-tools">
+          <button onclick="openAddCardFromTree('${esc(sec.id)}')" title="Добавить карточку">➕</button>
+          <button onclick="createScenarioInSection('${esc(sec.id)}')" title="Добавить сценарий">🎯</button>
+          <button onclick="renameSection('${esc(sec.id)}')" title="Переименовать">✏️</button>
+          <button class="tree-del" onclick="deleteSection(event, '${esc(sec.id)}')" title="Удалить">🗑️</button>
+        </div></div>`;
+      sec.items.forEach(it => {
+        const c = document.createElement('div');
+        c.className = 'tree-card';
+        if (it.type === 'banner') {
+          c.innerHTML = `<span class="tree-name" onclick="editBanner('section','${esc(sec.id)}','${esc(it.id)}')">🟧 Баннер: ${esc((it.text||'').slice(0,30))}…</span>
+            <div class="tree-tools">
+              <button onclick="editBanner('section','${esc(sec.id)}','${esc(it.id)}')" title="Изменить">✏️</button>
+              <button class="tree-del" onclick="deleteSectionItem(event, '${esc(sec.id)}','${esc(it.id)}')" title="Удалить">🗑️</button>
+            </div>`;
+        } else if (it.type === 'scenario') {
+          c.innerHTML = `<span class="tree-name" onclick="editScenario('${esc(sec.id)}','${esc(it.id)}')">🎯 Сценарий: ${esc((it.question||'').slice(0,30))}…</span>
+            <div class="tree-tools">
+              <button onclick="editScenario('${esc(sec.id)}','${esc(it.id)}')" title="Изменить">✏️</button>
+              <button class="tree-del" onclick="deleteSectionItem(event, '${esc(sec.id)}','${esc(it.id)}')" title="Удалить">🗑️</button>
+            </div>`;
+        } else {
+          c.innerHTML = `<span class="tree-name" onclick="openCardEditor('${esc(sec.id)}','${esc(it.id)}')">${esc(it.title)}</span>
+            <div class="tree-tools">
+              <button onclick="openCardEditor('${esc(sec.id)}','${esc(it.id)}')" title="Изменить">✏️</button>
+              <button class="tree-del" onclick="deleteSectionItem(event, '${esc(sec.id)}','${esc(it.id)}')" title="Удалить">🗑️</button>
+            </div>`;
+        }
+        secDiv.appendChild(c);
+      });
+      secWrap.appendChild(secDiv);
+    });
+    catDiv.appendChild(secWrap);
+    tree.appendChild(catDiv);
+  });
+}
+
+/* =============== ПОИСК =============== */
+function applySearch(q) {
+  q = (q || '').toLowerCase().trim();
+  $$('.card-item').forEach(card => {
+    if (!q) { card.classList.remove('hidden'); return; }
+    card.classList.toggle('hidden', !card.textContent.toLowerCase().includes(q));
+  });
+  $$('.scenario-block').forEach(sc => {
+    if (!q) { sc.style.display = ''; return; }
+    sc.style.display = sc.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+  $$('.section-block').forEach(sec => {
+    const anyVisible = sec.querySelector('.card-item:not(.hidden), .scenario-block:not([style*="display: none"])');
+    sec.style.display = (q && !anyVisible) ? 'none' : '';
+  });
+}
+
+/* =============== СЕКЦИИ =============== */
+function findCategoryBySection(secId) { return DATA.categories.find(c => c.sections.some(s => s.id === secId)); }
+function findSection(secId) { for (const c of DATA.categories) { const s = c.sections.find(s => s.id === secId); if (s) return s; } return null; }
+function addCategory() {
+  const title = prompt('Название категории:', 'Новая категория'); if (!title) return;
+  DATA.categories.push({ id: uid('cat'), title: title.trim(), sections: [], page: currentPage });
+  saveData(); renderAll(); showToast('Категория добавлена');
+}
+function renameCategory(catId) {
+  const cat = DATA.categories.find(c => c.id === catId); if (!cat) return;
+  const t = prompt('Новое название категории:', cat.title); if (!t) return;
+  cat.title = t.trim(); saveData(); renderAll();
+}
+function deleteCategory(catId) {
+  const cat = DATA.categories.find(c => c.id === catId); if (!cat) return;
+  if (cat.page !== currentPage) { showToast('Эта категория на другой странице'); return; }
+  if (!confirm('Удалить категорию «' + cat.title + '» и все её разделы?')) return;
+  DATA.categories = DATA.categories.filter(c => c.id !== catId);
+  saveData(); renderAll(); showToast('Категория удалена');
+}
+function clearAllCategories() {
+  if (!confirm('Удалить ВСЕ категории на этой странице? Это действие необратимо.')) return;
+  DATA.categories = DATA.categories.filter(c => c.page !== currentPage);
+  DATA.topBanners = [];
+  saveData(); renderAll(); showToast('Страница очищена');
+}
+function addSection(catId) {
+  const cat = DATA.categories.find(c => c.id === catId); if (!cat) return;
+  if (cat.page !== currentPage) { showToast('Эта категория на другой странице'); return; }
+  const title = prompt('Название раздела:', 'Новый раздел'); if (!title) return;
+  cat.sections.push({ id: uid('sec'), emoji: '📄', title: title.trim(), items: [] });
+  saveData(); renderAll(); showToast('Раздел добавлен');
+}
+function renameSection(secId) {
+  const sec = findSection(secId); if (!sec) return;
+  const t = prompt('Новое название раздела:', sec.title); if (!t) return;
+  sec.title = t.trim(); saveData(); renderAll();
+}
+function deleteSection(e, secId) {
+  if (e) { e.stopPropagation(); e.preventDefault(); }
+  const sec = findSection(secId); if (!sec) return;
+  if (!confirm('Удалить раздел «' + sec.title + '»?')) return;
+  const cat = findCategoryBySection(secId);
+  if (cat) cat.sections = cat.sections.filter(s => s.id !== secId);
+  saveData(); renderAll(); showToast('Раздел удалён');
+}
+function moveSection(secId, dir) {
+  const cat = findCategoryBySection(secId); if (!cat) return;
+  const i = cat.sections.findIndex(s => s.id === secId); const j = i + dir;
+  if (j < 0 || j >= cat.sections.length) return;
+  [cat.sections[i], cat.sections[j]] = [cat.sections[j], cat.sections[i]];
+  saveData(); renderAll();
+}
+function scrollToSection(secId) {
+  const el = document.getElementById(secId); if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setActiveSection(secId);
+  if (window.innerWidth <= 900) $('#sidebar').classList.remove('open');
+}
+function setActiveSection(secId) {
+  currentSectionId = secId;
+  $$('.sidebar-menu a').forEach(a => a.classList.toggle('active', a.dataset.secId === secId));
+  const sec = findSection(secId);
+  if (sec) $('#currentSectionTitle').textContent = sec.title;
+}
+function changeEmoji(secId, btn) {
+  const sec = findSection(secId); if (!sec) return;
+  const list = ['📌','⚙️','🚚','🛒','📄','📋','💡','⚠️','✅','❌','🔧','📞','💰','📦','🚀','⭐'];
+  const ch = prompt('Выберите смайл (или введите свой):\n' + list.join(' '), sec.emoji);
+  if (!ch) return;
+  sec.emoji = ch.trim(); saveData(); renderAll();
+}
+
+function openSectionEmojiPicker(secId, btn) {
+  const sec = findSection(secId); if (!sec) return;
+  const panel = $('#emojiPickerPanel');
+  emojiTarget = 'section_emoji_' + secId;
+  const rect = btn.getBoundingClientRect();
+  panel.style.top = (rect.bottom + window.scrollY + 5) + 'px';
+  panel.style.left = (rect.left + window.scrollX - 100) + 'px';
+  panel.classList.toggle('show');
+  if (panel.classList.contains('show')) {
+    setTimeout(() => document.addEventListener('click', closeEmojiPickerOutside), 10);
+  }
+  const oldInsert = window.insertEmoji;
+  window.insertEmoji = function(emoji) {
+    sec.emoji = emoji;
+    saveData(); renderAll();
+    panel.classList.remove('show');
+    window.insertEmoji = oldInsert;
+  };
+}
+
+/* =============== КАРТОЧКИ =============== */
+function addCard(secId) { if (!findSection(secId)) return; openCardEditor(secId, null); }
+function addCardToSection(secId) { addCard(secId); }
+function openAddCardFromTree(secId) { addCard(secId); }
+
+function openCardEditor(secId, cardId) {
+  const sec = findSection(secId); if (!sec) return;
+  const item = cardId ? sec.items.find(c => c.id === cardId && c.type === 'card') : null;
+  currentCardCtx = { secId, cardId: cardId || null };
+  $('#cardTitleInput').value = item ? item.title : '';
+  $('#cardDescInput').value = item ? (item.desc || '') : '';
+  $('#cardCollapsible').checked = item ? !!item.collapsible : false;
+  $('#cardFullInput').innerHTML = item ? (item.fullHTML || '') : '';
+  selectCardSize(item ? item.size : 'M');
+  openModal('cardEditModal');
+}
+function selectCardSize(size) {
+  $$('#cardSizeButtons .size-btn').forEach(b => b.classList.toggle('active', b.dataset.size === size));
+  $('#cardSizeButtons').dataset.selected = size;
+}
+function saveCardEdit() {
+  if (!currentCardCtx) return;
+  const { secId, cardId } = currentCardCtx;
+  const sec = findSection(secId); if (!sec) return;
+  const size = $('#cardSizeButtons').dataset.selected || 'M';
+  const title = $('#cardTitleInput').value.trim() || 'Без названия';
+  const desc = $('#cardDescInput').value.trim();
+  const fullHTML = $('#cardFullInput').innerHTML.trim();
+  const collapsible = $('#cardCollapsible').checked;
+  if (cardId) {
+    const item = sec.items.find(c => c.id === cardId && c.type === 'card');
+    if (item) Object.assign(item, { size, title, desc, fullHTML, collapsible });
+  } else {
+    sec.items.push({ type: 'card', id: uid('c'), size, badge: 'INFO', badgeClass: 'badge-info', title, desc, fullHTML, collapsible });
+  }
+  saveData(); renderAll(); closeModal('cardEditModal'); showToast('Сохранено');
+}
+function changeCardSize(secId, cardId, size) {
+  const sec = findSection(secId); if (!sec) return;
+  const item = sec.items.find(c => c.id === cardId && c.type === 'card'); if (!item) return;
+  item.size = size; saveData(); renderAll();
+}
+function deleteSectionItem(e, secId, itemId) {
+  if (e) { e.stopPropagation(); e.preventDefault(); }
+  const sec = findSection(secId); if (!sec) return;
+  if (!confirm('Удалить этот элемент?')) return;
+  sec.items = sec.items.filter(c => c.id !== itemId);
+  saveData(); renderAll(); showToast('Удалено');
+}
+function moveSectionItem(secId, itemId, dir) {
+  const sec = findSection(secId); if (!sec) return;
+  const i = sec.items.findIndex(c => c.id === itemId); const j = i + dir;
+  if (i < 0 || j < 0 || j >= sec.items.length) return;
+  [sec.items[i], sec.items[j]] = [sec.items[j], sec.items[i]];
+  saveData(); renderAll();
+}
+function openCardPanel(sec, card) {
+  $('#panelTitle').textContent = card.title;
+  let html = '';
+  if (card.desc) html += `<p>${esc(card.desc)}</p>`;
+  if (card.fullHTML) html += card.fullHTML;
+  $('#panelBody').innerHTML = html || '<p style="color:var(--text-muted)">Нет содержимого</p>';
+  $('#sidePanel').classList.add('open'); $('#backdrop').classList.add('show');
+}
+
+/* =============== БАННЕРЫ =============== */
+function addTopBanner() { openBannerModal('top', '', null); }
+function addSectionItemBanner(secId, insertAfterId) { openBannerModal('section', secId, null, insertAfterId); }
+function editBanner(scope, secId, bannerId) { openBannerModal(scope, secId, bannerId, undefined); }
+function openBannerModal(scope, secId, bannerId, insertAfterId) {
+  bannerModalCtx = { scope, secId, itemId: bannerId, insertAfterId, preset: 'red' };
+  let b = null;
+  if (bannerId) {
+    if (scope === 'top') b = (DATA.topBanners || []).find(x => x.id === bannerId);
+    else { const sec = findSection(secId); b = sec && sec.items.find(x => x.id === bannerId && x.type === 'banner'); }
+  }
+  $('#bannerModalTitle').textContent = bannerId ? 'Редактировать баннер' : (scope === 'top' ? 'Новый верхний баннер' : 'Новый баннер раздела');
+  $('#bannerTextInput').value = b ? b.text : '';
+  $('#bannerIconInput').value = b ? (b.icon || '') : '';
+  selectBannerPreset(b ? b.color : 'red');
+  openModal('bannerModal');
+}
+function selectBannerPreset(color) {
+  bannerModalCtx.preset = color;
+  $$('#bannerPresets .banner-preset').forEach(p => p.classList.toggle('active', p.dataset.preset === color));
+}
+function saveBanner() {
+  const text = $('#bannerTextInput').value.trim();
+  const icon = $('#bannerIconInput').value.trim() || '📌';
+  if (!text) { showToast('Введите текст баннера'); return; }
+  const { scope, secId, itemId, insertAfterId, preset } = bannerModalCtx;
+  const b = { type: 'banner', id: itemId || uid('b'), text, icon, color: preset };
+  if (scope === 'top') {
+    DATA.topBanners = DATA.topBanners || [];
+    if (itemId) { const i = DATA.topBanners.findIndex(x => x.id === itemId); if (i >= 0) DATA.topBanners[i] = { id: b.id, text: b.text, icon: b.icon, color: b.color }; }
+    else DATA.topBanners.push({ id: b.id, text: b.text, icon: b.icon, color: b.color });
+  } else {
+    const sec = findSection(secId); if (!sec) return;
+    if (itemId) {
+      const i = sec.items.findIndex(x => x.id === itemId && x.type === 'banner');
+      if (i >= 0) sec.items[i] = b;
+    } else {
+      if (insertAfterId === undefined) sec.items.push(b);
+      else if (insertAfterId === null) sec.items.unshift(b);
+      else {
+        const i = sec.items.findIndex(x => x.id === insertAfterId);
+        if (i < 0) sec.items.push(b); else sec.items.splice(i + 1, 0, b);
+      }
+    }
+  }
+  saveData(); renderAll(); closeModal('bannerModal'); showToast('Баннер сохранён');
+}
+
+/* =============== РЕДАКТОР СЦЕНАРИЕВ (ДЕРЕВО) =============== */
+function createScenarioInSection(secId) {
+  if (!findSection(secId)) return;
+  currentScenarioCtx = { secId, scenarioId: null };
+  $('#scenarioQuestionInput').value = '';
+  scenarioTreeBuffer = { question: '', answers: [{ text: '', icon: '👉', resultTitle: '', result: '' }] };
+  renderScenarioAnswersBuffer();
+  openModal('scenarioEditModal');
+}
+function createScenarioFirst() {
+  const cats = getVisibleCategories();
+  let firstSec = null;
+  for (const c of cats) { if (c.sections && c.sections.length) { firstSec = c.sections[0]; break; } }
+  if (!firstSec) { alert('Сначала создайте хотя бы один раздел'); return; }
+  createScenarioInSection(firstSec.id);
+}
+function editScenario(secId, scenarioId) {
+  const sec = findSection(secId); if (!sec) return;
+  const sc = sec.items.find(x => x.id === scenarioId && x.type === 'scenario');
+  if (!sc) return;
+  currentScenarioCtx = { secId, scenarioId };
+  $('#scenarioQuestionInput').value = sc.question || '';
+  scenarioTreeBuffer = JSON.parse(JSON.stringify({ question: sc.question || '', answers: sc.answers || [] }));
+  if (!scenarioTreeBuffer.answers.length) scenarioTreeBuffer.answers.push({ text: '', icon: '👉', resultTitle: '', result: '' });
+  renderScenarioAnswersBuffer();
+  openModal('scenarioEditModal');
+}
+
+function renderScenarioAnswersBuffer() {
+  const list = $('#scenarioAnswersList');
+  if (!list) return;
+  list.innerHTML = '';
+  list.appendChild(renderAnswersEditor(scenarioTreeBuffer, 0));
+}
+
+function renderAnswersEditor(node, depth) {
+  const box = document.createElement('div');
+  box.style.cssText = 'border-left:' + (depth ? '3px solid #f59e0b' : 'none') + ';padding-left:' + (depth ? '12px' : '0') + ';margin-bottom:10px;';
+  if (depth > 0) {
+    const qRow = document.createElement('div');
+    qRow.style.cssText = 'display:flex;gap:8px;margin-bottom:8px;align-items:center;';
+    qRow.innerHTML = '<span style="font-weight:700;font-size:12px;color:#f59e0b;">Вопрос уровня ' + (depth + 1) + ':</span><input type="text" class="cev-input" placeholder="Вопрос" value="' + esc(node.question || '') + '" data-qnode="1" style="flex:1;">';
+    box.appendChild(qRow);
+    qRow.querySelector('input').addEventListener('input', function() { node.question = this.value; });
+  }
+  node.answers.forEach((ans, i) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'background:var(--bg-main);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;';
+    const isFinal = !ans.next;
+    row.innerHTML = '<div style="display:flex;gap:8px;margin-bottom:8px;align-items:center;">' +
+        '<input type="text" class="cev-input" style="width:70px;" placeholder="Иконка" value="' + esc(ans.icon || '👉') + '" data-field="icon">' +
+        '<input type="text" class="cev-input" style="flex:1;" placeholder="Текст ответа" value="' + esc(ans.text || '') + '" data-field="text">' +
+        '<select class="cev-input" style="width:auto;" data-field="kind">' +
+          '<option value="result"' + (isFinal ? ' selected' : '') + '>Ответ (финал)</option>' +
+          '<option value="next"' + (!isFinal ? ' selected' : '') + '>Переход к вопросу</option>' +
+        '</select>' +
+        '<button type="button" class="cev-btn-cancel" style="width:auto;padding:6px 12px;" data-act="del">✕</button>' +
+      '</div>';
+    if (isFinal) {
+      const resTitle = document.createElement('input');
+      resTitle.type = 'text'; resTitle.className = 'cev-input'; resTitle.style.marginBottom = '8px';
+      resTitle.placeholder = 'Заголовок результата'; resTitle.value = ans.resultTitle || '';
+      resTitle.addEventListener('input', () => ans.resultTitle = resTitle.value);
+      row.appendChild(resTitle);
+      const resArea = document.createElement('textarea');
+      resArea.className = 'cev-input'; resArea.style.minHeight = '70px';
+      resArea.placeholder = 'Текст результата (можно HTML)'; resArea.value = ans.result || '';
+      resArea.addEventListener('input', () => ans.result = resArea.value);
+      row.appendChild(resArea);
+    } else {
+      const nested = document.createElement('div');
+      nested.style.cssText = 'background:rgba(245,158,11,0.06);border:1px dashed #f59e0b;border-radius:8px;padding:10px;margin-top:8px;';
+      nested.appendChild(renderAnswersEditor(ans.next, depth + 1));
+      row.appendChild(nested);
+    }
+    row.querySelector('[data-field="icon"]').addEventListener('input', function(){ ans.icon = this.value; });
+    row.querySelector('[data-field="text"]').addEventListener('input', function(){ ans.text = this.value; });
+    row.querySelector('[data-field="kind"]').addEventListener('change', function(){
+      if (this.value === 'result') { delete ans.next; if (!ans.resultTitle) ans.resultTitle = ''; if (!ans.result) ans.result = ''; }
+      else { delete ans.result; delete ans.resultTitle; ans.next = { question: 'Новый вопрос', answers: [{ text: '', icon: '👉', resultTitle: '', result: '' }] }; }
+      renderScenarioAnswersBuffer();
+    });
+    row.querySelector('[data-act="del"]').addEventListener('click', function(){
+      node.answers.splice(i, 1);
+      if (!node.answers.length) node.answers.push({ text: '', icon: '👉', resultTitle: '', result: '' });
+      renderScenarioAnswersBuffer();
+    });
+    box.appendChild(row);
+  });
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'cev-btn-cancel';
+  addBtn.style.cssText = 'width:100%;padding:8px;font-size:13px;';
+  addBtn.textContent = '+ Добавить ответ на этом уровне';
+  addBtn.onclick = () => { node.answers.push({ text: '', icon: '👉', resultTitle: '', result: '' }); renderScenarioAnswersBuffer(); };
+  box.appendChild(addBtn);
+  return box;
+}
+
+function saveScenarioEdit() {
+  if (!currentScenarioCtx || !scenarioTreeBuffer) return;
+  const sec = findSection(currentScenarioCtx.secId); if (!sec) return;
+  const question = $('#scenarioQuestionInput').value.trim();
+  if (!question) { alert('Введите вопрос'); return; }
+  function cleanNode(node) {
+    node.answers = (node.answers || []).filter(a => (a.text || '').trim() || a.next);
+    node.answers.forEach(a => { if (a.next) cleanNode(a.next); });
+    return node;
+  }
+  scenarioTreeBuffer.question = question;
+  cleanNode(scenarioTreeBuffer);
+  if (!scenarioTreeBuffer.answers.length) { alert('Добавьте хотя бы один ответ'); return; }
+  const sc = { type: 'scenario', id: currentScenarioCtx.scenarioId || uid('sc'), question, answers: scenarioTreeBuffer.answers };
+  const idx = sec.items.findIndex(x => x.id === currentScenarioCtx.scenarioId);
+  if (idx >= 0) sec.items[idx] = sc;
+  else sec.items.push(sc);
+  saveData(); renderAll(); closeModal('scenarioEditModal'); showToast('Сценарий сохранён');
+}
+
+/* =============== РЕЖИМ РЕДАКТИРОВАНИЯ =============== */
+function enterEditMode() {
+  editModeOn = true; document.body.classList.add('edit-mode');
+  localStorage.setItem(LS_KEY_EDIT_MODE, '1');
+  const t = $('#editModeToggle'); if (t) t.checked = true;
+  renderAll();
+  if (window.innerWidth <= 900) $('#sidebar').classList.add('open');
+}
+function exitEditMode() {
+  editModeOn = false; document.body.classList.remove('edit-mode');
+  localStorage.setItem(LS_KEY_EDIT_MODE, '0');
+  const t = $('#editModeToggle'); if (t) t.checked = false;
+  renderAll();
+  if (window.innerWidth <= 900) $('#sidebar').classList.remove('open');
+}
+function toggleAdminPanel() { $('#adminPanel').classList.toggle('open'); }
+
+/* =============== ТЕМА =============== */
+function applyTheme(theme) {
+  document.body.classList.remove('theme-light', 'theme-dark', 'theme-combo');
+  document.body.classList.add(theme);
+  localStorage.setItem(LS_KEY_THEME, theme);
+  $$('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
+  closeModal('themeModal');
+}
+
+/* =============== СОХРАНЕНИЕ ФАЙЛА =============== */
+function downloadCurrentHTML() {
+  var data = DATA;
+  if (!data) { alert('Нет данных для сохранения!'); return; }
+  var clone = document.documentElement.cloneNode(true);
+  clone.querySelector('body').classList.remove('edit-mode');
+  var editables = clone.querySelectorAll('[contenteditable]');
+  for (var i = 0; i < editables.length; i++) editables[i].setAttribute('contenteditable', 'false');
+  var existingScript = clone.querySelector('#wikiEmbeddedData');
+  if (!existingScript) {
+    existingScript = document.createElement('script');
+    existingScript.id = 'wikiEmbeddedData';
+    existingScript.type = 'application/json';
+    clone.querySelector('head').appendChild(existingScript);
+  }
+  existingScript.textContent = JSON.stringify(data).replace(/<\//g, '<\\/');
+  var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  showToast('✅ Файл скачан с вшитыми данными!');
+}
+
+/* =============== ХЕЛПЕРЫ РЕДАКТОРА =============== */
+function insertLink() {
+  const url = prompt('URL ссылки:'); if (!url) return;
+  document.execCommand('createLink', false, url);
+}
+
+function insertImageByUrl() {
+  const url = prompt('Введите URL изображения (https://...):');
+  if (!url) return;
+  const alt = prompt('Подпись (необязательно):', '') || '';
+  document.execCommand('insertHTML', false, `<img src="${esc(url)}" alt="${esc(alt)}" class="panel-img" style="max-width:100%;border-radius:8px;margin:8px 0;cursor:pointer;">`);
+}
+
+function insertImageFromFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 15 * 1024 * 1024) {
+    alert('Файл слишком большой (макс. 15 МБ).');
+    e.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      const MAX_W = 1600;
+      let w = img.width, h = img.height;
+      if (w > MAX_W) { h = Math.round(h * MAX_W / w); w = MAX_W; }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const compressed = canvas.toDataURL('image/jpeg', 0.8);
+      document.execCommand('insertHTML', false, `<img src="${compressed}" class="panel-img" style="max-width:100%;border-radius:8px;margin:8px 0;cursor:pointer;">`);
+      e.target.value = '';
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function insertQuickTable() {
+  const rows = parseInt(prompt('Количество строк (1–50):', '3'), 10);
+  if (!rows || rows < 1 || rows > 50) return;
+  const cols = parseInt(prompt('Количество столбцов (1–20):', '3'), 10);
+  if (!cols || cols < 1 || cols > 20) return;
+  let html = '<table><tbody>';
+  for (let r = 0; r < rows; r++) { html += '<tr>'; for (let c = 0; c < cols; c++) html += '<td></td>'; html += '</tr>'; }
+  html += '</tbody></table><p><br></p>';
+  document.execCommand('insertHTML', false, html);
+}
+function applyCellColorBtn() { document.execCommand('hiliteColor', false, $('#cellColorPicker').value); }
+
+/* =============== РЕСАЙЗ КАРТИНОК =============== */
+let resizeState = null;
+let currentImg = null;
+let imgHandles = {};
+const DIRS = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
+
+function ensureHandles() {
+  if (Object.keys(imgHandles).length > 0) return;
+  DIRS.forEach(dir => {
+    const h = document.createElement('div');
+    h.className = 'img-handle';
+    h.dataset.dir = dir;
+    document.body.appendChild(h);
+    h.addEventListener('mousedown', startResize);
+    h.addEventListener('touchstart', startResizeTouch, { passive: false });
+    imgHandles[dir] = h;
+  });
+}
+
+function startResize(e) {
+  e.preventDefault(); e.stopPropagation();
+  if (!currentImg) return;
+  const dir = e.currentTarget.dataset.dir;
+  resizeState = { img: currentImg, dir: dir, startX: e.clientX, startY: e.clientY, startW: currentImg.getBoundingClientRect().width, startH: currentImg.getBoundingClientRect().height };
+  document.addEventListener('mousemove', onResizeMove);
+  document.addEventListener('mouseup', onResizeUp);
+}
+
+function startResizeTouch(e) {
+  if (!e.touches[0]) return;
+  const t = e.touches[0];
+  startResize({ clientX: t.clientX, clientY: t.clientY, preventDefault: () => e.preventDefault(), stopPropagation: () => e.stopPropagation(), currentTarget: e.currentTarget });
+}
+
+function onResizeMove(e) {
+  if (!resizeState) return;
+  e.preventDefault();
+  const dx = e.clientX - resizeState.startX;
+  const dy = e.clientY - resizeState.startY;
+  let newW = resizeState.startW;
+  let newH = resizeState.startH;
+  const ratio = resizeState.startW / resizeState.startH;
+
+  if (resizeState.dir.includes('e')) newW = Math.max(40, resizeState.startW + dx);
+  if (resizeState.dir.includes('s')) newH = Math.max(40, resizeState.startH + dy);
+  if (resizeState.dir.includes('w')) newW = Math.max(40, resizeState.startW - dx);
+  if (resizeState.dir.includes('n')) newH = Math.max(40, resizeState.startH - dy);
+
+  if (resizeState.dir.length === 2) {
+    if (resizeState.dir.includes('e')) newH = newW / ratio;
+    if (resizeState.dir.includes('s')) newW = newH * ratio;
+    if (resizeState.dir.includes('w')) newH = newW / ratio;
+    if (resizeState.dir.includes('n')) newW = newH * ratio;
+  }
+
+  resizeState.img.style.width = newW + 'px';
+  resizeState.img.style.height = newH + 'px';
+  resizeState.img.setAttribute('width', Math.round(newW));
+  resizeState.img.setAttribute('height', Math.round(newH));
+  positionHandles(resizeState.img);
+}
+
+function onResizeUp() {
+  resizeState = null;
+  document.removeEventListener('mousemove', onResizeMove);
+  document.removeEventListener('mouseup', onResizeUp);
+}
+
+function positionHandles(img) {
+  ensureHandles();
+  const rect = img.getBoundingClientRect();
+  const coords = {
+    nw: [rect.left, rect.top], n: [rect.left + rect.width/2, rect.top], ne: [rect.right, rect.top],
+    e: [rect.right, rect.top + rect.height/2], se: [rect.right, rect.bottom], s: [rect.left + rect.width/2, rect.bottom],
+    sw: [rect.left, rect.bottom], w: [rect.left, rect.top + rect.height/2]
+  };
+  for (let dir in coords) {
+    imgHandles[dir].style.left = (coords[dir][0] - 6) + 'px';
+    imgHandles[dir].style.top = (coords[dir][1] - 6) + 'px';
+    imgHandles[dir].classList.add('visible');
+  }
+}
+
+function selectImage(img) {
+  deselectImage();
+  currentImg = img;
+  img.classList.add('img-selected');
+  positionHandles(img);
+}
+
+function deselectImage() {
+  if (currentImg) currentImg.classList.remove('img-selected');
+  currentImg = null;
+  DIRS.forEach(dir => { if(imgHandles[dir]) imgHandles[dir].classList.remove('visible'); });
+}
+
+function setupImageResize() {
+  const editor = document.getElementById('cardFullInput');
+  if (!editor) return;
+  editor.addEventListener('dragstart', (e) => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+  editor.addEventListener('click', (e) => {
+    if (e.target.tagName === 'IMG') { e.preventDefault(); selectImage(e.target); }
+  });
+  editor.addEventListener('mouseup', (e) => { if (e.target.tagName !== 'IMG') deselectImage(); });
+  document.addEventListener('mousedown', (e) => {
+    if (currentImg && !Object.values(imgHandles).some(h => h.contains(e.target)) && !editor.contains(e.target)) deselectImage();
+  });
+  window.addEventListener('scroll', () => { if (currentImg) positionHandles(currentImg); }, true);
+  window.addEventListener('resize', () => { if (currentImg) positionHandles(currentImg); });
+}
+
+/* =============== ИНИЦИАЛИЗАЦИЯ =============== */
+function init() {
+  loadData();
+  if (!DATA) { DATA = getInitialData(); saveData(); }
+  migrateData();
+  const savedTheme = localStorage.getItem(LS_KEY_THEME);
+  if (savedTheme) applyTheme(savedTheme);
+  const savedEdit = localStorage.getItem(LS_KEY_EDIT_MODE);
+  if (savedEdit === '1') enterEditMode(); else document.body.classList.remove('edit-mode');
+  $$('.page-tab').forEach(b => b.addEventListener('click', () => switchPage(b.dataset.page)));
+  const firstSec = getVisibleCategories()[0] && getVisibleCategories()[0].sections[0];
+  if (firstSec) setActiveSection(firstSec.id);
+  renderAll();
+  bindEvents();
+  setupEmojiPicker();
+  setupImageResize();
+}
+
+function bindEvents() {
+  $('#sidebarMenu').addEventListener('click', e => {
+    const a = e.target.closest('a[data-sec-id]');
+    if (a) setActiveSection(a.dataset.secId);
+  });
+  $('#widgetTabs').addEventListener('click', e => {
+    const a = e.target.closest('a[data-target]');
+    if (a) scrollToSection(a.dataset.target);
+  });
+  document.addEventListener('blur', e => {
+    if (!editModeOn) return;
+    const el = e.target.closest('[contenteditable="true"][data-edit-type]');
+    if (!el) return;
+    const type = el.dataset.editType; const text = el.textContent.trim();
+    if (type === 'cat-title') { const cat = DATA.categories.find(c => c.id === el.dataset.catId); if (cat) cat.title = text; saveData(); }
+    else if (type === 'sidebar-title' || type === 'section-title') { const sec = findSection(el.dataset.secId); if (sec) sec.title = text; saveData(); }
+    else if (type === 'tab-title') { const sec = findSection(el.dataset.tabId); if (sec) sec.title = text; saveData(); }
+  }, true);
+
+  $('#adminEditBtn').onclick = () => {
+    if (editModeOn) { toggleAdminPanel(); return; }
+    enterEditMode();
+    showToast('Режим редактирования включён');
+  };
+  $('#headerSaveBtn').onclick = downloadCurrentHTML;
+  $('#headerThemeBtn').onclick = () => openModal('themeModal');
+  $('#editModeToggle').onchange = e => { if (e.target.checked) enterEditMode(); else exitEditMode(); };
+  $('#closeAdminPanelBtn').onclick = () => $('#adminPanel').classList.remove('open');
+  $('#btnPanelSave').onclick = downloadCurrentHTML;
+  $('#closePanelBtn').onclick = () => { $('#sidePanel').classList.remove('open'); $('#backdrop').classList.remove('show'); };
+  $('#backdrop').onclick = () => { $('#sidePanel').classList.remove('open'); $('#backdrop').classList.remove('show'); };
+  $('#mainSearchInput').addEventListener('input', e => applySearch(e.target.value));
+  $('#mobileMenuBtn').onclick = () => $('#sidebar').classList.toggle('open');
+
+  document.addEventListener('click', e => {
+    if (e.target.classList.contains('panel-img')) {
+      $('#imgZoomImg').src = e.target.src;
+      $('#imgZoomOverlay').style.display = 'flex';
+    }
+  });
+  $('#imgZoomOverlay').onclick = () => $('#imgZoomOverlay').style.display = 'none';
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      $$('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+      $('#sidePanel').classList.remove('open'); $('#backdrop').classList.remove('show');
+      $('#imgZoomOverlay').style.display = 'none';
+    }
+  });
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
