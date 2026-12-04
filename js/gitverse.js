@@ -6,16 +6,19 @@ async function saveToGitHub() {
   if (!data) { showToast('Нет данных для сохранения'); return; }
 
   const btn = $('#headerSaveBtn');
-  btn.disabled = true;
   const oldText = btn.innerHTML;
-  btn.innerHTML = '⏳ <span class="edit-text">Сохранение…</span>';
 
   try {
-    // Собираем HTML с вшитыми данными — как раньше
+    // 1. Копию страницы собираем ДО изменения кнопки
     const clone = document.documentElement.cloneNode(true);
     clone.querySelector('body').classList.remove('edit-mode');
     const editables = clone.querySelectorAll('[contenteditable]');
     for (var i = 0; i < editables.length; i++) editables[i].setAttribute('contenteditable', 'false');
+    // Подстраховка: сбрасываем кнопки в копии в нормальное состояние
+    const cloneSave = clone.querySelector('#headerSaveBtn');
+    if (cloneSave) { cloneSave.disabled = false; cloneSave.innerHTML = '💾 Сохранить'; }
+    const clonePanel = clone.querySelector('#btnPanelSave');
+    if (clonePanel) clonePanel.disabled = false;
     let embedded = clone.querySelector('#wikiEmbeddedData');
     if (!embedded) {
       embedded = document.createElement('script');
@@ -26,7 +29,11 @@ async function saveToGitHub() {
     embedded.textContent = JSON.stringify(data).replace(/<\//g, '<\\/');
     const html = '<!DOCTYPE html>\n' + clone.outerHTML;
 
-    // Отправляем в облачную функцию, она перезапишет index.html на GitHub
+    // 2. И только теперь переключаем кнопку на живой странице
+    btn.disabled = true;
+    btn.innerHTML = '⏳ <span class="edit-text">Сохранение…</span>';
+
+    // 3. Отправляем в облачную функцию
     const res = await fetch(CLOUD_FN_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
