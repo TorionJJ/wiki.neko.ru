@@ -2,6 +2,16 @@
 const CLOUD_FN_URL = 'https://functions.yandexcloud.net/d4e168tihi9m95q033j6';
 
 async function saveToGitHub() {
+      // В копии всегда исходное состояние: только «Вход»
+    const cloneLogin = clone.querySelector('#loginBtn');
+    if (cloneLogin) cloneLogin.style.display = '';
+    const cloneSave = clone.querySelector('#headerSaveBtn');
+    if (cloneSave) cloneSave.style.display = 'none';
+    const cloneEdit = clone.querySelector('#adminEditBtn');
+    if (cloneEdit) cloneEdit.style.display = 'none';
+    const cloneLogout = clone.querySelector('#logoutBtn');
+    if (cloneLogout) cloneLogout.style.display = 'none';
+
   const data = DATA;
   if (!data) { showToast('Нет данных для сохранения'); return; }
 
