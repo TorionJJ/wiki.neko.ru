@@ -38,7 +38,11 @@ async function saveToGitHub() {
     }
     embedded.textContent = JSON.stringify(data).replace(/<\//g, '<\\/');
     const html = '<!DOCTYPE html>\n' + clone.outerHTML;
-            // В копии всегда исходное состояние: только «Вход»
+
+    // 2. Только теперь переключаем кнопку на живой странице
+    btn.disabled = true;
+    
+    // В копии всегда исходное состояние: только «Вход»
     const cloneLogin = clone.querySelector('#loginBtn');
     if (cloneLogin) cloneLogin.style.display = '';
     const cloneSave = clone.querySelector('#headerSaveBtn');
@@ -47,9 +51,6 @@ async function saveToGitHub() {
     if (cloneEdit) cloneEdit.style.display = 'none';
     const cloneLogout = clone.querySelector('#logoutBtn');
     if (cloneLogout) cloneLogout.style.display = 'none';
-
-    // 2. Только теперь переключаем кнопку на живой странице
-    btn.disabled = true;
     btn.innerHTML = '⏳ <span class="edit-text">Сохранение…</span>';
 
     // 3. Отправляем в облачную функцию
