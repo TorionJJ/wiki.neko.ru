@@ -662,59 +662,60 @@ body.edit-mode .dup-card-btn { display: block; }
 .login-btn-cancel { background: var(--bg-input, #12161c); color: inherit; }
 .login-btn-submit { background: var(--accent-blue, #3b82f6); color: #fff; }
 
-/* ===== Поиск в шапке ===== */
+/* ===== Поиск в шапке: рядом с #pageTabs, 180–260px, на переменных темы ===== */
 .header-search {
-  flex: 1 1 auto;
+  flex: 0 1 260px;
+  min-width: 180px;
+  position: relative;
   display: flex;
   align-items: center;
-  margin: 0 16px 0 32px;        /* смещаем блок чуть правее от названия */
-}
-.header-search .main-search-box {
-  position: relative;           /* якорь для лупы внутри поля */
-  display: flex;
-  align-items: center;
-  width: 100%;
-  max-width: 1080px;            /* было 720 — расширение примерно на 50% */
-  margin: 0 !important;
-  padding: 0 !important;
+  margin: 0 8px;
 }
 .header-search .search-icon {
   position: absolute;
-  left: 14px;                   /* лупа живёт внутри капсулы */
+  left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 15px;
+  font-size: 14px;
   opacity: .7;
-  pointer-events: none;         /* клик проходит мимо иконки прямо в поле */
+  pointer-events: none;
   z-index: 1;
 }
 .header-search input {
-  flex: 1;
-  width: 100% !important;
-  max-width: none !important;
+  width: 100%;
   box-sizing: border-box;
-  padding: 10px 16px 10px 42px; /* слева место под лупу */
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 22px;
-  background: rgba(255,255,255,.08);
-  color: #fff;
-  font-size: 14px;
+  padding: 8px 14px 8px 36px;   /* высота вровень с кнопками шапки */
+  border: 1px solid var(--border, rgba(255,255,255,.18));
+  border-radius: 20px;
+  background: var(--search-bg, rgba(255,255,255,.08));
+  color: var(--text-main, #e6e9ee);
+  font-size: 13px;
   outline: none;
-  transition: background .2s, border-color .2s, box-shadow .2s;
+  transition: border-color .2s, box-shadow .2s;
 }
-.header-search input::placeholder { color: rgba(255,255,255,.55); }
+.header-search input::placeholder { color: var(--text-muted, rgba(255,255,255,.55)); }
 .header-search input:focus {
-  background: rgba(255,255,255,.14);
   border-color: var(--accent-blue, #3b82f6);
-  box-shadow: 0 0 0 3px rgba(59,130,246,.25);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.2);
 }
 
-/* ===== Вкладки: в самом верху, прилипают под шапкой ===== */
+/* ===== Сайдбар: закреплён под шапкой, свой скролл (только десктоп) ===== */
+@media (min-width: 901px) {
+  .sidebar {
+    position: sticky;
+    top: 60px;                       /* низ top-header */
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    align-self: flex-start;
+  }
+}
+
+/* ===== Вкладки: прижаты к шапке, не пропадают при скролле ===== */
 .widget-panel {
   position: sticky;
-  top: 60px;                    /* высота top-header */
+  top: 60px;
   z-index: 400;
-  margin-top: -60px !important;
+  margin: -60px 0 16px !important;   /* съедаем фантомную распорку 60px */
   padding: 0 !important;
   background: #fff;
   border-radius: 0 !important;
@@ -725,24 +726,25 @@ body.edit-mode .dup-card-btn { display: block; }
   border-radius: 0 !important;
   margin: 0 !important;
 }
-/* выжигаем пустую полосу над вкладками */
-.main-content   { margin-top: 0 !important; padding-top: 0 !important; }
-.content-wrapper{ margin-top: 0 !important; padding-top: 0 !important; }
+.main-content    { margin-top: 0 !important; padding-top: 0 !important; }
+.content-wrapper { margin-top: 0 !important; padding-top: 0 !important; }
 
-
-/* ===== Адаптив ===== */
+/* ===== Мобильная версия ≤900px ===== */
 @media (max-width: 900px) {
   .top-header { flex-wrap: wrap; }
   .header-search {
     order: 3;
-    flex-basis: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
     margin: 8px 12px 10px;
   }
-  .widget-panel { top: 108px; }   /* поправить после замера, см. ниже */
+  .widget-panel { top: 108px; margin-top: 0 !important; }
   .widget-tabs {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     white-space: nowrap;
   }
+  /* сайдбар остаётся шторкой — поведение не трогаем, sticky отключён media-запросом выше */
 }
+
 
