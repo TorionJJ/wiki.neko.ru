@@ -672,14 +672,14 @@ body.theme-dark #loginModal.modal-overlay {
 /* ===== Поиск в шапке: как на макете — светлое поле, справа перед вкладками ===== */
 .header-search {
   position: absolute;                       /* вне потока: центрируем по рабочей области */
-  left: calc(50vw + 110px);                 /* центр рабочей области справа от сайдбара (260px) — над центром блока с красной рамкой */
+  left: calc(50vw + 90px);                 /* центр рабочей области справа от сайдбара (260px), сдвиг 40px влево (2 правки по 20px) */
   top: 50%;
   transform: translate(-50%, -50%);
   width: 280px;
 }
 @media (max-width: 1640px) {
   .header-search {
-    position: static; left: auto; top: auto; transform: none;
+    position: relative; left: auto; top: auto; transform: none;
     flex: 0 1 280px; min-width: 180px;
     margin: 0 10px 0 auto;                  /* на узких окнах — прежнее место у вкладок */
   }
@@ -746,7 +746,7 @@ body.theme-light .header-search input::placeholder { color: #7a8494; }
   .top-header > div:first-child > .mobile-menu-btn,
   .top-header > div:first-child > .logo { height: 40px; }
   .header-search {
-    position: static; left: auto; top: auto; transform: none;
+    position: relative; left: auto; top: auto; transform: none;  /* relative, не static: лупа absolute внутри поля */
     order: 3; flex: 1 1 100%; min-width: 0; height: 38px;
     margin: 2px 2px 4px;
   }
