@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head>
+<html lang="ru" vq-enabled="true" vq_images="clean"><head>
 <link rel="icon" href="data:,">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,31 +13,64 @@
 <body class="theme-combo">
 
 <header class="top-header">
-  <div style="display:flex; align-items:center; gap:15px; flex:1;">
+  <!-- 1. Левый блок -->
+  <div style="display:flex; align-items:center; gap:15px;">
     <button class="mobile-menu-btn" id="mobileMenuBtn" title="Меню">☰</button>
     <div class="logo"><div class="icon">Б</div>База знаний</div>
-	  <div class="header-search">
-  <span class="search-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64d0e9" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.6" y1="15.6" x2="21" y2="21"></line></svg></span>
-  <input type="text" id="mainSearchInput" placeholder="Фильтр + поиск по базе знаний">
-	</div>
-
   </div>
+
+  <!-- 2. ПОИСК (ОТДЕЛЬНО, ПО ЦЕНТРУ) -->
+  <div class="header-search">
+    <span class="search-icon" aria-hidden="true"><svg ...=""></svg></span>
+    <input type="text" id="mainSearchInput" placeholder="Фильтр + поиск по базе знаний">
+  </div>
+
+  <!-- ПРАВАЯ ЧАСТЬ ШАПКИ -->
   <div class="header-right">
+    <!-- Вкладки (видны только на ПК) -->
     <div class="page-tabs" id="pageTabs">
-      <button class="page-tab" data-page="main">📚 База знаний</button>
-      <button class="page-tab active" data-page="podbor">🔧 Подбор ГП</button>
-      <button class="page-tab" data-page="info">📋 Информация ГО</button>
+      <button class="page-tab" data-page="main">База знаний</button>
+      <button class="page-tab active" data-page="podbor">Информация ГП</button>
+      <button class="page-tab" data-page="info">Информация ГО</button>
     </div>
-    <button class="header-edit-btn" id="headerSaveBtn" style="background: var(--accent-blue); color: rgb(255, 255, 255); display: none;" title="Сохранить изменения">💾 Сохранить</button>
-    <button class="header-edit-btn" id="adminEditBtn" title="Режим редактирования" style="display: none;">✏️ <span class="edit-text">Редактировать</span></button>
-    <button class="header-theme-btn" id="headerThemeBtn" title="Настроить цвет сайта">🎨</button>
-    <button class="header-edit-btn" id="loginBtn" title="Вход для администратора" style="">🔑 Вход</button>
-    <button class="header-edit-btn" id="logoutBtn" title="Выйти" style="display: none;">🚪 Выйти</button>
+
+    <!-- Кнопка СОХРАНИТЬ (для Яндекс.Облака) -->
+    <button class="header-edit-btn" id="headerSaveBtn" title="Сохранить в облако" style="background: var(--accent-blue); color: #fff; display: none; padding: 0 12px;">💾 Сохранить</button>
+
+    <!-- Кнопка РЕДАКТИРОВАТЬ -->
+    <button class="header-edit-btn" id="adminEditBtn" title="Режим редактирования" style="display: none; padding: 0 12px;">
+      <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+    </button>
+
+    <!-- Кнопка ТЕМА -->
+    <button class="header-theme-btn" id="headerThemeBtn" title="Настройки темы">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg class="theme-icon theme-icon-palette" viewBox="0 0 24 24" style="stroke-width: 1.2;"><circle cx="12" cy="12" r="10" stroke="currentColor" fill="none"></circle><path d="M12 2a10 10 0 0 1 0 20 5 5 0 0 1 0-10 5 5 0 0 0 0-10z" fill="currentColor" stroke="none"></path><circle cx="12" cy="7" r="1.5" fill="var(--bg-main)" stroke="none"></circle><circle cx="12" cy="17" r="1.5" fill="currentColor" stroke="none"></circle></svg>
+    </button>
+
+    <!-- Кнопка ВХОД (Человечек) -->
+    <button class="header-edit-btn" id="loginBtn" title="Вход для администратора" style="padding: 0 12px;">
+      <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </button>
+
+    <!-- Кнопка ВЫЙТИ -->
+    <button class="header-edit-btn" id="logoutBtn" title="Выйти" style="display: none; padding: 0 12px;">
+      <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+    </button>
   </div>
 </header>
 
+<!-- БЕЛОЕ МЕНЮ ДЛЯ МОБИЛЬНЫХ (скрыто на ПК) -->
+<div class="mobile-nav-panel">
+  <button class="page-tab" data-page="main" onclick="switchPage('main')">📚 База знаний</button>
+  <button class="page-tab active" data-page="podbor" onclick="switchPage('podbor')">📝 Инфо ГП</button>
+  <button class="page-tab" data-page="info" onclick="switchPage('info')">📋 Инфо ГО</button>
+</div>
+
 <div class="app-layout">
-  <aside class="sidebar" id="sidebar">
+  <!-- Тут начинается ваш сайдбар и остальной контент, его не трогаем -->
+  <aside class="sidebar open" id="sidebar">
     <div class="sidebar-menu" id="sidebarMenu"><div class="group-title" data-cat-id="cat-podbor">
       <div style="display:flex; align-items:center; gap:6px; flex:1;">
         <span class="drag-handle">⋮⋮</span>
@@ -64,7 +97,7 @@
         <div class="widget-tabs" id="widgetTabs"><a href="#sec-podbor-1" data-target="sec-podbor-1"><span contenteditable="false" data-edit-type="tab-title" data-tab-id="sec-podbor-1">Расчёт зарплаты</span></a><button class="add-tab-btn-inline">+ Вкладка</button></div>
       </div>
       <div class="search-area" id="topSearchArea" style="display:none">
-        <div class="current-section-title" id="currentSectionTitle">Алгоритм подбора</div>
+        <div class="current-section-title" id="currentSectionTitle">Расчёт зарплаты</div>
       </div>
       <button class="add-banner-btn" onclick="addTopBanner()">+ Добавить верхний баннер</button>
       <div class="top-banners-area" id="topBannersArea"><div class="banner-item banner-red" data-banner-id="b-sochi-prepay" draggable="true">
@@ -226,7 +259,7 @@
   </div>
 </aside>
 
-<div class="modal-overlay" id="themeModal">
+<div class="modal-overlay show" id="themeModal">
   <div class="modal-box">
     <h3>🎨 Цвет сайта</h3>
     <p>Выберите оформление под себя — настройка сохранится только на этом устройстве.</p>
@@ -344,7 +377,7 @@
 </div>
 
 <div class="emoji-picker-panel" id="emojiPickerPanel" style="top: 175.75px; left: -48px;"><button type="button">😀</button><button type="button">😃</button><button type="button">😄</button><button type="button">😁</button><button type="button">😆</button><button type="button">😅</button><button type="button">😂</button><button type="button">🤣</button><button type="button">😊</button><button type="button">😇</button><button type="button">🙂</button><button type="button">🙃</button><button type="button">😉</button><button type="button">😌</button><button type="button">😍</button><button type="button">🥰</button><button type="button">😘</button><button type="button">😗</button><button type="button">😙</button><button type="button">😚</button><button type="button">😋</button><button type="button">😛</button><button type="button">😝</button><button type="button">😜</button><button type="button">🤪</button><button type="button">🤨</button><button type="button">🧐</button><button type="button">🤓</button><button type="button">😎</button><button type="button">🤩</button><button type="button">🥳</button><button type="button">😏</button><button type="button">😒</button><button type="button">😞</button><button type="button">😔</button><button type="button">😟</button><button type="button">😕</button><button type="button">🙁</button><button type="button">☹️</button><button type="button">😣</button><button type="button">😖</button><button type="button">😫</button><button type="button">😩</button><button type="button">🥺</button><button type="button">😢</button><button type="button">😭</button><button type="button">😤</button><button type="button">😠</button><button type="button">😡</button><button type="button">🤬</button><button type="button">🤯</button><button type="button">😳</button><button type="button">🥵</button><button type="button">🥶</button><button type="button">😱</button><button type="button">😨</button><button type="button">😰</button><button type="button">😥</button><button type="button">😓</button><button type="button">🤗</button><button type="button">🤔</button><button type="button">🤭</button><button type="button">🤫</button><button type="button">🤥</button><button type="button">😶</button><button type="button">😐</button><button type="button">😑</button><button type="button">😬</button><button type="button">🙄</button><button type="button">😯</button><button type="button">😦</button><button type="button">😧</button><button type="button">😮</button><button type="button">😲</button><button type="button">🥱</button><button type="button">😴</button><button type="button">🤤</button><button type="button">😪</button><button type="button">😵</button><button type="button">🤐</button><button type="button">🥴</button><button type="button">🤢</button><button type="button">🤮</button><button type="button">🤧</button><button type="button">😷</button><button type="button">🤒</button><button type="button">🤕</button><button type="button">🤑</button><button type="button">🤠</button><button type="button">😈</button><button type="button">👿</button><button type="button">👹</button><button type="button">👺</button><button type="button">🤡</button><button type="button">💩</button><button type="button">👻</button><button type="button">💀</button><button type="button">☠️</button><button type="button">👽</button><button type="button">👾</button><button type="button">🤖</button><button type="button">🎃</button><button type="button">😺</button><button type="button">😸</button><button type="button">😹</button><button type="button">😻</button><button type="button">😼</button><button type="button">😽</button><button type="button">🙀</button><button type="button">😿</button><button type="button">😾</button><button type="button">👋</button><button type="button">🤚</button><button type="button">🖐</button><button type="button">✋</button><button type="button">🖖</button><button type="button">👌</button><button type="button">🤏</button><button type="button">✌️</button><button type="button">🤞</button><button type="button">🤟</button><button type="button">🤘</button><button type="button">🤙</button><button type="button">👈</button><button type="button">👉</button><button type="button">👆</button><button type="button">🖕</button><button type="button">👇</button><button type="button">☝️</button><button type="button">👍</button><button type="button">👎</button><button type="button">✊</button><button type="button">👊</button><button type="button">🤛</button><button type="button">🤜</button><button type="button">👏</button><button type="button">🙌</button><button type="button">👐</button><button type="button">🤲</button><button type="button">🤝</button><button type="button">🙏</button><button type="button">✍️</button><button type="button">💅</button><button type="button">🤳</button><button type="button">💪</button><button type="button">🦾</button><button type="button">🦿</button><button type="button">🦵</button><button type="button">🦶</button><button type="button">👂</button><button type="button">🦻</button><button type="button">👃</button><button type="button">🧠</button><button type="button">🦷</button><button type="button">🦴</button><button type="button">👀</button><button type="button">👁</button><button type="button">👅</button><button type="button">👄</button><button type="button">💋</button><button type="button">🩸</button><button type="button">❤️</button><button type="button">🧡</button><button type="button">💛</button><button type="button">💚</button><button type="button">💙</button><button type="button">💜</button><button type="button">🖤</button><button type="button">🤍</button><button type="button">🤎</button><button type="button">💔</button><button type="button">❣️</button><button type="button">💕</button><button type="button">💞</button><button type="button">💓</button><button type="button">💗</button><button type="button">💖</button><button type="button">💘</button><button type="button">💝</button><button type="button">💟</button><button type="button">☮️</button><button type="button">✝️</button><button type="button">☪️</button><button type="button">🕉</button><button type="button">☸️</button><button type="button">✡️</button><button type="button">🔯</button><button type="button">🕎</button><button type="button">☯️</button><button type="button">☦️</button><button type="button">🛐</button><button type="button">⛎</button><button type="button">♈</button><button type="button">♉</button><button type="button">♊</button><button type="button">♋</button><button type="button">♌</button><button type="button">♍</button><button type="button">♎</button><button type="button">♏</button><button type="button">♐</button><button type="button">♑</button><button type="button">♒</button><button type="button">♓</button><button type="button">🆔</button><button type="button">⚛️</button><button type="button">🉑</button><button type="button">☢️</button><button type="button">☣️</button><button type="button">📴</button><button type="button">📳</button><button type="button">🈶</button><button type="button">🈚</button><button type="button">🈸</button><button type="button">🈺</button><button type="button">🈷️</button><button type="button">✴️</button><button type="button">🆚</button><button type="button">💮</button><button type="button">🉐</button><button type="button">㊙️</button><button type="button">㊗️</button><button type="button">🈴</button><button type="button">🈵</button><button type="button">🈹</button><button type="button">🈲</button><button type="button">🅰️</button><button type="button">🅱️</button><button type="button">🆎</button><button type="button">🆑</button><button type="button">🅾️</button><button type="button">🆘</button><button type="button">❌</button><button type="button">⭕</button><button type="button">🛑</button><button type="button">⛔</button><button type="button">📛</button><button type="button">🚫</button><button type="button">💯</button><button type="button">💢</button><button type="button">♨️</button><button type="button">🚷</button><button type="button">🚯</button><button type="button">🚳</button><button type="button">🚱</button><button type="button">🔞</button><button type="button">📵</button><button type="button">🚭</button><button type="button">❗</button><button type="button">❕</button><button type="button">❓</button><button type="button">❔</button><button type="button">‼️</button><button type="button">⁉️</button><button type="button">🔅</button><button type="button">🔆</button><button type="button">〽️</button><button type="button">⚠️</button><button type="button">🚸</button><button type="button">🔱</button><button type="button">⚜️</button><button type="button">🔰</button><button type="button">♻️</button><button type="button">✅</button><button type="button">🈯</button><button type="button">💹</button><button type="button">❇️</button><button type="button">✳️</button><button type="button">❎</button><button type="button">🌐</button><button type="button">💠</button><button type="button">Ⓜ️</button><button type="button">🌀</button><button type="button">💤</button><button type="button">🏧</button><button type="button">🚾</button><button type="button">♿</button><button type="button">🅿️</button><button type="button">🛗</button><button type="button">🈳</button><button type="button">🈂️</button><button type="button">🛂</button><button type="button">🛃</button><button type="button">🛄</button><button type="button">🛅</button><button type="button">🚹</button><button type="button">🚺</button><button type="button">🚼</button><button type="button">🚻</button><button type="button">🚮</button><button type="button">🎦</button><button type="button">📶</button><button type="button">🈁</button><button type="button">🔣</button><button type="button">ℹ️</button><button type="button">🔤</button><button type="button">🔡</button><button type="button">🔠</button><button type="button">🆖</button><button type="button">🆗</button><button type="button">🆙</button><button type="button">🆒</button><button type="button">🆕</button><button type="button">🆓</button><button type="button">0️⃣</button><button type="button">1️⃣</button><button type="button">2️⃣</button><button type="button">3️⃣</button><button type="button">4️⃣</button><button type="button">5️⃣</button><button type="button">6️⃣</button><button type="button">7️⃣</button><button type="button">8️⃣</button><button type="button">9️⃣</button><button type="button">🔟</button><button type="button">🔢</button><button type="button">#️⃣</button><button type="button">*️⃣</button><button type="button">⏏️</button><button type="button">▶️</button><button type="button">⏸</button><button type="button">⏯</button><button type="button">⏹</button><button type="button">⏺</button><button type="button">⏭</button><button type="button">⏮</button><button type="button">⏩</button><button type="button">⏪</button><button type="button">⏫</button><button type="button">⏬</button><button type="button">◀️</button><button type="button">🔼</button><button type="button">🔽</button><button type="button">➡️</button><button type="button">⬅️</button><button type="button">⬆️</button><button type="button">⬇️</button><button type="button">↗️</button><button type="button">↘️</button><button type="button">↙️</button><button type="button">↖️</button><button type="button">↕️</button><button type="button">↔️</button><button type="button">↩️</button><button type="button">↪️</button><button type="button">⤴️</button><button type="button">⤵️</button><button type="button">🔀</button><button type="button">🔁</button><button type="button">🔂</button><button type="button">🔄</button><button type="button">🔃</button><button type="button">🎵</button><button type="button">🎶</button><button type="button">➕</button><button type="button">➖</button><button type="button">➗</button><button type="button">✖️</button><button type="button">♾</button><button type="button">💲</button><button type="button">💱</button><button type="button">™️</button><button type="button">©️</button><button type="button">®️</button><button type="button">👁️‍🗨️</button><button type="button">🔚</button><button type="button">🔙</button><button type="button">🔛</button><button type="button">🔝</button><button type="button">🔜</button><button type="button">〰️</button><button type="button">➰</button><button type="button">➿</button><button type="button">✔️</button><button type="button">☑️</button><button type="button">🔘</button><button type="button">🔴</button><button type="button">🟠</button><button type="button">🟡</button><button type="button">🟢</button><button type="button">🔵</button><button type="button">🟣</button><button type="button">⚫</button><button type="button">⚪</button><button type="button">🟤</button><button type="button">🔺</button><button type="button">🔻</button><button type="button">🔸</button><button type="button">🔹</button><button type="button">🔶</button><button type="button">🔷</button><button type="button">🔳</button><button type="button">🔲</button><button type="button">▪️</button><button type="button">▫️</button><button type="button">◾</button><button type="button">◽</button><button type="button">◼️</button><button type="button">◻️</button><button type="button">🟥</button><button type="button">🟧</button><button type="button">🟨</button><button type="button">🟩</button><button type="button">🟦</button><button type="button">🟪</button><button type="button">⬛</button><button type="button">⬜</button><button type="button">🟫</button><button type="button">🔈</button><button type="button">🔇</button><button type="button">🔉</button><button type="button">🔊</button><button type="button">🔔</button><button type="button">🔕</button><button type="button">📣</button><button type="button">📢</button><button type="button">💬</button><button type="button">💭</button><button type="button">🗯</button><button type="button">♠️</button><button type="button">♣️</button><button type="button">♥️</button><button type="button">♦️</button><button type="button">🃏</button><button type="button">🎴</button><button type="button">🀄</button><button type="button">🕐</button><button type="button">🕑</button><button type="button">🕒</button><button type="button">🕓</button><button type="button">🕔</button><button type="button">🕕</button><button type="button">🕖</button><button type="button">🕗</button><button type="button">🕘</button><button type="button">🕙</button><button type="button">🕚</button><button type="button">🕛</button><button type="button">🕜</button><button type="button">🕝</button><button type="button">🕞</button><button type="button">🕟</button><button type="button">🕠</button><button type="button">🕡</button><button type="button">🕢</button><button type="button">🕣</button><button type="button">🕤</button><button type="button">🕥</button><button type="button">🕦</button><button type="button">🕧</button></div>
-<div class="toast" id="toast">Режим редактирования включён</div>
+<div class="toast show" id="toast">Режим редактирования включён</div>
 <div class="img-zoom-overlay" id="imgZoomOverlay"><img id="imgZoomImg" src="" alt=""></div>
 
 <div id="loginModal" class="modal-overlay">
@@ -380,4 +413,30 @@
 <script src="js/gitverse.js"></script>
 <script src="js/main.js"></script>
 
-</body></html>
+</body><svg id="video-control-svq-filters" width="0" height="0" style="display:none;"><filter id="sharpen" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="0.5" result="blur" id="sharpen-blur-node"></feGaussianBlur>
+            <feComposite operator="arithmetic" in="SourceGraphic" in2="blur" k1="0" k2="10.800" k3="-9.800" k4="0" id="sharpen-composite-node"></feComposite>
+        </filter><filter id="color-adjust" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceGraphic" result="dimmingOutput"><feFuncR type="linear" slope="1" intercept="0" id="dynamicDimR"></feFuncR><feFuncG type="linear" slope="1" intercept="0" id="dynamicDimG"></feFuncG><feFuncB type="linear" slope="1" intercept="0" id="dynamicDimB"></feFuncB></feComponentTransfer><feComponentTransfer in="dimmingOutput" result="gammaOutput"><feFuncR type="gamma" amplitude="1" exponent="0.8000" offset="0" id="gammaR"></feFuncR><feFuncG type="gamma" amplitude="1" exponent="0.8000" offset="0" id="gammaG"></feFuncG><feFuncB type="gamma" amplitude="1" exponent="0.8000" offset="0" id="gammaB"></feFuncB></feComponentTransfer><feComponentTransfer in="gammaOutput" result="finalOutput"><feFuncR type="linear" slope="1.0375" intercept="-0.0500" id="hsAdjustR"></feFuncR><feFuncG type="linear" slope="1.0375" intercept="-0.0500" id="hsAdjustG"></feFuncG><feFuncB type="linear" slope="1.0375" intercept="-0.0500" id="hsAdjustB"></feFuncB></feComponentTransfer></filter></svg><style id="video-filter-adjuster-styles">
+			/* Videos*/       
+			
+			html[vq_sidebar="visible"]:not([vq_filters="default"]) video {
+				filter: blur(0.6px) saturate(85%) !important;
+			}
+
+			video { 
+				filter: none !important; 
+				transition: 15s filter ease !important; 
+			}
+
+			html[vq-enabled][vq-enabled="true"]:not([vq_filters="default"]) video,
+			html[vq-enabled][vq-enabled="true"]:not([vq_filters="default"]) :is(:-webkit-full-screen, :fullscreen) video {
+				filter: blur(0.4px) url(#sharpen) url(#color-adjust) saturate(101%) !important;
+				transition: 0s !important;
+			}
+
+			/* Images */
+			html[vq-enabled][vq-enabled="true"][vq_images="improved"]:not([vq_filters="default"]) img:not(.vq-subscribe-logo, #vq-review-logo) {
+				filter: blur(0.4px) url(#sharpen) url(#color-adjust) saturate(101%) !important;
+				transition: 0s !important;
+			}
+        </style></html>
