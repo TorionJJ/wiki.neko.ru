@@ -30,8 +30,8 @@
     <!-- Вкладки (видны только на ПК) -->
     <div class="page-tabs" id="pageTabs">
       <button class="page-tab" data-page="main">База знаний</button>
-      <button class="page-tab active" data-page="podbor">Информация ГП</button>
-      <button class="page-tab" data-page="info">Информация ГО</button>
+      <button class="page-tab" data-page="podbor">Информация ГП</button>
+      <button class="page-tab active" data-page="info">Информация ГО</button>
     </div>
 
     <!-- Кнопка СОХРАНИТЬ (для Яндекс.Облака) -->
@@ -64,27 +64,27 @@
 <!-- БЕЛОЕ МЕНЮ ДЛЯ МОБИЛЬНЫХ (скрыто на ПК) -->
 <div class="mobile-nav-panel">
   <button class="page-tab" data-page="main" onclick="switchPage('main')">📚 База знаний</button>
-  <button class="page-tab active" data-page="podbor" onclick="switchPage('podbor')">📝 Инфо ГП</button>
-  <button class="page-tab" data-page="info" onclick="switchPage('info')">📋 Инфо ГО</button>
+  <button class="page-tab" data-page="podbor" onclick="switchPage('podbor')">📝 Инфо ГП</button>
+  <button class="page-tab active" data-page="info" onclick="switchPage('info')">📋 Инфо ГО</button>
 </div>
 
 <div class="app-layout">
   <!-- Тут начинается ваш сайдбар и остальной контент, его не трогаем -->
-  <aside class="sidebar open" id="sidebar">
-    <div class="sidebar-menu" id="sidebarMenu"><div class="group-title" data-cat-id="cat-podbor">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-menu" id="sidebarMenu"><div class="group-title" data-cat-id="cat-info">
       <div style="display:flex; align-items:center; gap:6px; flex:1;">
         <span class="drag-handle">⋮⋮</span>
-        <span contenteditable="false" data-edit-type="cat-title" data-cat-id="cat-podbor">Информация  ГП</span>
+        <span contenteditable="false" data-edit-type="cat-title" data-cat-id="cat-info">ИНФОРМАЦИЯ ГО</span>
       </div>
       <div style="display:flex; gap:4px;">
-        <button class="add-sec-cat-btn" onclick="addSection('cat-podbor')" title="Добавить раздел">+</button>
-        <button class="cat-del-btn" onclick="deleteCategory('cat-podbor')" title="Удалить">✖</button>
-      </div></div><a href="#sec-podbor-1" data-target="sec-podbor-1" data-sec-id="sec-podbor-1" class="active">
+        <button class="add-sec-cat-btn" onclick="addSection('cat-info')" title="Добавить раздел">+</button>
+        <button class="cat-del-btn" onclick="deleteCategory('cat-info')" title="Удалить">✖</button>
+      </div></div><a href="#sec-info-1" data-target="sec-info-1" data-sec-id="sec-info-1" class="active">
         <span class="drag-handle">⋮⋮</span>
-        <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('sec-podbor-1', this)">✍️</span>
-        <span contenteditable="false" data-edit-type="sidebar-title" data-sec-id="sec-podbor-1">Расчёт зарплаты</span>
-        <button class="sec-del-btn" onclick="deleteSection(event, 'sec-podbor-1')" title="Удалить">✖</button></a></div>
-    <div class="sidebar-bottom-controls" id="sidebarBottomControls" style="display: flex;">
+        <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('sec-info-1', this)">📋</span>
+        <span contenteditable="false" data-edit-type="sidebar-title" data-sec-id="sec-info-1">Общая информация</span>
+        <button class="sec-del-btn" onclick="deleteSection(event, 'sec-info-1')" title="Удалить">✖</button></a></div>
+    <div class="sidebar-bottom-controls" id="sidebarBottomControls" style="display: none;">
       <button class="btn-add-cat" onclick="addCategory()">+ Добавить категорию</button>
       <button class="btn-add-scenario" onclick="createScenarioFirst()">🎯 Добавить сценарий</button>
       <button class="btn-clear-all" onclick="clearAllCategories()">🗑️ Удалить все категории</button>
@@ -94,13 +94,13 @@
   <main class="main-content" id="mainContent">
     <div class="content-wrapper">
       <div class="widget-panel">
-        <div class="widget-tabs" id="widgetTabs"><a href="#sec-podbor-1" data-target="sec-podbor-1"><span contenteditable="false" data-edit-type="tab-title" data-tab-id="sec-podbor-1">Расчёт зарплаты</span></a><button class="add-tab-btn-inline">+ Вкладка</button></div>
+        <div class="widget-tabs" id="widgetTabs"><a href="#sec-info-1" data-target="sec-info-1"><span contenteditable="false" data-edit-type="tab-title" data-tab-id="sec-info-1">Общая информация</span></a><button class="add-tab-btn-inline">+ Вкладка</button></div>
       </div>
       <div class="search-area" id="topSearchArea" style="display:none">
-        <div class="current-section-title" id="currentSectionTitle">Расчёт зарплаты</div>
+        <div class="current-section-title" id="currentSectionTitle">Общая информация</div>
       </div>
       <button class="add-banner-btn" onclick="addTopBanner()">+ Добавить верхний баннер</button>
-      <div class="top-banners-area" id="topBannersArea"><div class="banner-item banner-red" data-banner-id="b-sochi-prepay" draggable="true">
+      <div class="top-banners-area" id="topBannersArea"><div class="banner-item banner-red" data-banner-id="b-sochi-prepay" draggable="false">
     <span class="banner-icon">⚠️</span>
     <span class="banner-text">Город Сочи, улица Урожайная (по всей улице);
 Город Сочи, Адлерский район, село Веселое (по всей территории села):
@@ -111,81 +111,41 @@
       <button onclick="deleteSectionItem(event, '','b-sochi-prepay')" title="Удалить">🗑️</button>
       <button onclick="editBanner('top','','b-sochi-prepay')" title="Изменить">✏️</button>
     </div></div></div>
-      <div id="sectionsContainer"><section class="section-block" id="sec-podbor-1">
+      <div id="sectionsContainer"><section class="section-block" id="sec-info-1">
       <div class="section-header">
         <div class="section-title">
-          <span>✍️</span>
-          <span contenteditable="false" data-edit-type="section-title" data-sec-id="sec-podbor-1">Расчёт зарплаты</span>
+          <span>📋</span>
+          <span contenteditable="false" data-edit-type="section-title" data-sec-id="sec-info-1">Общая информация</span>
         </div>
         <div class="section-edit-controls">
-          <button onclick="moveSection('sec-podbor-1', -1)" title="Вверх">↑</button>
-          <button onclick="moveSection('sec-podbor-1', 1)" title="Вниз">↓</button>
-          <button onclick="openSectionEmojiPicker('sec-podbor-1', this)" title="Сменить смайл">😀</button>
-          <button onclick="deleteSection(event, 'sec-podbor-1')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
+          <button onclick="moveSection('sec-info-1', -1)" title="Вверх">↑</button>
+          <button onclick="moveSection('sec-info-1', 1)" title="Вниз">↓</button>
+          <button onclick="openSectionEmojiPicker('sec-info-1', this)" title="Сменить смайл">😀</button>
+          <button onclick="deleteSection(event, 'sec-info-1')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
         </div>
       </div>
-      <div class="section-flow" id="flow-sec-podbor-1"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row"><div class="card-item size-M card-has-table" data-id="c-podbor-1" data-sec-id="sec-podbor-1" data-type="card" draggable="true">
+      <div class="section-flow" id="flow-sec-info-1"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row"><div class="card-item size-M" data-id="c-info-1" data-sec-id="sec-info-1" data-type="card" draggable="false">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
         <div class="card-size-btns">
-          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-podbor-1','S')">S</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-podbor-1','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-podbor-1','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-podbor-1','Full')">Full</button>
+          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-info-1','c-info-1','S')">S</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-info-1','c-info-1','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-info-1','c-info-1','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-info-1','c-info-1','Full')">Full</button>
         </div>
         <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
       </div>
       <div class="card-title-row">
-        <div class="card-title">Мотивация ЧАТЫ ГП</div>
+        <div class="card-title">Раздел в наполнении</div>
         
       </div>
-      <div class="card-full-text" style="margin-top:10px;"><table style="width: 691px;"><tbody><tr><th style="border: 1px solid rgb(226, 229, 232);">Конверсия из чата в заказ</th><th style="border: 1px solid rgb(226, 229, 232);">% от валовой</th></tr><tr><td style="border: 1px solid rgb(226, 229, 232);"><b>&lt; 11%</b></td><td style="border: 1px solid rgb(226, 229, 232);">2,9%</td></tr><tr><td style="border: 1px solid rgb(226, 229, 232);"><b>от 11%</b></td><td style="border: 1px solid rgb(226, 229, 232);">3,4%</td></tr><tr><td style="border: 1px solid rgb(226, 229, 232);"><b>от 13%</b></td><td style="border: 1px solid rgb(226, 229, 232);">3,7%</td></tr><tr><td style="border: 1px solid rgb(226, 229, 232);"><b>от 16%</b></td><td style="border: 1px solid rgb(226, 229, 232);">3,8%</td></tr><tr><td style="border: 1px solid rgb(226, 229, 232);"><b>от 18%</b></td><td style="border: 1px solid rgb(226, 229, 232);">3,9%</td></tr><tr><td style="border: 1px solid rgb(226, 229, 232);"><b>от 20%</b></td><td style="border: 1px solid rgb(226, 229, 232);">4%</td></tr></tbody></table></div>
+      <div class="card-desc">Здесь появится информация по ГО.</div>
       <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-podbor-1',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-podbor-1',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-podbor-1','c-podbor-1')">✏️ Изменить</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-podbor-1','c-podbor-1')">🗑️</button>
-      </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-M card-has-table" data-id="c-1796490531091-837" data-sec-id="sec-podbor-1" data-type="card" draggable="true">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490531091-837','S')">S</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490531091-837','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490531091-837','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490531091-837','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Единороги</div>
-        
-      </div>
-      <div class="card-full-text" style="margin-top:10px;"><table style="width: 691px;"><tbody><tr><th style="border: 1px solid rgb(226, 229, 232);">Стоимость продаж</th><th style="border: 1px solid rgb(226, 229, 232);">Дополнительный % от стоимости продаж</th></tr><tr><td style="border: 1px solid rgb(226, 229, 232);">до 500 000 р.</td><td style="border: 1px solid rgb(226, 229, 232);">1,5% от суммы отгрузки</td></tr><tr><td style="border: 1px solid rgb(226, 229, 232);">от 500 000 р. до 1 000 000 р.</td><td style="border: 1px solid rgb(226, 229, 232);">2% от суммы отгрузки</td></tr><tr><td style="border: 1px solid rgb(226, 229, 232);">от 1 000 000 р.</td><td style="border: 1px solid rgb(226, 229, 232);">3% от суммы отгрузки</td></tr></tbody></table></div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-1796490531091-837',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-1796490531091-837',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-podbor-1','c-1796490531091-837')">✏️ Изменить</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-podbor-1','c-1796490531091-837')">🗑️</button>
-      </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-Full card-has-table" data-id="c-1796490554387-238" data-sec-id="sec-podbor-1" data-type="card" draggable="true">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490554387-238','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490554387-238','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490554387-238','L')">L</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490554387-238','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">ОПТ/КОРП</div>
-        
-      </div>
-      <div class="card-full-text" style="margin-top:10px;"><table class="nOQsj" style="font-family: &quot;Google Sans&quot;, Arial, sans-serif, &quot;Noto Color Emoji&quot;; margin: 0px; border-bottom: 0px rgb(232, 234, 242);"><tbody style="border-bottom: 0px rgb(232, 234, 242);"><tr class="l2uqvb" style="border-bottom: 0px rgb(232, 234, 242);" data-visible="1" data-sfc-cp="" jsaction="" jscontroller="zVAPJb#QvDBvf" data-sfc-root="c" jsuid="f3sRJf_v" data-ved="2ahUKEwiz7Mb04LyYAxV2SvEDHYIoADYQw4oVegYIAggHEAE" data-complete="true"><th class="BSFG4e" style="border-bottom: 0.909091px solid rgb(54, 56, 64);" colspan="undefined" data-sfc-cp="" jsaction="" jscontroller="qmn2r#iLQbnd" data-sfc-root="c" jsuid="f3sRJf_w" data-complete="true">Направление<!--TgQPHd||||[]--></th><th class="BSFG4e" style="border-bottom: 0.909091px solid rgb(54, 56, 64);" colspan="undefined" data-sfc-cp="" jsaction="" jscontroller="qmn2r#iLQbnd" data-sfc-root="c" jsuid="f3sRJf_x" data-complete="true">Ставка<!--TgQPHd||||[]--></th><!--TgQPHd||||[]--></tr><tr class="l2uqvb" style="border-bottom: 0px rgb(232, 234, 242);" data-visible="1" data-sfc-cp="" jsaction="" jscontroller="zVAPJb#QvDBvf" data-sfc-root="c" jsuid="f3sRJf_y" data-ved="2ahUKEwiz7Mb04LyYAxV2SvEDHYIoADYQw4oVegYIAggHEAI" data-complete="true"><td class="Vk1lqb" style="border-bottom: 0px rgb(232, 234, 242);" colspan="undefined" data-sfc-cp="" jsaction="" jscontroller="v76eI#SQTCXd" data-sfc-root="c" jsuid="f3sRJf_z" data-complete="true">Опт / Корп<!--TgQPHd||||[]--></td><td class="Vk1lqb" style="border-bottom: 0px rgb(232, 234, 242);" colspan="undefined" data-sfc-cp="" jsaction="" jscontroller="v76eI#SQTCXd" data-sfc-root="c" jsuid="f3sRJf_10" data-complete="true">1,9% от валовой<!--TgQPHd||||[]--></td><!--TgQPHd||||[]--></tr></tbody></table></div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-1796490554387-238',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-1796490554387-238',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-podbor-1','c-1796490554387-238')">✏️ Изменить</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-podbor-1','c-1796490554387-238')">🗑️</button>
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-info-1','c-info-1',-1)" title="Выше">↑</button>
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-info-1','c-info-1',1)" title="Ниже">↓</button>
+        <button onclick="event.stopPropagation(); openCardEditor('sec-info-1','c-info-1')">✏️ Изменить</button>
+        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-info-1','c-info-1')">🗑️</button>
       </div>
     </div><button class="dup-card-btn">📋 Дублировать</button></div><button class="add-card-btn">+ Карточка</button></div><button class="add-card-btn" style="width: 100%;">+ Добавить карточку</button><button class="add-card-btn" style="width: 100%; margin-top: 8px; border-color: rgb(245, 158, 11); color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.08);">🎯 Добавить сценарий</button></div>
-      <button class="add-banner-btn" onclick="addSectionItemBanner('sec-podbor-1', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button></section></div>
+      <button class="add-banner-btn" onclick="addSectionItemBanner('sec-info-1', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button></section></div>
       <div class="empty-state" id="emptyState" style="display: none;">
         <h2>Раздел пуст</h2>
         <p>На этой странице пока нет категорий.</p>
@@ -225,32 +185,24 @@
     </div>
     <div class="tree-group-title">Структура базы знаний</div>
     <div id="adminTree"><div class="tree-cat"><div class="tree-cat-head">
-      <span class="tree-name">Информация  ГП</span>
+      <span class="tree-name">ИНФОРМАЦИЯ ГО</span>
       <span class="tree-count">1</span>
       <div class="tree-tools">
-        <button onclick="addSection('cat-podbor')" title="Добавить раздел">➕</button>
-        <button onclick="renameCategory('cat-podbor')" title="Переименовать">✏️</button>
-        <button class="tree-del" onclick="deleteCategory('cat-podbor')" title="Удалить">🗑️</button>
+        <button onclick="addSection('cat-info')" title="Добавить раздел">➕</button>
+        <button onclick="renameCategory('cat-info')" title="Переименовать">✏️</button>
+        <button class="tree-del" onclick="deleteCategory('cat-info')" title="Удалить">🗑️</button>
       </div></div><div class="tree-sec"><div><div class="tree-sec-head">
-        <span class="tree-name" onclick="scrollToSection('sec-podbor-1')">✍️ Расчёт зарплаты</span>
-        <span class="tree-count">3</span>
+        <span class="tree-name" onclick="scrollToSection('sec-info-1')">📋 Общая информация</span>
+        <span class="tree-count">1</span>
         <div class="tree-tools">
-          <button onclick="openAddCardFromTree('sec-podbor-1')" title="Добавить карточку">➕</button>
-          <button onclick="createScenarioInSection('sec-podbor-1')" title="Добавить сценарий">🎯</button>
-          <button onclick="renameSection('sec-podbor-1')" title="Переименовать">✏️</button>
-          <button class="tree-del" onclick="deleteSection(event, 'sec-podbor-1')" title="Удалить">🗑️</button>
-        </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-podbor-1','c-podbor-1')">Мотивация ЧАТЫ ГП</span>
+          <button onclick="openAddCardFromTree('sec-info-1')" title="Добавить карточку">➕</button>
+          <button onclick="createScenarioInSection('sec-info-1')" title="Добавить сценарий">🎯</button>
+          <button onclick="renameSection('sec-info-1')" title="Переименовать">✏️</button>
+          <button class="tree-del" onclick="deleteSection(event, 'sec-info-1')" title="Удалить">🗑️</button>
+        </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-info-1','c-info-1')">Раздел в наполнении</span>
             <div class="tree-tools">
-              <button onclick="openCardEditor('sec-podbor-1','c-podbor-1')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-podbor-1','c-podbor-1')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-podbor-1','c-1796490531091-837')">Единороги</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-podbor-1','c-1796490531091-837')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-podbor-1','c-1796490531091-837')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-podbor-1','c-1796490554387-238')">ОПТ/КОРП</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-podbor-1','c-1796490554387-238')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-podbor-1','c-1796490554387-238')" title="Удалить">🗑️</button>
+              <button onclick="openCardEditor('sec-info-1','c-info-1')" title="Изменить">✏️</button>
+              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-info-1','c-info-1')" title="Удалить">🗑️</button>
             </div></div></div></div></div></div>
     <div class="admin-hint">Клик по названию — перейти к блоку, ✏️ — изменить, 🗑️ — удалить. Крестик в шапке только скрывает панель — режим редактирования остаётся.</div>
   </div>
@@ -259,24 +211,30 @@
   </div>
 </aside>
 
-<div class="modal-overlay show" id="themeModal">
-  <div class="modal-box">
-    <h3>🎨 Цвет сайта</h3>
-    <p>Выберите оформление под себя — настройка сохранится только на этом устройстве.</p>
-    <div class="theme-buttons">
-      <div class="theme-btn" data-theme="theme-light" onclick="applyTheme('theme-light')">
-        <div class="theme-preview"><div class="tp-sidebar tp-light-side"></div><div class="tp-main tp-light-main"></div></div>⬜ Светло-серый
+<!-- НОВОЕ ОКНО ВЫБОРА ТЕМЫ -->
+<div class="theme-modal show" id="themeModal">
+  <div class="theme-sheet">
+    <h3>Тема оформления</h3>
+    <div class="theme-options">
+      <div class="theme-opt" data-theme="theme-light" onclick="applyTheme('theme-light')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <span>Светлая</span>
       </div>
-      <div class="theme-btn" data-theme="theme-dark" onclick="applyTheme('theme-dark')">
-        <div class="theme-preview"><div class="tp-sidebar tp-dark-side"></div><div class="tp-main tp-dark-main"></div></div>⬛ Тёмно-серый
+      <div class="theme-opt" data-theme="theme-dark" onclick="applyTheme('theme-dark')">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <span>Темная</span>
       </div>
-      <div class="theme-btn active" data-theme="theme-combo" onclick="applyTheme('theme-combo')">
-        <div class="theme-preview"><div class="tp-sidebar tp-combo-side"></div><div class="tp-main tp-combo-main"></div></div>🌗 Комбо
+      <div class="theme-opt active" data-theme="theme-combo" onclick="applyTheme('theme-combo')">
+        <svg viewBox="0 0 24 24" style="stroke-width: 1.2;">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none"></circle>
+          <path d="M12 2a10 10 0 0 1 0 20 5 5 0 0 1 0-10 5 5 0 0 0 0-10z" fill="currentColor" stroke="none"></path>
+          <circle cx="12" cy="7" r="1.5" fill="var(--bg-main)" stroke="none"></circle>
+          <circle cx="12" cy="17" r="1.5" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span>Системная</span>
       </div>
     </div>
-    <button class="modal-btn-cancel" onclick="closeModal('themeModal')">Закрыть</button>
   </div>
-</div>
 
 <div class="modal-overlay" id="bannerModal">
   <div class="modal-box">
@@ -377,7 +335,7 @@
 </div>
 
 <div class="emoji-picker-panel" id="emojiPickerPanel" style="top: 175.75px; left: -48px;"><button type="button">😀</button><button type="button">😃</button><button type="button">😄</button><button type="button">😁</button><button type="button">😆</button><button type="button">😅</button><button type="button">😂</button><button type="button">🤣</button><button type="button">😊</button><button type="button">😇</button><button type="button">🙂</button><button type="button">🙃</button><button type="button">😉</button><button type="button">😌</button><button type="button">😍</button><button type="button">🥰</button><button type="button">😘</button><button type="button">😗</button><button type="button">😙</button><button type="button">😚</button><button type="button">😋</button><button type="button">😛</button><button type="button">😝</button><button type="button">😜</button><button type="button">🤪</button><button type="button">🤨</button><button type="button">🧐</button><button type="button">🤓</button><button type="button">😎</button><button type="button">🤩</button><button type="button">🥳</button><button type="button">😏</button><button type="button">😒</button><button type="button">😞</button><button type="button">😔</button><button type="button">😟</button><button type="button">😕</button><button type="button">🙁</button><button type="button">☹️</button><button type="button">😣</button><button type="button">😖</button><button type="button">😫</button><button type="button">😩</button><button type="button">🥺</button><button type="button">😢</button><button type="button">😭</button><button type="button">😤</button><button type="button">😠</button><button type="button">😡</button><button type="button">🤬</button><button type="button">🤯</button><button type="button">😳</button><button type="button">🥵</button><button type="button">🥶</button><button type="button">😱</button><button type="button">😨</button><button type="button">😰</button><button type="button">😥</button><button type="button">😓</button><button type="button">🤗</button><button type="button">🤔</button><button type="button">🤭</button><button type="button">🤫</button><button type="button">🤥</button><button type="button">😶</button><button type="button">😐</button><button type="button">😑</button><button type="button">😬</button><button type="button">🙄</button><button type="button">😯</button><button type="button">😦</button><button type="button">😧</button><button type="button">😮</button><button type="button">😲</button><button type="button">🥱</button><button type="button">😴</button><button type="button">🤤</button><button type="button">😪</button><button type="button">😵</button><button type="button">🤐</button><button type="button">🥴</button><button type="button">🤢</button><button type="button">🤮</button><button type="button">🤧</button><button type="button">😷</button><button type="button">🤒</button><button type="button">🤕</button><button type="button">🤑</button><button type="button">🤠</button><button type="button">😈</button><button type="button">👿</button><button type="button">👹</button><button type="button">👺</button><button type="button">🤡</button><button type="button">💩</button><button type="button">👻</button><button type="button">💀</button><button type="button">☠️</button><button type="button">👽</button><button type="button">👾</button><button type="button">🤖</button><button type="button">🎃</button><button type="button">😺</button><button type="button">😸</button><button type="button">😹</button><button type="button">😻</button><button type="button">😼</button><button type="button">😽</button><button type="button">🙀</button><button type="button">😿</button><button type="button">😾</button><button type="button">👋</button><button type="button">🤚</button><button type="button">🖐</button><button type="button">✋</button><button type="button">🖖</button><button type="button">👌</button><button type="button">🤏</button><button type="button">✌️</button><button type="button">🤞</button><button type="button">🤟</button><button type="button">🤘</button><button type="button">🤙</button><button type="button">👈</button><button type="button">👉</button><button type="button">👆</button><button type="button">🖕</button><button type="button">👇</button><button type="button">☝️</button><button type="button">👍</button><button type="button">👎</button><button type="button">✊</button><button type="button">👊</button><button type="button">🤛</button><button type="button">🤜</button><button type="button">👏</button><button type="button">🙌</button><button type="button">👐</button><button type="button">🤲</button><button type="button">🤝</button><button type="button">🙏</button><button type="button">✍️</button><button type="button">💅</button><button type="button">🤳</button><button type="button">💪</button><button type="button">🦾</button><button type="button">🦿</button><button type="button">🦵</button><button type="button">🦶</button><button type="button">👂</button><button type="button">🦻</button><button type="button">👃</button><button type="button">🧠</button><button type="button">🦷</button><button type="button">🦴</button><button type="button">👀</button><button type="button">👁</button><button type="button">👅</button><button type="button">👄</button><button type="button">💋</button><button type="button">🩸</button><button type="button">❤️</button><button type="button">🧡</button><button type="button">💛</button><button type="button">💚</button><button type="button">💙</button><button type="button">💜</button><button type="button">🖤</button><button type="button">🤍</button><button type="button">🤎</button><button type="button">💔</button><button type="button">❣️</button><button type="button">💕</button><button type="button">💞</button><button type="button">💓</button><button type="button">💗</button><button type="button">💖</button><button type="button">💘</button><button type="button">💝</button><button type="button">💟</button><button type="button">☮️</button><button type="button">✝️</button><button type="button">☪️</button><button type="button">🕉</button><button type="button">☸️</button><button type="button">✡️</button><button type="button">🔯</button><button type="button">🕎</button><button type="button">☯️</button><button type="button">☦️</button><button type="button">🛐</button><button type="button">⛎</button><button type="button">♈</button><button type="button">♉</button><button type="button">♊</button><button type="button">♋</button><button type="button">♌</button><button type="button">♍</button><button type="button">♎</button><button type="button">♏</button><button type="button">♐</button><button type="button">♑</button><button type="button">♒</button><button type="button">♓</button><button type="button">🆔</button><button type="button">⚛️</button><button type="button">🉑</button><button type="button">☢️</button><button type="button">☣️</button><button type="button">📴</button><button type="button">📳</button><button type="button">🈶</button><button type="button">🈚</button><button type="button">🈸</button><button type="button">🈺</button><button type="button">🈷️</button><button type="button">✴️</button><button type="button">🆚</button><button type="button">💮</button><button type="button">🉐</button><button type="button">㊙️</button><button type="button">㊗️</button><button type="button">🈴</button><button type="button">🈵</button><button type="button">🈹</button><button type="button">🈲</button><button type="button">🅰️</button><button type="button">🅱️</button><button type="button">🆎</button><button type="button">🆑</button><button type="button">🅾️</button><button type="button">🆘</button><button type="button">❌</button><button type="button">⭕</button><button type="button">🛑</button><button type="button">⛔</button><button type="button">📛</button><button type="button">🚫</button><button type="button">💯</button><button type="button">💢</button><button type="button">♨️</button><button type="button">🚷</button><button type="button">🚯</button><button type="button">🚳</button><button type="button">🚱</button><button type="button">🔞</button><button type="button">📵</button><button type="button">🚭</button><button type="button">❗</button><button type="button">❕</button><button type="button">❓</button><button type="button">❔</button><button type="button">‼️</button><button type="button">⁉️</button><button type="button">🔅</button><button type="button">🔆</button><button type="button">〽️</button><button type="button">⚠️</button><button type="button">🚸</button><button type="button">🔱</button><button type="button">⚜️</button><button type="button">🔰</button><button type="button">♻️</button><button type="button">✅</button><button type="button">🈯</button><button type="button">💹</button><button type="button">❇️</button><button type="button">✳️</button><button type="button">❎</button><button type="button">🌐</button><button type="button">💠</button><button type="button">Ⓜ️</button><button type="button">🌀</button><button type="button">💤</button><button type="button">🏧</button><button type="button">🚾</button><button type="button">♿</button><button type="button">🅿️</button><button type="button">🛗</button><button type="button">🈳</button><button type="button">🈂️</button><button type="button">🛂</button><button type="button">🛃</button><button type="button">🛄</button><button type="button">🛅</button><button type="button">🚹</button><button type="button">🚺</button><button type="button">🚼</button><button type="button">🚻</button><button type="button">🚮</button><button type="button">🎦</button><button type="button">📶</button><button type="button">🈁</button><button type="button">🔣</button><button type="button">ℹ️</button><button type="button">🔤</button><button type="button">🔡</button><button type="button">🔠</button><button type="button">🆖</button><button type="button">🆗</button><button type="button">🆙</button><button type="button">🆒</button><button type="button">🆕</button><button type="button">🆓</button><button type="button">0️⃣</button><button type="button">1️⃣</button><button type="button">2️⃣</button><button type="button">3️⃣</button><button type="button">4️⃣</button><button type="button">5️⃣</button><button type="button">6️⃣</button><button type="button">7️⃣</button><button type="button">8️⃣</button><button type="button">9️⃣</button><button type="button">🔟</button><button type="button">🔢</button><button type="button">#️⃣</button><button type="button">*️⃣</button><button type="button">⏏️</button><button type="button">▶️</button><button type="button">⏸</button><button type="button">⏯</button><button type="button">⏹</button><button type="button">⏺</button><button type="button">⏭</button><button type="button">⏮</button><button type="button">⏩</button><button type="button">⏪</button><button type="button">⏫</button><button type="button">⏬</button><button type="button">◀️</button><button type="button">🔼</button><button type="button">🔽</button><button type="button">➡️</button><button type="button">⬅️</button><button type="button">⬆️</button><button type="button">⬇️</button><button type="button">↗️</button><button type="button">↘️</button><button type="button">↙️</button><button type="button">↖️</button><button type="button">↕️</button><button type="button">↔️</button><button type="button">↩️</button><button type="button">↪️</button><button type="button">⤴️</button><button type="button">⤵️</button><button type="button">🔀</button><button type="button">🔁</button><button type="button">🔂</button><button type="button">🔄</button><button type="button">🔃</button><button type="button">🎵</button><button type="button">🎶</button><button type="button">➕</button><button type="button">➖</button><button type="button">➗</button><button type="button">✖️</button><button type="button">♾</button><button type="button">💲</button><button type="button">💱</button><button type="button">™️</button><button type="button">©️</button><button type="button">®️</button><button type="button">👁️‍🗨️</button><button type="button">🔚</button><button type="button">🔙</button><button type="button">🔛</button><button type="button">🔝</button><button type="button">🔜</button><button type="button">〰️</button><button type="button">➰</button><button type="button">➿</button><button type="button">✔️</button><button type="button">☑️</button><button type="button">🔘</button><button type="button">🔴</button><button type="button">🟠</button><button type="button">🟡</button><button type="button">🟢</button><button type="button">🔵</button><button type="button">🟣</button><button type="button">⚫</button><button type="button">⚪</button><button type="button">🟤</button><button type="button">🔺</button><button type="button">🔻</button><button type="button">🔸</button><button type="button">🔹</button><button type="button">🔶</button><button type="button">🔷</button><button type="button">🔳</button><button type="button">🔲</button><button type="button">▪️</button><button type="button">▫️</button><button type="button">◾</button><button type="button">◽</button><button type="button">◼️</button><button type="button">◻️</button><button type="button">🟥</button><button type="button">🟧</button><button type="button">🟨</button><button type="button">🟩</button><button type="button">🟦</button><button type="button">🟪</button><button type="button">⬛</button><button type="button">⬜</button><button type="button">🟫</button><button type="button">🔈</button><button type="button">🔇</button><button type="button">🔉</button><button type="button">🔊</button><button type="button">🔔</button><button type="button">🔕</button><button type="button">📣</button><button type="button">📢</button><button type="button">💬</button><button type="button">💭</button><button type="button">🗯</button><button type="button">♠️</button><button type="button">♣️</button><button type="button">♥️</button><button type="button">♦️</button><button type="button">🃏</button><button type="button">🎴</button><button type="button">🀄</button><button type="button">🕐</button><button type="button">🕑</button><button type="button">🕒</button><button type="button">🕓</button><button type="button">🕔</button><button type="button">🕕</button><button type="button">🕖</button><button type="button">🕗</button><button type="button">🕘</button><button type="button">🕙</button><button type="button">🕚</button><button type="button">🕛</button><button type="button">🕜</button><button type="button">🕝</button><button type="button">🕞</button><button type="button">🕟</button><button type="button">🕠</button><button type="button">🕡</button><button type="button">🕢</button><button type="button">🕣</button><button type="button">🕤</button><button type="button">🕥</button><button type="button">🕦</button><button type="button">🕧</button></div>
-<div class="toast show" id="toast">Режим редактирования включён</div>
+<div class="toast" id="toast">Режим редактирования включён</div>
 <div class="img-zoom-overlay" id="imgZoomOverlay"><img id="imgZoomImg" src="" alt=""></div>
 
 <div id="loginModal" class="modal-overlay">
@@ -413,7 +371,7 @@
 <script src="js/gitverse.js"></script>
 <script src="js/main.js"></script>
 
-</body><svg id="video-control-svq-filters" width="0" height="0" style="display:none;"><filter id="sharpen" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+</div></body><svg id="video-control-svq-filters" width="0" height="0" style="display:none;"><filter id="sharpen" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="0.5" result="blur" id="sharpen-blur-node"></feGaussianBlur>
             <feComposite operator="arithmetic" in="SourceGraphic" in2="blur" k1="0" k2="10.800" k3="-9.800" k4="0" id="sharpen-composite-node"></feComposite>
         </filter><filter id="color-adjust" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceGraphic" result="dimmingOutput"><feFuncR type="linear" slope="1" intercept="0" id="dynamicDimR"></feFuncR><feFuncG type="linear" slope="1" intercept="0" id="dynamicDimG"></feFuncG><feFuncB type="linear" slope="1" intercept="0" id="dynamicDimB"></feFuncB></feComponentTransfer><feComponentTransfer in="dimmingOutput" result="gammaOutput"><feFuncR type="gamma" amplitude="1" exponent="0.8000" offset="0" id="gammaR"></feFuncR><feFuncG type="gamma" amplitude="1" exponent="0.8000" offset="0" id="gammaG"></feFuncG><feFuncB type="gamma" amplitude="1" exponent="0.8000" offset="0" id="gammaB"></feFuncB></feComponentTransfer><feComponentTransfer in="gammaOutput" result="finalOutput"><feFuncR type="linear" slope="1.0375" intercept="-0.0500" id="hsAdjustR"></feFuncR><feFuncG type="linear" slope="1.0375" intercept="-0.0500" id="hsAdjustG"></feFuncG><feFuncB type="linear" slope="1.0375" intercept="-0.0500" id="hsAdjustB"></feFuncB></feComponentTransfer></filter></svg><style id="video-filter-adjuster-styles">
