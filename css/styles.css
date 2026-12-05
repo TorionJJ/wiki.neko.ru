@@ -747,12 +747,12 @@ body.theme-light .header-search input::placeholder { color: #7a8494; }
   .top-header > div:first-child > .logo { height: 40px; }
   .header-search {
     position: relative; left: auto; top: auto; transform: none;  /* relative, не static: лупа absolute внутри поля */
-    order: 3; flex: 1 1 100%; min-width: 0; height: 38px;
+    order: 3; flex: 1 1 auto; width: 100%; min-width: 0; height: 38px;
     margin: 2px 2px 4px;
   }
-  .header-right { flex: 1 1 100%; flex-wrap: wrap; row-gap: 6px; justify-content: flex-end; }
+  .header-right { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; row-gap: 6px; justify-content: flex-end; }
   .page-tabs {
-    flex: 1 1 100%; max-width: none;
+    flex: 1 1 auto; width: 100%; max-width: 100%; min-width: 0;
     overflow-x: auto; -webkit-overflow-scrolling: touch;
     padding-bottom: 2px;
   }
@@ -761,7 +761,8 @@ body.theme-light .header-search input::placeholder { color: #7a8494; }
   .header-edit-btn { height: 36px; }   /* одинаковая высота строки кнопок на любом телефоне */
   .header-theme-btn { width: 36px; height: 36px; }
   .app-layout { height: auto; padding-top: 0; overflow: visible; }
-  .main-content { overflow-y: visible; }   /* скроллит сама страница — панель липнет к краю экрана */
+  .main-content { overflow-y: visible; min-width: 0; }   /* скроллит сама страница — панель липнет к краю экрана; */
+  /* min-width: 0 ОБЯЗАТЕЛЬНО: иначе flex-элемент растягивается под min-content полосы вкладок (~500px) */
   .widget-tabs {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
