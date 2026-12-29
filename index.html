@@ -2417,19 +2417,19 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
       <div class="calc-results">
         <div class="calc-row">
           <span>Базовая ставка <span class="calc-badge" id="calc-base-percent">0%</span></span>
-          <span id="calc-res-base">0&nbsp;₽</span>
+          <span id="calc-res-base">0 ₽</span>
         </div>
         <div class="calc-row">
           <span>Бонус за ОПТ/КОРП <span class="calc-badge">1.9%</span></span>
-          <span id="calc-res-opt">0&nbsp;₽</span>
+          <span id="calc-res-opt">0 ₽</span>
         </div>
         <div class="calc-row">
           <span>Бонус за единорогов <span class="calc-badge" id="calc-unicorn-percent">0%</span></span>
-          <span id="calc-res-unicorn">0&nbsp;₽</span>
+          <span id="calc-res-unicorn">0 ₽</span>
         </div>
         <div class="calc-row calc-total">
           <span>Итого к начислению:</span>
-          <span id="calc-res-total">0&nbsp;₽</span>
+          <span id="calc-res-total">0 ₽</span>
         </div>
       </div>
       <button type="button" class="calc-reset-btn" onclick="resetCalc()">Сбросить значения</button>
@@ -2471,11 +2471,11 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
       <button type="button" class="btn-close-panel" title="Закрыть" onclick="closeModal('cardEditModal')">×</button>
     </div>
     <label class="cev-label">Размер блока</label>
-    <div class="size-buttons" id="cardSizeButtons" data-selected="M">
+    <div class="size-buttons" id="cardSizeButtons" data-selected="Full">
       <button type="button" class="size-btn" data-size="S" onclick="selectCardSize('S')">S — Компактный</button>
-      <button type="button" class="size-btn active" data-size="M" onclick="selectCardSize('M')">M — Средний</button>
+      <button type="button" class="size-btn" data-size="M" onclick="selectCardSize('M')">M — Средний</button>
       <button type="button" class="size-btn" data-size="L" onclick="selectCardSize('L')">L — Большой</button>
-      <button type="button" class="size-btn" data-size="Full" onclick="selectCardSize('Full')">Full — На всю ширину</button>
+      <button type="button" class="size-btn active" data-size="Full" onclick="selectCardSize('Full')">Full — На всю ширину</button>
     </div>
     <label class="cev-label" for="cardTitleInput">Заголовок</label>
     <input type="text" id="cardTitleInput" class="cev-input" placeholder="Заголовок блока">
@@ -2617,7 +2617,153 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
 
 
 &amp;nbsp;&amp;nbsp;&lt;div style=&quot;margin-bottom: 18px;&quot;&gt;&amp;nbsp; &amp;nbsp;&lt;details style=&quot;background-color: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 11px 16px;&quot;&gt;
-&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;summary style=&quot;font-weight: 600; font-size: 14.5px; color: #0088cc; cursor: pointer;&quot;&gt;📄 Открыть полный текст письма-шаблона&amp;nbsp; &amp;nbsp;&lt;/summary&gt;&lt;/details&gt;&lt;/div&gt;&lt;/div&gt;" style="" data-pvvz-group-bound="1"><table style="width: 691px;"><tbody><tr><th style="border: 1px solid rgb(226, 229, 232);">Стоимость продаж</th><th style="border: 1px solid rgb(226, 229, 232);">Дополнительный % от стоимости продаж</th></tr><tr><td style="border: 1px solid rgb(226, 229, 232);">до 500 000 р.</td><td style="border: 1px solid rgb(226, 229, 232);">1,5% от суммы отгрузки</td></tr><tr><td style="border: 1px solid rgb(226, 229, 232);">от 500 000 р. до 1 000 000 р.</td><td style="border: 1px solid rgb(226, 229, 232);">2% от суммы отгрузки</td></tr><tr><td style="border: 1px solid rgb(226, 229, 232);">от 1 000 000 р.</td><td style="border: 1px solid rgb(226, 229, 232);">3% от суммы отгрузки</td></tr></tbody></table></div>
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;summary style=&quot;font-weight: 600; font-size: 14.5px; color: #0088cc; cursor: pointer;&quot;&gt;📄 Открыть полный текст письма-шаблона&amp;nbsp; &amp;nbsp;&lt;/summary&gt;&lt;/details&gt;&lt;/div&gt;&lt;/div&gt;" style="" data-pvvz-group-bound="1"><div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 1080px; margin: 0 auto; color: #262626; line-height: 1.45; font-size: 14.5px;">
+
+
+&nbsp; <!-- Шапка: краткое описание + кнопка копирования -->
+&nbsp; <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px;">
+&nbsp; &nbsp; <div style="flex: 1 1 500px; color: #4a4a4a;">
+&nbsp; &nbsp; &nbsp; Особые условия сотрудничества в <strong>«Сантехнике-Онлайн»</strong> для дизайнеров: персональные скидки, бонусы и выплаты для вас и ваших клиентов.
+&nbsp; &nbsp; </div>
+&nbsp; &nbsp; <div>
+&nbsp; &nbsp; &nbsp; <button type="button" onclick="var t=document.getElementById('so-raw-copy-text');t.style.display='block';t.select();document.execCommand('copy');t.style.display='none';this.innerText='✓ Скопировано!';this.style.backgroundColor='#27ae60';var b=this;setTimeout(function(){b.innerText='📋 Скопировать шаблон для клиента';b.style.backgroundColor='#1f1f1f';},2500);" style="background-color: #1f1f1f; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; cursor: pointer;">
+&nbsp; &nbsp; &nbsp; &nbsp; 📋 Скопировать шаблон для клиента
+&nbsp; &nbsp; &nbsp; </button>
+&nbsp; &nbsp; </div>
+&nbsp; </div>
+
+
+&nbsp; <!-- Скрытый текст для буфера обмена -->
+&nbsp; <textarea id="so-raw-copy-text" readonly="" style="display: none;">Рады сообщить, что в «Сантехнике-Онлайн» для дизайнеров действуют особые условия сотрудничества. Теперь Вы и Ваши клиенты получите доступ к наиболее интересным предложениям и персональным скидкам:
+
+
+Наши скидки и бонусы для Дизайнеров:
+- менее 50 т.р. — 5%
+- 50 т.р. - 100 т.р. — 6%
+- 100 т.р. - 250 т.р. — 8%
+- 250 т.р. - 500 т.р. — 10%
+- 500 т.р. - 1 млн — 12%
+- Свыше 1 млн — 15%
+
+
+На первый заказ от 50 т.р. предоставляем 10% скидку. Размер скидки зависит от суммы заказов за последний год, учитывая стоимость текущего заказа. Минимальный уровень скидки — 5%, максимальный — 15%. Доставку, подъем на этаж и установку не учитываем.
+
+
+Из плюсов программы:
+🔸 скидки распространяются на акционный товар
+🔸 дополнительные скидки на товары собственной марки
+🔸 помощь персонального менеджера
+🔸 генерация промокодов для клиентов в ЛК
+🔸 возможность размещения портфолио на сайте
+🔸 личный кабинет, который позволит управлять вашими заказами и начислением бонусов
+🔸 собственный портал 3D-моделей Planeroom
+
+
+У нас есть 2 варианта сотрудничества с дизайнерами:
+- Вы можете зарегистрироваться на получение ВОЗНАГРАЖДЕНИЯ (выплаты), если есть ИП или ООО (подписываем договор через ЭДО).
+- В случае, если у вас нет ИП или ООО — можно зарегистрироваться как физическое лицо/самозанятый на получение СКИДКИ/БОНУСНЫХ БАЛЛОВ (требуется диплом/портфолио).
+
+
+🔶 Что Вам необходимо сделать, чтобы получать скидку/бонусные баллы:
+Зайти в личный кабинет и зарегистрироваться как профессионал https://santehnika-online.ru (указать, что Вы ФИЗ ЛИЦО и вложить соответствующие документы; если документы не получается вложить, то просьба направить их мне в ответном письме).
+
+
+🔶 Что Вам необходимо сделать, чтобы получать вознаграждение:
+1) Зайти в личный кабинет и зарегистрироваться как профессионал https://santehnika-online.ru (указать, что Вы ИП и вложить соответствующие документы; если документы не получается вложить, то просьба направить их мне в ответном письме);
+2) Зарегистрироваться в приложении Контур.Диадок (ЭДО) — должна быть электронная подпись. Ссылка на Контур.Диадок: https://diadoc.ru (регистрация бесплатная). Вам направят туда приглашение. Затем Вы сможете подписать ОФЕРТУ в личном кабинете на сайте.</textarea>
+
+
+&nbsp; <!-- Зеленая плашка первого заказа -->
+&nbsp; <div style="background-color: #eef8f2; border-left: 4px solid #27ae60; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+&nbsp; &nbsp; <div style="font-size: 14px; color: #1e8449;">
+&nbsp; &nbsp; &nbsp; <strong>🎁 Первый заказ от 50 000 ₽ — со скидкой 10%</strong>
+&nbsp; &nbsp; </div>
+&nbsp; &nbsp; <span style="background-color: #27ae60; color: #fff; font-weight: 800; font-size: 15px; padding: 3px 10px; border-radius: 6px; white-space: nowrap;">10%</span>
+&nbsp; </div>
+
+
+&nbsp; <!-- Таблица скидок 3x2 -->
+&nbsp; 
+&nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; 
+&nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; 
+&nbsp; <table width="100%" cellpadding="0" cellspacing="8" border="0" style="margin: 0 -8px 6px -8px; width: calc(100% + 16px); border-collapse: separate;"><tbody><tr><td width="33.33%" style="background-color: #f4f5f7; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #595959;">Менее 50 т.р.</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">5%</strong>
+&nbsp; &nbsp; &nbsp; </td><td width="33.33%" style="background-color: #f4f5f7; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #595959;">50 – 100 т.р.</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">6%</strong>
+&nbsp; &nbsp; &nbsp; </td><td width="33.33%" style="background-color: #f4f5f7; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #595959;">100 – 250 т.р.</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">8%</strong>
+&nbsp; &nbsp; &nbsp; </td></tr><tr><td width="33.33%" style="background-color: #f4f5f7; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #595959;">250 – 500 т.р.</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">10%</strong>
+&nbsp; &nbsp; &nbsp; </td><td width="33.33%" style="background-color: #f4f5f7; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #595959;">500 т.р. – 1 млн</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">12%</strong>
+&nbsp; &nbsp; &nbsp; </td><td width="33.33%" style="background-color: #eaf5fc; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #1f1f1f; font-weight: 600;">Свыше 1 млн</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">15%</strong>
+&nbsp; &nbsp; &nbsp; </td></tr></tbody></table>
+
+
+&nbsp; <p style="font-size: 12.5px; color: #8c8c8c; margin: 0 0 16px 0;">
+&nbsp; &nbsp; * Расчет по сумме заказов за год с учетом текущего заказа (от 5% до 15%). Доставка, подъем и установка не учитываются.
+&nbsp; </p>
+
+
+&nbsp; <!-- Раскрывающийся спойлер с полным текстом -->
+&nbsp; <details style="background-color: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px;">
+&nbsp; &nbsp; <summary style="font-weight: 600; font-size: 14.5px; color: #0088cc; cursor: pointer;">📄 Открыть полный текст письма-шаблона</summary>
+&nbsp; &nbsp; <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #333; white-space: pre-line; line-height: 1.55;">Рады сообщить, что в «Сантехнике-Онлайн» для дизайнеров действуют особые условия сотрудничества. Теперь Вы и Ваши клиенты получите доступ к наиболее интересным предложениям и персональным скидкам:
+
+
+<strong>Наши скидки и бонусы для Дизайнеров:</strong>
+- менее 50 т.р. — 5%
+- 50 т.р. - 100 т.р. — 6%
+- 100 т.р. - 250 т.р. — 8%
+- 250 т.р. - 500 т.р. — 10%
+- 500 т.р. - 1 млн — 12%
+- Свыше 1 млн — 15%
+
+
+На первый заказ от 50 т.р. предоставляем 10% скидку. Размер скидки зависит от суммы заказов за последний год, учитывая стоимость текущего заказа. Минимальный уровень скидки — 5%, максимальный — 15%. Доставку, подъем на этаж и установку не учитываем.
+
+
+<strong>Из плюсов программы:</strong>
+🔸 скидки распространяются на акционный товар
+🔸 дополнительные скидки на товары собственной марки
+🔸 помощь персонального менеджера
+🔸 генерация промокодов для клиентов в ЛК
+🔸 возможность размещения портфолио на сайте
+🔸 личный кабинет, который позволит управлять вашими заказами и начислением бонусов
+🔸 собственный портал 3D-моделей Planeroom
+
+
+<strong>У нас есть 2 варианта сотрудничества с дизайнерами:</strong>
+- Вы можете зарегистрироваться на получение ВОЗНАГРАЖДЕНИЯ (выплаты), если есть ИП или ООО (подписываем договор через ЭДО).
+- В случае, если у вас нет ИП или ООО — можно зарегистрироваться как физическое лицо/самозанятый на получение СКИДКИ/БОНУСНЫХ БАЛЛОВ (требуется диплом/портфолио).
+
+
+<strong>🔶 Что Вам необходимо сделать, чтобы получать скидку/бонусные баллы:</strong>
+Зайти в личный кабинет и зарегистрироваться как профессионал https://santehnika-online.ru (указать, что Вы ФИЗ ЛИЦО и вложить соответствующие документы; если документы не получается вложить, то просьба направить их мне в ответном письме).
+
+
+<strong>🔶 Что Вам необходимо сделать, чтобы получать вознаграждение:</strong>
+1) Зайти в личный кабинет и зарегистрироваться как профессионал https://santehnika-online.ru (указать, что Вы ИП и вложить соответствующие документы; если документы не получается вложить, то просьба направить их мне в ответном письме);
+2) Зарегистрироваться в приложении Контур.Диадок (ЭДО) — должна быть электронная подпись. Ссылка на Контур.Диадок: https://diadoc.ru (регистрация бесплатная). Вам направят туда приглашение. Затем Вы сможете подписать ОФЕРТУ в личном кабинете на сайте.</div>
+&nbsp; </details>
+
+
+</div></div>
     </div>
     <input type="file" id="imgFileInput" accept="image/*" style="display:none;" onchange="insertImageFromFile(event)">
     <div class="cev-footer">
@@ -2648,7 +2794,7 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
 </div>
 
 <div class="emoji-picker-panel" id="emojiPickerPanel" style="top: 332.875px; left: -47.6146px;"><button type="button">😀</button><button type="button">😃</button><button type="button">😄</button><button type="button">😁</button><button type="button">😆</button><button type="button">😅</button><button type="button">😂</button><button type="button">🤣</button><button type="button">😊</button><button type="button">😇</button><button type="button">🙂</button><button type="button">🙃</button><button type="button">😉</button><button type="button">😌</button><button type="button">😍</button><button type="button">🥰</button><button type="button">😘</button><button type="button">😗</button><button type="button">😙</button><button type="button">😚</button><button type="button">😋</button><button type="button">😛</button><button type="button">😝</button><button type="button">😜</button><button type="button">🤪</button><button type="button">🤨</button><button type="button">🧐</button><button type="button">🤓</button><button type="button">😎</button><button type="button">🤩</button><button type="button">🥳</button><button type="button">😏</button><button type="button">😒</button><button type="button">😞</button><button type="button">😔</button><button type="button">😟</button><button type="button">😕</button><button type="button">🙁</button><button type="button">☹️</button><button type="button">😣</button><button type="button">😖</button><button type="button">😫</button><button type="button">😩</button><button type="button">🥺</button><button type="button">😢</button><button type="button">😭</button><button type="button">😤</button><button type="button">😠</button><button type="button">😡</button><button type="button">🤬</button><button type="button">🤯</button><button type="button">😳</button><button type="button">🥵</button><button type="button">🥶</button><button type="button">😱</button><button type="button">😨</button><button type="button">😰</button><button type="button">😥</button><button type="button">😓</button><button type="button">🤗</button><button type="button">🤔</button><button type="button">🤭</button><button type="button">🤫</button><button type="button">🤥</button><button type="button">😶</button><button type="button">😐</button><button type="button">😑</button><button type="button">😬</button><button type="button">🙄</button><button type="button">😯</button><button type="button">😦</button><button type="button">😧</button><button type="button">😮</button><button type="button">😲</button><button type="button">🥱</button><button type="button">😴</button><button type="button">🤤</button><button type="button">😪</button><button type="button">😵</button><button type="button">🤐</button><button type="button">🥴</button><button type="button">🤢</button><button type="button">🤮</button><button type="button">🤧</button><button type="button">😷</button><button type="button">🤒</button><button type="button">🤕</button><button type="button">🤑</button><button type="button">🤠</button><button type="button">😈</button><button type="button">👿</button><button type="button">👹</button><button type="button">👺</button><button type="button">🤡</button><button type="button">💩</button><button type="button">👻</button><button type="button">💀</button><button type="button">☠️</button><button type="button">👽</button><button type="button">👾</button><button type="button">🤖</button><button type="button">🎃</button><button type="button">😺</button><button type="button">😸</button><button type="button">😹</button><button type="button">😻</button><button type="button">😼</button><button type="button">😽</button><button type="button">🙀</button><button type="button">😿</button><button type="button">😾</button><button type="button">👋</button><button type="button">🤚</button><button type="button">🖐</button><button type="button">✋</button><button type="button">🖖</button><button type="button">👌</button><button type="button">🤏</button><button type="button">✌️</button><button type="button">🤞</button><button type="button">🤟</button><button type="button">🤘</button><button type="button">🤙</button><button type="button">👈</button><button type="button">👉</button><button type="button">👆</button><button type="button">🖕</button><button type="button">👇</button><button type="button">☝️</button><button type="button">👍</button><button type="button">👎</button><button type="button">✊</button><button type="button">👊</button><button type="button">🤛</button><button type="button">🤜</button><button type="button">👏</button><button type="button">🙌</button><button type="button">👐</button><button type="button">🤲</button><button type="button">🤝</button><button type="button">🙏</button><button type="button">✍️</button><button type="button">💅</button><button type="button">🤳</button><button type="button">💪</button><button type="button">🦾</button><button type="button">🦿</button><button type="button">🦵</button><button type="button">🦶</button><button type="button">👂</button><button type="button">🦻</button><button type="button">👃</button><button type="button">🧠</button><button type="button">🦷</button><button type="button">🦴</button><button type="button">👀</button><button type="button">👁</button><button type="button">👅</button><button type="button">👄</button><button type="button">💋</button><button type="button">🩸</button><button type="button">❤️</button><button type="button">🧡</button><button type="button">💛</button><button type="button">💚</button><button type="button">💙</button><button type="button">💜</button><button type="button">🖤</button><button type="button">🤍</button><button type="button">🤎</button><button type="button">💔</button><button type="button">❣️</button><button type="button">💕</button><button type="button">💞</button><button type="button">💓</button><button type="button">💗</button><button type="button">💖</button><button type="button">💘</button><button type="button">💝</button><button type="button">💟</button><button type="button">☮️</button><button type="button">✝️</button><button type="button">☪️</button><button type="button">🕉</button><button type="button">☸️</button><button type="button">✡️</button><button type="button">🔯</button><button type="button">🕎</button><button type="button">☯️</button><button type="button">☦️</button><button type="button">🛐</button><button type="button">⛎</button><button type="button">♈</button><button type="button">♉</button><button type="button">♊</button><button type="button">♋</button><button type="button">♌</button><button type="button">♍</button><button type="button">♎</button><button type="button">♏</button><button type="button">♐</button><button type="button">♑</button><button type="button">♒</button><button type="button">♓</button><button type="button">🆔</button><button type="button">⚛️</button><button type="button">🉑</button><button type="button">☢️</button><button type="button">☣️</button><button type="button">📴</button><button type="button">📳</button><button type="button">🈶</button><button type="button">🈚</button><button type="button">🈸</button><button type="button">🈺</button><button type="button">🈷️</button><button type="button">✴️</button><button type="button">🆚</button><button type="button">💮</button><button type="button">🉐</button><button type="button">㊙️</button><button type="button">㊗️</button><button type="button">🈴</button><button type="button">🈵</button><button type="button">🈹</button><button type="button">🈲</button><button type="button">🅰️</button><button type="button">🅱️</button><button type="button">🆎</button><button type="button">🆑</button><button type="button">🅾️</button><button type="button">🆘</button><button type="button">❌</button><button type="button">⭕</button><button type="button">🛑</button><button type="button">⛔</button><button type="button">📛</button><button type="button">🚫</button><button type="button">💯</button><button type="button">💢</button><button type="button">♨️</button><button type="button">🚷</button><button type="button">🚯</button><button type="button">🚳</button><button type="button">🚱</button><button type="button">🔞</button><button type="button">📵</button><button type="button">🚭</button><button type="button">❗</button><button type="button">❕</button><button type="button">❓</button><button type="button">❔</button><button type="button">‼️</button><button type="button">⁉️</button><button type="button">🔅</button><button type="button">🔆</button><button type="button">〽️</button><button type="button">⚠️</button><button type="button">🚸</button><button type="button">🔱</button><button type="button">⚜️</button><button type="button">🔰</button><button type="button">♻️</button><button type="button">✅</button><button type="button">🈯</button><button type="button">💹</button><button type="button">❇️</button><button type="button">✳️</button><button type="button">❎</button><button type="button">🌐</button><button type="button">💠</button><button type="button">Ⓜ️</button><button type="button">🌀</button><button type="button">💤</button><button type="button">🏧</button><button type="button">🚾</button><button type="button">♿</button><button type="button">🅿️</button><button type="button">🛗</button><button type="button">🈳</button><button type="button">🈂️</button><button type="button">🛂</button><button type="button">🛃</button><button type="button">🛄</button><button type="button">🛅</button><button type="button">🚹</button><button type="button">🚺</button><button type="button">🚼</button><button type="button">🚻</button><button type="button">🚮</button><button type="button">🎦</button><button type="button">📶</button><button type="button">🈁</button><button type="button">🔣</button><button type="button">ℹ️</button><button type="button">🔤</button><button type="button">🔡</button><button type="button">🔠</button><button type="button">🆖</button><button type="button">🆗</button><button type="button">🆙</button><button type="button">🆒</button><button type="button">🆕</button><button type="button">🆓</button><button type="button">0️⃣</button><button type="button">1️⃣</button><button type="button">2️⃣</button><button type="button">3️⃣</button><button type="button">4️⃣</button><button type="button">5️⃣</button><button type="button">6️⃣</button><button type="button">7️⃣</button><button type="button">8️⃣</button><button type="button">9️⃣</button><button type="button">🔟</button><button type="button">🔢</button><button type="button">#️⃣</button><button type="button">*️⃣</button><button type="button">⏏️</button><button type="button">▶️</button><button type="button">⏸</button><button type="button">⏯</button><button type="button">⏹</button><button type="button">⏺</button><button type="button">⏭</button><button type="button">⏮</button><button type="button">⏩</button><button type="button">⏪</button><button type="button">⏫</button><button type="button">⏬</button><button type="button">◀️</button><button type="button">🔼</button><button type="button">🔽</button><button type="button">➡️</button><button type="button">⬅️</button><button type="button">⬆️</button><button type="button">⬇️</button><button type="button">↗️</button><button type="button">↘️</button><button type="button">↙️</button><button type="button">↖️</button><button type="button">↕️</button><button type="button">↔️</button><button type="button">↩️</button><button type="button">↪️</button><button type="button">⤴️</button><button type="button">⤵️</button><button type="button">🔀</button><button type="button">🔁</button><button type="button">🔂</button><button type="button">🔄</button><button type="button">🔃</button><button type="button">🎵</button><button type="button">🎶</button><button type="button">➕</button><button type="button">➖</button><button type="button">➗</button><button type="button">✖️</button><button type="button">♾</button><button type="button">💲</button><button type="button">💱</button><button type="button">™️</button><button type="button">©️</button><button type="button">®️</button><button type="button">👁️‍🗨️</button><button type="button">🔚</button><button type="button">🔙</button><button type="button">🔛</button><button type="button">🔝</button><button type="button">🔜</button><button type="button">〰️</button><button type="button">➰</button><button type="button">➿</button><button type="button">✔️</button><button type="button">☑️</button><button type="button">🔘</button><button type="button">🔴</button><button type="button">🟠</button><button type="button">🟡</button><button type="button">🟢</button><button type="button">🔵</button><button type="button">🟣</button><button type="button">⚫</button><button type="button">⚪</button><button type="button">🟤</button><button type="button">🔺</button><button type="button">🔻</button><button type="button">🔸</button><button type="button">🔹</button><button type="button">🔶</button><button type="button">🔷</button><button type="button">🔳</button><button type="button">🔲</button><button type="button">▪️</button><button type="button">▫️</button><button type="button">◾</button><button type="button">◽</button><button type="button">◼️</button><button type="button">◻️</button><button type="button">🟥</button><button type="button">🟧</button><button type="button">🟨</button><button type="button">🟩</button><button type="button">🟦</button><button type="button">🟪</button><button type="button">⬛</button><button type="button">⬜</button><button type="button">🟫</button><button type="button">🔈</button><button type="button">🔇</button><button type="button">🔉</button><button type="button">🔊</button><button type="button">🔔</button><button type="button">🔕</button><button type="button">📣</button><button type="button">📢</button><button type="button">💬</button><button type="button">💭</button><button type="button">🗯</button><button type="button">♠️</button><button type="button">♣️</button><button type="button">♥️</button><button type="button">♦️</button><button type="button">🃏</button><button type="button">🎴</button><button type="button">🀄</button><button type="button">🕐</button><button type="button">🕑</button><button type="button">🕒</button><button type="button">🕓</button><button type="button">🕔</button><button type="button">🕕</button><button type="button">🕖</button><button type="button">🕗</button><button type="button">🕘</button><button type="button">🕙</button><button type="button">🕚</button><button type="button">🕛</button><button type="button">🕜</button><button type="button">🕝</button><button type="button">🕞</button><button type="button">🕟</button><button type="button">🕠</button><button type="button">🕡</button><button type="button">🕢</button><button type="button">🕣</button><button type="button">🕤</button><button type="button">🕥</button><button type="button">🕦</button><button type="button">🕧</button></div>
-<div class="toast" id="toast">Сохранено</div>
+<div class="toast" id="toast">✅ Вход выполнен</div>
 <div class="img-zoom-overlay" id="imgZoomOverlay" style="display: none;"><img id="imgZoomImg" src="" alt=""></div>
 
 <div id="loginModal" class="modal-overlay">
