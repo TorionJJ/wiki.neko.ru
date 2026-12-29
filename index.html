@@ -1900,8 +1900,8 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
     <!-- ПРАВАЯ ЧАСТЬ ШАПКИ -->
   <div class="header-right">
     <div class="page-tabs" id="pageTabs">
-      <button class="page-tab active" data-page="main">База знаний</button>
-      <button class="page-tab" data-page="podbor">Информация ГП</button>
+      <button class="page-tab" data-page="main">База знаний</button>
+      <button class="page-tab active" data-page="podbor">Информация ГП</button>
       <button class="page-tab" data-page="info">Информация ГО</button>
     </div>
 
@@ -1937,55 +1937,43 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
 
 <!-- БЕЛОЕ МЕНЮ ДЛЯ МОБИЛЬНЫХ (скрыто на ПК) -->
 <div class="mobile-nav-panel">
-  <button class="page-tab active" data-page="main" onclick="switchPage('main')">📚 База знаний</button>
-  <button class="page-tab" data-page="podbor" onclick="switchPage('podbor')">📝 Инфо ГП</button>
+  <button class="page-tab" data-page="main" onclick="switchPage('main')">📚 База знаний</button>
+  <button class="page-tab active" data-page="podbor" onclick="switchPage('podbor')">📝 Инфо ГП</button>
   <button class="page-tab" data-page="info" onclick="switchPage('info')">📋 Инфо ГО</button>
 </div>
 
 <div class="app-layout">
   <!-- Тут начинается ваш сайдбар и остальной контент, его не трогаем -->
   <aside class="sidebar open" id="sidebar">
-    <div class="sidebar-menu" id="sidebarMenu"><div class="group-title" data-cat-id="cat-scripts">
+    <div class="sidebar-menu" id="sidebarMenu"><div class="group-title" data-cat-id="cat-podbor">
       <div style="display:flex; align-items:center; gap:6px; flex:1;">
         <span class="drag-handle">⋮⋮</span>
-        <span contenteditable="false" data-edit-type="cat-title" data-cat-id="cat-scripts">БЫСТРЫЙ СТАРТ / СКРИПТЫ</span>
+        <span contenteditable="false" data-edit-type="cat-title" data-cat-id="cat-podbor">Информация  ГП</span>
       </div>
       <div style="display:flex; gap:4px;">
-        <button class="add-sec-cat-btn" onclick="addSection('cat-scripts')" title="Добавить раздел">+</button>
-        <button class="cat-del-btn" onclick="deleteCategory('cat-scripts')" title="Удалить">✖</button>
-      </div></div><a href="#sec-1796130089388" data-target="sec-1796130089388" data-sec-id="sec-1796130089388" class="active">
+        <button class="add-sec-cat-btn" onclick="addSection('cat-podbor')" title="Добавить раздел">+</button>
+        <button class="cat-del-btn" onclick="deleteCategory('cat-podbor')" title="Удалить">✖</button>
+      </div></div><a href="#sec-podbor-1" data-target="sec-podbor-1" data-sec-id="sec-podbor-1" class="active">
         <span class="drag-handle">⋮⋮</span>
-        <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('sec-1796130089388', this)">📌</span>
-        <span contenteditable="false" data-edit-type="sidebar-title" data-sec-id="sec-1796130089388">Общая информация</span>
-        <button class="sec-del-btn" onclick="deleteSection(event, 'sec-1796130089388')" title="Удалить">✖</button></a><a href="#sec-scripts" data-target="sec-scripts" data-sec-id="sec-scripts">
-        <span class="drag-handle">⋮⋮</span>
-        <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('sec-scripts', this)">⚙️</span>
-        <span contenteditable="false" data-edit-type="sidebar-title" data-sec-id="sec-scripts">Основные скрипты</span>
-        <button class="sec-del-btn" onclick="deleteSection(event, 'sec-scripts')" title="Удалить">✖</button></a><div class="group-title" data-cat-id="cat-delivery">
+        <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('sec-podbor-1', this)">✍️</span>
+        <span contenteditable="false" data-edit-type="sidebar-title" data-sec-id="sec-podbor-1">Расчёт зарплаты</span>
+        <button class="sec-del-btn" onclick="deleteSection(event, 'sec-podbor-1')" title="Удалить">✖</button></a><div class="group-title" data-cat-id="cat-1798545306279-370">
       <div style="display:flex; align-items:center; gap:6px; flex:1;">
         <span class="drag-handle">⋮⋮</span>
-        <span contenteditable="false" data-edit-type="cat-title" data-cat-id="cat-delivery">ДОСТАВКА И УСЛОВИЯ</span>
+        <span contenteditable="false" data-edit-type="cat-title" data-cat-id="cat-1798545306279-370">Юридические лица</span>
       </div>
       <div style="display:flex; gap:4px;">
-        <button class="add-sec-cat-btn" onclick="addSection('cat-delivery')" title="Добавить раздел">+</button>
-        <button class="cat-del-btn" onclick="deleteCategory('cat-delivery')" title="Удалить">✖</button>
-      </div></div><a href="#sec-regions" data-target="sec-regions" data-sec-id="sec-regions">
+        <button class="add-sec-cat-btn" onclick="addSection('cat-1798545306279-370')" title="Добавить раздел">+</button>
+        <button class="cat-del-btn" onclick="deleteCategory('cat-1798545306279-370')" title="Удалить">✖</button>
+      </div></div><a href="#sec-1798545321638-139" data-target="sec-1798545321638-139" data-sec-id="sec-1798545321638-139">
         <span class="drag-handle">⋮⋮</span>
-        <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('sec-regions', this)">🚚</span>
-        <span contenteditable="false" data-edit-type="sidebar-title" data-sec-id="sec-regions">Доставка и условия</span>
-        <button class="sec-del-btn" onclick="deleteSection(event, 'sec-regions')" title="Удалить">✖</button></a><div class="group-title" data-cat-id="cat-1796938640209-373">
-      <div style="display:flex; align-items:center; gap:6px; flex:1;">
+        <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('sec-1798545321638-139', this)">✍️</span>
+        <span contenteditable="false" data-edit-type="sidebar-title" data-sec-id="sec-1798545321638-139">Дизы и корпы</span>
+        <button class="sec-del-btn" onclick="deleteSection(event, 'sec-1798545321638-139')" title="Удалить">✖</button></a><a href="#sec-1798560807263-253" data-target="sec-1798560807263-253" data-sec-id="sec-1798560807263-253">
         <span class="drag-handle">⋮⋮</span>
-        <span contenteditable="false" data-edit-type="cat-title" data-cat-id="cat-1796938640209-373">Программа лояльности</span>
-      </div>
-      <div style="display:flex; gap:4px;">
-        <button class="add-sec-cat-btn" onclick="addSection('cat-1796938640209-373')" title="Добавить раздел">+</button>
-        <button class="cat-del-btn" onclick="deleteCategory('cat-1796938640209-373')" title="Удалить">✖</button>
-      </div></div><a href="#sec-1796938657704-477" data-target="sec-1796938657704-477" data-sec-id="sec-1796938657704-477">
-        <span class="drag-handle">⋮⋮</span>
-        <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('sec-1796938657704-477', this)">📄</span>
-        <span contenteditable="false" data-edit-type="sidebar-title" data-sec-id="sec-1796938657704-477">Бонусы</span>
-        <button class="sec-del-btn" onclick="deleteSection(event, 'sec-1796938657704-477')" title="Удалить">✖</button></a></div>
+        <span class="ico emoji-btn" onclick="event.stopPropagation(); openSectionEmojiPicker('sec-1798560807263-253', this)">📄</span>
+        <span contenteditable="false" data-edit-type="sidebar-title" data-sec-id="sec-1798560807263-253">Документы для юр лиц</span>
+        <button class="sec-del-btn" onclick="deleteSection(event, 'sec-1798560807263-253')" title="Удалить">✖</button></a></div>
     <div class="sidebar-bottom-controls" id="sidebarBottomControls" style="display: flex;">
       <button class="btn-add-cat" onclick="addCategory()">+ Добавить категорию</button>
       <button class="btn-add-scenario" onclick="createScenarioFirst()">🎯 Добавить сценарий</button>
@@ -1996,10 +1984,10 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
   <main class="main-content" id="mainContent">
     <div class="content-wrapper">
       <div class="widget-panel">
-        <div class="widget-tabs" id="widgetTabs"><a href="#sec-1796130089388" data-target="sec-1796130089388"><span contenteditable="false" data-edit-type="tab-title" data-tab-id="sec-1796130089388">Общая информация</span></a><a href="#sec-scripts" data-target="sec-scripts"><span contenteditable="false" data-edit-type="tab-title" data-tab-id="sec-scripts">Основные скрипты</span></a><a href="#sec-regions" data-target="sec-regions"><span contenteditable="false" data-edit-type="tab-title" data-tab-id="sec-regions">Доставка и условия</span></a><a href="#sec-1796938657704-477" data-target="sec-1796938657704-477"><span contenteditable="false" data-edit-type="tab-title" data-tab-id="sec-1796938657704-477">Бонусы</span></a><button class="add-tab-btn-inline">+ Вкладка</button></div>
+        <div class="widget-tabs" id="widgetTabs"><a href="#sec-podbor-1" data-target="sec-podbor-1"><span contenteditable="false" data-edit-type="tab-title" data-tab-id="sec-podbor-1">Расчёт зарплаты</span></a><a href="#sec-1798545321638-139" data-target="sec-1798545321638-139"><span contenteditable="false" data-edit-type="tab-title" data-tab-id="sec-1798545321638-139">Дизы и корпы</span></a><a href="#sec-1798560807263-253" data-target="sec-1798560807263-253"><span contenteditable="false" data-edit-type="tab-title" data-tab-id="sec-1798560807263-253">Документы для юр лиц</span></a><button class="add-tab-btn-inline">+ Вкладка</button></div>
       </div>
       <div class="search-area" id="topSearchArea" style="display:none">
-        <div class="current-section-title" id="currentSectionTitle">Общая информация</div>
+        <div class="current-section-title" id="currentSectionTitle">Расчёт зарплаты</div>
       </div>
       <button class="add-banner-btn" onclick="addTopBanner()">+ Добавить верхний баннер</button>
       <div class="top-banners-area" id="topBannersArea"><div class="banner-item banner-red" data-banner-id="b-sochi-prepay" draggable="true">
@@ -2014,599 +2002,402 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
       <button onclick="deleteSectionItem(event, '','b-sochi-prepay')" title="Удалить">🗑️</button>
       <button onclick="editBanner('top','','b-sochi-prepay')" title="Изменить">✏️</button>
     </div></div></div>
-      <div id="sectionsContainer"><section class="section-block" id="sec-1796130089388">
+      <div id="sectionsContainer"><section class="section-block" id="sec-podbor-1">
       <div class="section-header">
         <div class="section-title">
-          <span>📌</span>
-          <span contenteditable="false" data-edit-type="section-title" data-sec-id="sec-1796130089388">Общая информация</span>
+          <span>✍️</span>
+          <span contenteditable="false" data-edit-type="section-title" data-sec-id="sec-podbor-1">Расчёт зарплаты</span>
         </div>
-        <div class="section-layout-toggle" data-sec-id="sec-1796130089388">
-          <button class="active" onclick="setSectionLayout('sec-1796130089388', 'stack')">В столбец</button>
-          <button class="" onclick="setSectionLayout('sec-1796130089388', 'dense')">По размеру (плотно)</button>
+        <div class="section-layout-toggle" data-sec-id="sec-podbor-1">
+          <button class="" onclick="setSectionLayout('sec-podbor-1', 'stack')">В столбец</button>
+          <button class="active" onclick="setSectionLayout('sec-podbor-1', 'dense')">По размеру (плотно)</button>
         </div>
         <div class="section-edit-controls">
-          <button onclick="moveSection('sec-1796130089388', -1)" title="Вверх">↑</button>
-          <button onclick="moveSection('sec-1796130089388', 1)" title="Вниз">↓</button>
-          <button onclick="openSectionEmojiPicker('sec-1796130089388', this)" title="Сменить смайл">😀</button>
-          <button onclick="deleteSection(event, 'sec-1796130089388')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
+          <button onclick="moveSection('sec-podbor-1', -1)" title="Вверх">↑</button>
+          <button onclick="moveSection('sec-podbor-1', 1)" title="Вниз">↓</button>
+          <button onclick="openSectionEmojiPicker('sec-podbor-1', this)" title="Сменить смайл">😀</button>
+          <button onclick="deleteSection(event, 'sec-podbor-1')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
         </div>
       </div>
-      <div class="section-flow" id="flow-sec-1796130089388"><button class="add-item-between">+ Баннер в начало раздела</button><div class="banner-item banner-blue" data-banner-id="b-1796924251218-483" draggable="true">
-    <span class="banner-icon">‼️</span>
-    <span class="banner-text">МСС код у нас 5200 товары для дома. Если хочет для кэшбека, то оплата по карте, не по СБП
-
- Если оплата картой на сайте то код будет 5200. Если курьеру, то код 4215. если в офисе, то смотря где. Если ПВЗ на Ньютонне, то 4215, если на Бычковой, то 5200</span>
+      <div class="section-flow" id="flow-sec-podbor-1"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row dense" style="display: block; position: relative; height: 973px;"><div class="card-item size-M card-has-table" data-size="M" data-id="c-podbor-1" data-sec-id="sec-podbor-1" data-type="card" draggable="true" style="position: absolute; left: 0px; top: 0px; width: 692px;">
+    <div class="card-content">
+      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
+        <div class="card-badge badge-info">INFO</div>
+        <div class="card-size-btns">
+          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-podbor-1','S')">S</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-podbor-1','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-podbor-1','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-podbor-1','Full')">Full</button>
+        </div>
+        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
+      </div>
+      <div class="card-title-row">
+        <div class="card-title">Мотивация ЧАТЫ ГП</div>
+        
+      </div>
+      <div class="card-full-text" style="margin-top:10px;"><div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;width:100%;box-sizing:border-box;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#ffffff;font-size:14px;line-height:1.2;color:#262626;"><div style="background-color:#0088cc;color:#ffffff;padding:10px 16px;font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">Конверсия из чата в заказ</span><span style="text-align:right;">% от валовой</span></div><div style="padding:8px 16px;border-bottom:1px solid #edf2f7;background:#ffffff;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">&lt; 11%</span><strong style="text-align:right;color:#0088cc;">2,9%</strong></div><div style="padding:8px 16px;border-bottom:1px solid #edf2f7;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">от 11%</span><strong style="text-align:right;color:#0088cc;">3,4%</strong></div><div style="padding:8px 16px;border-bottom:1px solid #edf2f7;background:#ffffff;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">от 13%</span><strong style="text-align:right;color:#0088cc;">3,7%</strong></div><div style="padding:8px 16px;border-bottom:1px solid #edf2f7;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">от 16%</span><strong style="text-align:right;color:#0088cc;">3,8%</strong></div><div style="padding:8px 16px;border-bottom:1px solid #edf2f7;background:#ffffff;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">от 18%</span><strong style="text-align:right;color:#0088cc;">3,9%</strong></div><div style="padding:8px 16px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">от 20%</span><strong style="text-align:right;color:#0088cc;">4%</strong></div></div></div>
+      <div class="card-edit-tools">
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-podbor-1',-1)" title="Выше">↑</button>
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-podbor-1',1)" title="Ниже">↓</button>
+        <button onclick="event.stopPropagation(); openCardEditor('sec-podbor-1','c-podbor-1')">✏️ Изменить</button>
+        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-podbor-1','c-podbor-1')">👁️</button>
+        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-podbor-1','c-podbor-1')">🗑️</button>
+      </div>
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-M card-stretch card-has-table" data-size="M" data-id="c-1796490531091-837" data-sec-id="sec-podbor-1" data-type="card" draggable="true" style="position: absolute; left: 708px; top: 0px; width: 692px; height: 431px;">
+    <div class="card-content">
+      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
+        <div class="card-badge badge-info">INFO</div>
+        <div class="card-size-btns">
+          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490531091-837','S')">S</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490531091-837','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490531091-837','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490531091-837','Full')">Full</button>
+        </div>
+        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
+      </div>
+      <div class="card-title-row">
+        <div class="card-title">Единороги 🦄</div>
+        
+      </div>
+      <div class="card-full-text" style="margin-top:10px;"><div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;width:100%;box-sizing:border-box;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#ffffff;font-size:14px;line-height:1.2;color:#262626;"><div style="background-color:#0088cc;color:#ffffff;padding:10px 16px;font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">Стоимость продаж</span><span style="text-align:right;">Бонус от отгрузки</span></div><div style="padding:9px 16px;border-bottom:1px solid #edf2f7;background:#ffffff;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">до 500 000 ₽</span><strong style="text-align:right;color:#0088cc;white-space:nowrap;">1,5% от отгрузки</strong></div><div style="padding:9px 16px;border-bottom:1px solid #edf2f7;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">от 500 000 ₽ до 1 000 000 ₽</span><strong style="text-align:right;color:#0088cc;white-space:nowrap;">2% от отгрузки</strong></div><div style="padding:9px 16px;background:#ffffff;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">от 1 000 000 ₽</span><strong style="text-align:right;color:#0088cc;white-space:nowrap;">3% от отгрузки</strong></div></div></div>
+      <div class="card-edit-tools">
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-1796490531091-837',-1)" title="Выше">↑</button>
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-1796490531091-837',1)" title="Ниже">↓</button>
+        <button onclick="event.stopPropagation(); openCardEditor('sec-podbor-1','c-1796490531091-837')">✏️ Изменить</button>
+        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-podbor-1','c-1796490531091-837')">👁️</button>
+        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-podbor-1','c-1796490531091-837')">🗑️</button>
+      </div>
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-Full card-has-table" data-size="Full" data-id="c-1796490554387-238" data-sec-id="sec-podbor-1" data-type="card" draggable="true" style="position: absolute; left: 0px; top: 447px; width: 1400px;">
+    <div class="card-content">
+      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
+        <div class="card-badge badge-info">INFO</div>
+        <div class="card-size-btns">
+          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490554387-238','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490554387-238','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490554387-238','L')">L</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-podbor-1','c-1796490554387-238','Full')">Full</button>
+        </div>
+        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
+      </div>
+      <div class="card-title-row">
+        <div class="card-title">ОПТ/КОРП</div>
+        
+      </div>
+      <div class="card-full-text" style="margin-top:10px;"><div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;width:100%;box-sizing:border-box;font-size:14px;line-height:1.2;color:#262626;"><div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#ffffff;margin-bottom:14px;"><div style="background-color:#0088cc;color:#ffffff;padding:10px 16px;font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;">Направление</span><span style="text-align:right;">Ставка</span></div><div style="padding:9px 16px;border-bottom:1px solid #edf2f7;background:#ffffff;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;"><strong>ОПТ</strong> <span style="color:#718096;">— розничные точки (магазины)</span></span><strong style="text-align:right;color:#0088cc;white-space:nowrap;">1,9% от валовой</strong></div><div style="padding:9px 16px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;"><span style="text-align:left;"><strong>КОРП</strong> <span style="color:#718096;">— только дизайнеры и строители</span></span><strong style="text-align:right;color:#0088cc;white-space:nowrap;">1,9% от валовой</strong></div></div><p style="text-align:center;margin:0 0 12px 0;font-size:14px;line-height:1.4;color:#64748b;">Интерактивный расчет вашей заработной платы с учетом конверсии, опта и единорогов.</p><button class="cev-btn-save" style="width:100%;justify-content:center;padding:12px;font-size:15px;cursor:pointer;" onclick="openModal('calcModal')">🧮 Открыть калькулятор</button></div></div>
+      <div class="card-edit-tools">
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-1796490554387-238',-1)" title="Выше">↑</button>
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-podbor-1','c-1796490554387-238',1)" title="Ниже">↓</button>
+        <button onclick="event.stopPropagation(); openCardEditor('sec-podbor-1','c-1796490554387-238')">✏️ Изменить</button>
+        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-podbor-1','c-1796490554387-238')">👁️</button>
+        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-podbor-1','c-1796490554387-238')">🗑️</button>
+      </div>
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><button class="add-card-btn" style="position: absolute; left: 0px; top: 852px; width: 100%;">+ Карточка</button></div><button class="add-card-btn" style="width: 100%;">+ Добавить карточку</button><button class="add-card-btn" style="width: 100%; margin-top: 8px; border-color: rgb(245, 158, 11); color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.08);">🎯 Добавить сценарий</button></div>
+      <button class="add-banner-btn" onclick="addSectionItemBanner('sec-podbor-1', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button></section><section class="section-block" id="sec-1798545321638-139">
+      <div class="section-header">
+        <div class="section-title">
+          <span>✍️</span>
+          <span contenteditable="false" data-edit-type="section-title" data-sec-id="sec-1798545321638-139">Дизы и корпы</span>
+        </div>
+        <div class="section-layout-toggle" data-sec-id="sec-1798545321638-139">
+          <button class="" onclick="setSectionLayout('sec-1798545321638-139', 'stack')">В столбец</button>
+          <button class="active" onclick="setSectionLayout('sec-1798545321638-139', 'dense')">По размеру (плотно)</button>
+        </div>
+        <div class="section-edit-controls">
+          <button onclick="moveSection('sec-1798545321638-139', -1)" title="Вверх">↑</button>
+          <button onclick="moveSection('sec-1798545321638-139', 1)" title="Вниз">↓</button>
+          <button onclick="openSectionEmojiPicker('sec-1798545321638-139', this)" title="Сменить смайл">😀</button>
+          <button onclick="deleteSection(event, 'sec-1798545321638-139')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
+        </div>
+      </div>
+      <div class="section-flow" id="flow-sec-1798545321638-139"><button class="add-item-between">+ Баннер в начало раздела</button><div class="banner-item banner-green" data-banner-id="b-1798552609667-256" draggable="true">
+    <span class="banner-icon">📌</span>
+    <span class="banner-text">• КОРП: дизайнеры, строители
+• ОПТ: розничные точки (магазины)</span>
     <div class="banner-move-tools">
-      <button onclick="moveSectionItem('sec-1796130089388','b-1796924251218-483',-1)" title="Выше">↑</button>
-      <button onclick="moveSectionItem('sec-1796130089388','b-1796924251218-483',1)" title="Ниже">↓</button>
-      <button onclick="duplicateBanner('section','sec-1796130089388','b-1796924251218-483')" title="Дублировать">📋</button>
-      <button class="btn-eye" onclick="toggleBlockHidden('banner','sec-1796130089388','b-1796924251218-483')" title="Скрыть блок">👁️</button>
-      <button onclick="deleteSectionItem(event, 'sec-1796130089388','b-1796924251218-483')" title="Удалить">🗑️</button>
-      <button onclick="editBanner('section','sec-1796130089388','b-1796924251218-483')" title="Изменить">✏️</button>
-    </div></div><button class="add-item-between">+ Баннер после баннера</button><div class="cards-row stack"><div class="card-item size-Full card-has-table" data-size="Full" data-id="c-1796132409821" data-sec-id="sec-1796130089388" data-type="card" draggable="true">
+      <button onclick="moveSectionItem('sec-1798545321638-139','b-1798552609667-256',-1)" title="Выше">↑</button>
+      <button onclick="moveSectionItem('sec-1798545321638-139','b-1798552609667-256',1)" title="Ниже">↓</button>
+      <button onclick="duplicateBanner('section','sec-1798545321638-139','b-1798552609667-256')" title="Дублировать">📋</button>
+      <button class="btn-eye" onclick="toggleBlockHidden('banner','sec-1798545321638-139','b-1798552609667-256')" title="Скрыть блок">👁️</button>
+      <button onclick="deleteSectionItem(event, 'sec-1798545321638-139','b-1798552609667-256')" title="Удалить">🗑️</button>
+      <button onclick="editBanner('section','sec-1798545321638-139','b-1798552609667-256')" title="Изменить">✏️</button>
+    </div></div><button class="add-item-between">+ Баннер после баннера</button><div class="cards-row dense" style="display: block; position: relative; height: 756px;"><div class="card-item size-Full card-has-table" data-size="Full" data-id="c-1798545382911-289" data-sec-id="sec-1798545321638-139" data-type="card" draggable="true" style="position: absolute; left: 0px; top: 0px; width: 1400px;">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
         <div class="card-size-btns">
-          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796130089388','c-1796132409821','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796130089388','c-1796132409821','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796130089388','c-1796132409821','L')">L</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-1796130089388','c-1796132409821','Full')">Full</button>
+          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-1798545321638-139','c-1798545382911-289','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1798545321638-139','c-1798545382911-289','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1798545321638-139','c-1798545382911-289','L')">L</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-1798545321638-139','c-1798545382911-289','Full')">Full</button>
         </div>
         <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
       </div>
       <div class="card-title-row">
-        <div class="card-title">Рекламация на старые заказы</div>
+        <div class="card-title">Условия сотрудничества с дизайнерами</div>
         
       </div>
-      <div class="card-full-text" style="margin-top:10px;"><div style="display: flex; gap: 30px; align-items: flex-start; width: 100%; font-family: 'Google Sans', Arial, sans-serif; flex-wrap: wrap; color: var(--text-main, #333);" class="kb-reclam-cols">
+      <div class="card-full-text" style="margin-top:10px;"><div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 1080px; margin: 0 auto; color: #262626; line-height: 1.45; font-size: 14.5px;">
 
 
-&nbsp; <!-- ЛЕВАЯ КОЛОНКА: Инструкция с плашками -->
-&nbsp; <div style="flex: 0 0 40%; min-width: 280px; font-size: 15px; line-height: 1.5;" class="kb-reclam-col">
-&nbsp; &nbsp;&nbsp;
-&nbsp; &nbsp; <h3 style="margin-top: 0; font-size: 18px; font-weight: bold; color: var(--text-main, #1e2c4d); margin-bottom: 10px;">Алгоритм обработки</h3>
-&nbsp; &nbsp;&nbsp;
-&nbsp; &nbsp; <p style="margin-bottom: 15px; font-size: 14px;">Обращения, связанные с качеством товара, приобретённого <b>до 2023 года</b>:</p>
-
-
-&nbsp; &nbsp; <!-- Пункт А (Плашка) -->
-&nbsp; &nbsp; <div style="background: rgba(0,0,0,0.02); border: 1px solid var(--border, #eaeaea); border-radius: 6px; padding: 12px 15px; margin-bottom: 10px;">
-&nbsp; &nbsp; &nbsp; <div style="font-weight: bold; margin-bottom: 6px; font-size: 14px;">а. Направьте письмо на эл. почту</div>&nbsp; &nbsp;&nbsp;<a href="mailto:help@santehnika-online.ru" style="display: inline-block; background: rgba(91, 140, 255, 0.1); color: #5b8cff; padding: 4px 10px; border-radius: 4px; font-weight: bold; text-decoration: none; font-size: 14px; margin-bottom: 8px;">help@santehnika-online.ru</a>&nbsp; &nbsp; &nbsp;&nbsp;<ul style="margin: 0; padding-left: 18px; font-size: 13px;"><li style="margin-bottom: 3px;">в теме письма <b>укажите</b> номер заказа</li><li>в тексте <b>опишите</b> наименование номенклатуры и суть запроса</li></ul></div><div style="background: rgba(0,0,0,0.02); border: 1px solid var(--border, #eaeaea); border-radius: 6px; padding: 12px 15px; margin-bottom: 10px;">
-&nbsp; &nbsp; &nbsp; <div style="font-weight: bold; margin-bottom: 6px; font-size: 14px;">б. Предоставьте документы</div><div style="font-size: 13px;">&nbsp;Вам обязательно потребуется предоставить скан товарного чека/накладной (если их нет — <b>упомяните</b> об этом в письме).&nbsp; &nbsp; &nbsp;&nbsp;</div></div><div style="background: rgba(0,0,0,0.02); border: 1px solid var(--border, #eaeaea); border-radius: 6px; padding: 12px 15px; margin-bottom: 15px;"><div style="font-weight: bold; margin-bottom: 6px; font-size: 14px;">в. Приложите фото и видео</div><div style="font-size: 13px;"><b>Сделайте</b> фотографии общего вида товара, места дефекта и видео проблемы.
-&nbsp; &nbsp; &nbsp; </div>&nbsp; &nbsp;&nbsp;</div><div style="font-size: 13px; color: var(--text-muted, #888); border-top: 1px dashed var(--border, #ccc); padding-top: 12px;">
-&nbsp; &nbsp; &nbsp; После поступления полного письма от вас, специалист ОРОК будет рассматривать обращение.
+&nbsp; <!-- Шапка: краткое описание + кнопка копирования -->
+&nbsp; <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px;">
+&nbsp; &nbsp; <div style="flex: 1 1 500px; color: #4a4a4a;">
+&nbsp; &nbsp; &nbsp; Особые условия сотрудничества в <strong>«Сантехнике-Онлайн»</strong> для дизайнеров: персональные скидки, бонусы и выплаты для вас и ваших клиентов.
 &nbsp; &nbsp; </div>
-
-
-&nbsp; </div>
-
-
-&nbsp; <!-- ПРАВАЯ КОЛОНКА: Шаблон письма (без изменений) -->
-&nbsp; <div style="flex: 1; min-width: 350px; background: rgba(0,0,0,0.02); padding: 25px; border-radius: 8px; border: 1px solid var(--border, #eaeaea);" class="kb-reclam-col"><div style="border-bottom: 1px solid var(--border, #ccc); padding-bottom: 15px; margin-bottom: 20px;"><div style="font-size: 12px; color: var(--text-muted, #888); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">Шаблон для отправки</div>
-&nbsp; &nbsp; &nbsp; <div style="font-size: 16px; font-weight: bold; color: var(--text-main, #1e2c4d);">Ваше письмо пример</div></div><div style="font-size: 14px; margin-bottom: 15px;">
-&nbsp; &nbsp; &nbsp; <div style="margin-bottom: 5px;"><span style="color: var(--text-muted, #888);">Кому:</span> <b>help@santehnika-online.ru</b></div><div><span style="color: var(--text-muted, #888);">Тема:</span> <b>Претензия по заказу № [номер]</b></div>&nbsp; &nbsp;&nbsp;</div><div style="background: var(--bg-main, #fff); padding: 20px; border-radius: 6px; border: 1px solid var(--border, #eaeaea); font-size: 14px; line-height: 1.5;">
-&nbsp; &nbsp; &nbsp; <p style="margin-top: 0;">Здравствуйте.</p>
-&nbsp; &nbsp; &nbsp;&nbsp;
-&nbsp; &nbsp; &nbsp; <p>По заказу № [номер заказа] обнаружен дефект товара.</p><p><b>Наименование:</b> [наименование]<br><b>Суть проблемы:</b> [описание]</p><p>К письму прилагаю:</p><ul style="margin: 0 0 15px 0; padding-left: 20px;"><li>Скан чека/накладной. <i style="color: var(--text-muted, #888);">(Если нет — пишем «Документы отсутствуют»)</i>&nbsp; &nbsp; &nbsp;&nbsp;</li><li>Фото и видео дефекта.</li></ul>&nbsp;&nbsp;<p style="margin-bottom: 0;">С уважением,<br>[Ваше имя]</p>
-&nbsp; &nbsp; </div>
-
-
-&nbsp; &nbsp; <div style="margin-top: 15px; font-size: 12px; color: var(--text-muted, #888); text-align: center;">
-&nbsp; &nbsp; &nbsp; * Замените текст в квадратных скобках на данные из заказа.
-&nbsp; &nbsp; </div>
-
-
-&nbsp; </div>
-
-
-</div></div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-1796130089388','c-1796132409821',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-1796130089388','c-1796132409821',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-1796130089388','c-1796132409821')">✏️ Изменить</button>
-        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-1796130089388','c-1796132409821')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-1796130089388','c-1796132409821')">🗑️</button>
-      </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-Full card-has-table" data-size="Full" data-id="c-1796132873724" data-sec-id="sec-1796130089388" data-type="card" draggable="true">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796130089388','c-1796132873724','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796130089388','c-1796132873724','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796130089388','c-1796132873724','L')">L</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-1796130089388','c-1796132873724','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Рекламация в личном кабинете</div>
-        
-      </div>
-      <div class="card-full-text" style="margin-top:10px;"><div style="font-family: 'Google Sans', Arial, sans-serif; font-size: 14px; line-height: 1.5; color: var(--text-main, #333);">
-
-
-&nbsp; <!-- ТЕКСТ (БЕЗ ИЗМЕНЕНИЙ) -->
-&nbsp; <p style="margin-top: 0; margin-bottom: 12px;">
-&nbsp; &nbsp; Вы можете зарегистрировать обращение через Ваш личный кабинет.&nbsp;&nbsp;</p><p style="margin-bottom: 12px;">Для этого необходимо:</p><div style="margin-bottom: 15px; padding-left: 12px; border-left: 3px solid var(--border, #ccc);">
-&nbsp; &nbsp; <div style="margin-bottom: 6px;"><b>1.</b> В ЛК перейти в заказ, по которому возникла проблема. Нажать кнопку "Проблема с товаром"<span style="color: var(--text-main, #333);">&nbsp;&nbsp;</span></div><div style="margin-bottom: 6px;"><b>2.</b> В открывшемся окне заполнить описание несоответствия или неисправности<span style="color: var(--text-main, #333);">&nbsp;&nbsp;</span></div><div style="margin-bottom: 6px;"><b>3.</b> В поле "фото/ видео " прикрепить фото и видео файлы несоответствия или неисправности полученного товара, нажав кнопку "добавить файлы"<span style="color: var(--text-main, #333);">&nbsp;&nbsp;</span></div><div style="margin-bottom: 6px;"><b>4.</b> Нажать "оформить заявку"</div>&nbsp;&nbsp;</div><p style="margin-bottom: 20px; font-size: 13px; color: var(--text-muted, #888);">
-&nbsp; &nbsp; Рекламацию можно оформить на сайте в личном кабинете, в мобильном приложении нет такого функционала.&nbsp;&nbsp;</p><div style="margin-top: 15px; border-top: 1px solid var(--border, #eee); padding-top: 15px;"><h3 style="margin-top: 0; font-size: 16px; font-weight: bold; color: var(--text-main, #1e2c4d); margin-bottom: 15px; text-align: center;">Как заявить о проблеме:</h3><div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%; position: relative; margin-bottom: 10px;">
-&nbsp; &nbsp; &nbsp;&nbsp;
-&nbsp; &nbsp; &nbsp; <!-- Линия на заднем фоне -->
-&nbsp; &nbsp; &nbsp; <div style="position: absolute; top: 12px; left: 5%; right: 5%; height: 2px; background: var(--border, #eee); z-index: 1;"></div>
-
-
-&nbsp; &nbsp; &nbsp; <!-- Шаг 1 -->
-&nbsp; &nbsp; &nbsp; <div style="position: relative; z-index: 2; flex: 1; text-align: left; padding-right: 8px;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="width: 26px; height: 26px; background: var(--bg-main, #fff); border: 1px solid var(--border, #ccc); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; margin-bottom: 8px; color: var(--text-main);">1</div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-weight: bold; font-size: 13px; color: var(--text-main, #1e2c4d); margin-bottom: 3px;">Зайдите в личный кабинет</div><div style="font-size: 11px; color: var(--text-muted, #888); line-height: 1.3;">потребуется регистрация или вход</div>
-&nbsp; &nbsp; &nbsp; </div>
-
-
-&nbsp; &nbsp; &nbsp; <!-- Шаг 2 -->
-&nbsp; &nbsp; &nbsp; <div style="position: relative; z-index: 2; flex: 1; text-align: left; padding-right: 8px;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="width: 26px; height: 26px; background: var(--bg-main, #fff); border: 1px solid var(--border, #ccc); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; margin-bottom: 8px; color: var(--text-main);">2</div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-weight: bold; font-size: 13px; color: var(--text-main, #1e2c4d); margin-bottom: 3px;">Найдите заказ<span style="color: var(--text-main, #333); font-size: 14px;">&nbsp; &nbsp;&nbsp;</span></div><div style="font-size: 11px; color: var(--text-muted, #888); line-height: 1.3;">во вкладке «Мои заказы»</div>
-&nbsp; &nbsp; &nbsp; </div>
-
-
-&nbsp; &nbsp; &nbsp; <!-- Шаг 3 -->
-&nbsp; &nbsp; &nbsp; <div style="position: relative; z-index: 2; flex: 1; text-align: left; padding-right: 8px;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="width: 26px; height: 26px; background: var(--bg-main, #fff); border: 1px solid var(--border, #ccc); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; margin-bottom: 8px; color: var(--text-main);">3</div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-weight: bold; font-size: 13px; color: var(--text-main, #1e2c4d); margin-bottom: 3px;">Выберите товар</div><div style="font-size: 11px; color: var(--text-muted, #888); line-height: 1.3;">и нажмите «Проблема с товаром»</div>
-&nbsp; &nbsp; &nbsp; </div>
-
-
-&nbsp; &nbsp; &nbsp; <!-- Шаг 4 -->
-&nbsp; &nbsp; &nbsp; <div style="position: relative; z-index: 2; flex: 1; text-align: left; padding-right: 8px;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="width: 26px; height: 26px; background: var(--bg-main, #fff); border: 1px solid var(--border, #ccc); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; margin-bottom: 8px; color: var(--text-main);">4</div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-weight: bold; font-size: 13px; color: var(--text-main, #1e2c4d); margin-bottom: 3px;">Приложите фото</div><div style="font-size: 11px; color: var(--text-muted, #888); line-height: 1.3;">указав причину возврата</div>
-&nbsp; &nbsp; &nbsp; </div>
-
-
-&nbsp; &nbsp; &nbsp; <!-- Шаг 5 -->
-&nbsp; &nbsp; &nbsp; <div style="position: relative; z-index: 2; flex: 1; text-align: left;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="width: 26px; height: 26px; background: var(--bg-main, #fff); border: 1px solid var(--border, #ccc); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; margin-bottom: 8px; color: var(--text-main);">5</div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-weight: bold; font-size: 13px; color: var(--text-main, #1e2c4d); margin-bottom: 3px;">Отправьте заявку<span style="color: var(--text-main, #333); font-size: 14px;">&nbsp;&nbsp;</span></div><div style="font-size: 11px; color: var(--text-muted, #888); line-height: 1.3;">с вами свяжется менеджер</div>
-&nbsp; &nbsp; &nbsp; </div>&nbsp; &nbsp; &nbsp; &nbsp;</div><div style="margin-top: 0; font-size: 12px; color: var(--text-muted, #888); border-top: 1px dashed var(--border, #eee); padding-top: 10px; text-align: center;">
-&nbsp; &nbsp; &nbsp; Первичный срок обратной связи по заявке – 2 рабочих дня с момента оформления
+&nbsp; &nbsp; <div>
+&nbsp; &nbsp; &nbsp; <button type="button" onclick="var t=document.getElementById('so-raw-copy-text');t.style.display='block';t.select();document.execCommand('copy');t.style.display='none';this.innerText='✓ Скопировано!';this.style.backgroundColor='#27ae60';var b=this;setTimeout(function(){b.innerText='📋 Скопировать шаблон для клиента';b.style.backgroundColor='#1f1f1f';},2500);" style="background-color: #1f1f1f; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; cursor: pointer;">
+&nbsp; &nbsp; &nbsp; &nbsp; 📋 Скопировать шаблон для клиента
+&nbsp; &nbsp; &nbsp; </button>
 &nbsp; &nbsp; </div>
 &nbsp; </div>
 
 
-</div></div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-1796130089388','c-1796132873724',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-1796130089388','c-1796132873724',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-1796130089388','c-1796132873724')">✏️ Изменить</button>
-        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-1796130089388','c-1796132873724')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-1796130089388','c-1796132873724')">🗑️</button>
-      </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><button class="add-card-btn">+ Карточка</button></div><button class="add-card-btn" style="width: 100%;">+ Добавить карточку</button><button class="add-card-btn" style="width: 100%; margin-top: 8px; border-color: rgb(245, 158, 11); color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.08);">🎯 Добавить сценарий</button></div>
-      <button class="add-banner-btn" onclick="addSectionItemBanner('sec-1796130089388', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button></section><section class="section-block" id="sec-scripts">
-      <div class="section-header">
-        <div class="section-title">
-          <span>⚙️</span>
-          <span contenteditable="false" data-edit-type="section-title" data-sec-id="sec-scripts">Основные скрипты</span>
-        </div>
-        <div class="section-layout-toggle" data-sec-id="sec-scripts">
-          <button class="" onclick="setSectionLayout('sec-scripts', 'stack')">В столбец</button>
-          <button class="active" onclick="setSectionLayout('sec-scripts', 'dense')">По размеру (плотно)</button>
-        </div>
-        <div class="section-edit-controls">
-          <button onclick="moveSection('sec-scripts', -1)" title="Вверх">↑</button>
-          <button onclick="moveSection('sec-scripts', 1)" title="Вниз">↓</button>
-          <button onclick="openSectionEmojiPicker('sec-scripts', this)" title="Сменить смайл">😀</button>
-          <button onclick="deleteSection(event, 'sec-scripts')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
-        </div>
-      </div>
-      <div class="section-flow" id="flow-sec-scripts"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row dense" style="display: block; position: relative; height: 630px;"><div class="card-item size-S is-hidden" data-size="S" data-id="c1" data-sec-id="sec-scripts" data-type="card" draggable="true" style="position: absolute; left: 0px; top: 0px; width: 338px;">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="active" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c1','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c1','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c1','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c1','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Заказы до 2024 года, включая 2024</div>
-        
-      </div>
-      <div class="card-desc">Алгоритм обработки обращений, связанных с качеством товара, приобретённого до 2024 года:</div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c1',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c1',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c1')">✏️ Изменить</button>
-        <button class="btn-eye" title="Показать блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-scripts','c1')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c1')">🗑️</button>
-      </div>
-    </div><div class="hidden-flag-badge">скрыт</div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S is-hidden" data-size="S" data-id="c-1795899199161" data-sec-id="sec-scripts" data-type="card" draggable="true" style="position: absolute; left: 354px; top: 0px; width: 338px;">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="active" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899199161','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899199161','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899199161','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899199161','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Обмен и возврат</div>
-        
-      </div>
-      <div class="card-desc">Потребитель вправе отказаться от товара в любое время до его передачи, а после передачи товара — в течение семи дней.</div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c-1795899199161',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c-1795899199161',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c-1795899199161')">✏️ Изменить</button>
-        <button class="btn-eye" title="Показать блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-scripts','c-1795899199161')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c-1795899199161')">🗑️</button>
-      </div>
-    </div><div class="hidden-flag-badge">скрыт</div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S is-hidden" data-size="S" data-id="c-1795899649792" data-sec-id="sec-scripts" data-type="card" draggable="true" style="position: absolute; left: 708px; top: 0px; width: 338px;">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="active" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899649792','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899649792','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899649792','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899649792','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Рекламация в ЛК</div>
-        
-      </div>
-      <div class="card-desc">Обращение можно зарегистрировать через личный кабинет.</div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c-1795899649792',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c-1795899649792',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c-1795899649792')">✏️ Изменить</button>
-        <button class="btn-eye" title="Показать блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-scripts','c-1795899649792')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c-1795899649792')">🗑️</button>
-      </div>
-    </div><div class="hidden-flag-badge">скрыт</div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S is-hidden" data-size="S" data-id="c-1795899778060" data-sec-id="sec-scripts" data-type="card" draggable="true" style="position: absolute; left: 1062px; top: 0px; width: 338px;">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="active" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899778060','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899778060','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899778060','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795899778060','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Подтверждение в MAX</div>
-        
-      </div>
-      <div class="card-desc">В MAX можно подтвердить доставку без звонка: за день до доставки вам поступит уведомление в приложение. Звонить не будут.</div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c-1795899778060',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c-1795899778060',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c-1795899778060')">✏️ Изменить</button>
-        <button class="btn-eye" title="Показать блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-scripts','c-1795899778060')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c-1795899778060')">🗑️</button>
-      </div>
-    </div><div class="hidden-flag-badge">скрыт</div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S is-hidden" data-size="S" data-id="c-1795900708092" data-sec-id="sec-scripts" data-type="card" draggable="true" style="position: absolute; left: 0px; top: 235px; width: 338px;">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="active" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795900708092','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795900708092','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795900708092','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795900708092','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Товар на выбор</div>
-        
-      </div>
-      <div class="card-desc">Мы не осуществляем доставку товара «на выбор» или «посмотреть». Все характеристики и фотографии товаров размещены на сайте — с ними можно ознакомиться заранее.</div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c-1795900708092',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c-1795900708092',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c-1795900708092')">✏️ Изменить</button>
-        <button class="btn-eye" title="Показать блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-scripts','c-1795900708092')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c-1795900708092')">🗑️</button>
-      </div>
-    </div><div class="hidden-flag-badge">скрыт</div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-S is-hidden" data-size="S" data-id="c-1795900890427" data-sec-id="sec-scripts" data-type="card" draggable="true" style="position: absolute; left: 708px; top: 235px; width: 338px;">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="active" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795900890427','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795900890427','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795900890427','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-scripts','c-1795900890427','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Точное время доставки</div>
-        
-      </div>
-      <div class="card-desc">За день до доставки позвоните нам на линию — вас соединят с водителем, и он назовёт точное время доставки.</div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c-1795900890427',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-scripts','c-1795900890427',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-scripts','c-1795900890427')">✏️ Изменить</button>
-        <button class="btn-eye" title="Показать блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-scripts','c-1795900890427')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-scripts','c-1795900890427')">🗑️</button>
-      </div>
-    </div><div class="hidden-flag-badge">скрыт</div><button class="dup-card-btn">📋 Дублировать</button></div><button class="add-card-btn" style="position: absolute; left: 0px; top: 509px; width: 100%;">+ Карточка</button></div><button class="add-card-btn" style="width: 100%;">+ Добавить карточку</button><button class="add-card-btn" style="width: 100%; margin-top: 8px; border-color: rgb(245, 158, 11); color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.08);">🎯 Добавить сценарий</button></div>
-      <button class="add-banner-btn" onclick="addSectionItemBanner('sec-scripts', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button></section><section class="section-block" id="sec-regions">
-      <div class="section-header">
-        <div class="section-title">
-          <span>🚚</span>
-          <span contenteditable="false" data-edit-type="section-title" data-sec-id="sec-regions">Доставка и условия</span>
-        </div>
-        <div class="section-layout-toggle" data-sec-id="sec-regions">
-          <button class="" onclick="setSectionLayout('sec-regions', 'stack')">В столбец</button>
-          <button class="active" onclick="setSectionLayout('sec-regions', 'dense')">По размеру (плотно)</button>
-        </div>
-        <div class="section-edit-controls">
-          <button onclick="moveSection('sec-regions', -1)" title="Вверх">↑</button>
-          <button onclick="moveSection('sec-regions', 1)" title="Вниз">↓</button>
-          <button onclick="openSectionEmojiPicker('sec-regions', this)" title="Сменить смайл">😀</button>
-          <button onclick="deleteSection(event, 'sec-regions')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
-        </div>
-      </div>
-      <div class="section-flow" id="flow-sec-regions"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row dense" style="display: block; position: relative; height: 2242px;"><div class="card-item size-M card-has-table" data-size="M" data-id="c-1798294786950-200" data-sec-id="sec-regions" data-type="card" draggable="true" style="position: absolute; left: 0px; top: 0px; width: 692px;">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798294786950-200','S')">S</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798294786950-200','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798294786950-200','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798294786950-200','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Вопрос по доставке сторонней ТК</div>
-        
-      </div>
-      <div class="card-full-text" style="margin-top:10px;"><p style="font-size:17px;color:var(--text-main);margin:0 0 20px 0;">Если клиент выбрал доставку любой другой ТК (не ПЭК) :</p>
-<div class="pvvz-block" style="display:flex;flex-direction:column;gap:14px;">
-<div class="pvvz-group pvvz-collapsible open" style="background:var(--card-bg);border-radius:12px;padding:0 24px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:0;">
-&nbsp; <div class="pvvz-head" style="gap:16px;padding:20px 0 14px;">
-&nbsp; &nbsp; <span style="flex-shrink:0;width:40px;height:40px;border-radius:10px;background:rgba(47,198,246,.14);color:var(--accent-blue);font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;">1</span>
-&nbsp; &nbsp; <span style="flex:1;font-size:16px;font-weight:700;color:var(--text-main);">Расценки на доставку ТК</span>
-&nbsp; </div>
-&nbsp; <div class="pvvz-rows" style="padding:0 0 18px 56px;">
-&nbsp; &nbsp; <p style="font-size:15px;line-height:1.65;color:var(--text-main);margin:0;">Информирует клиента, что расценки на доставку через ТК зависят от нескольких параметров и <strong>указаны на сайте выбранной транспортной компании</strong>, а точную стоимость может сообщить только сотрудник ТК.</p>
-&nbsp; </div>
-</div>
-<div class="pvvz-group pvvz-collapsible open" style="background:var(--card-bg);border-radius:12px;padding:0 24px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:0;">
-&nbsp; <div class="pvvz-head" style="gap:16px;padding:20px 0 14px;">
-&nbsp; &nbsp; <span style="flex-shrink:0;width:40px;height:40px;border-radius:10px;background:rgba(47,198,246,.14);color:var(--accent-blue);font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;">2</span>
-&nbsp; &nbsp; <span style="flex:1;font-size:16px;font-weight:700;color:var(--text-main);">Обязательные услуги</span>
-&nbsp; </div>
-&nbsp; <div class="pvvz-rows" style="padding:0 0 18px 56px;">
-&nbsp; &nbsp; <p style="font-size:15px;line-height:1.65;color:var(--text-main);margin:0;">Сообщает клиенту, что услуги <strong>жёсткой упаковки</strong> и <strong>страхования груза</strong> являются обязательным условием. Стоимость жёсткой упаковки зависит от тарифов выбранной ТК, которые размещены на её сайте.</p>
-&nbsp; </div>
-</div>
-<div class="pvvz-group pvvz-collapsible open" style="background:var(--card-bg);border-radius:12px;padding:0 24px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:0;">
-&nbsp; <div class="pvvz-head" style="gap:16px;padding:20px 0 14px;">
-&nbsp; &nbsp; <span style="flex-shrink:0;width:40px;height:40px;border-radius:10px;background:rgba(47,198,246,.14);color:var(--accent-blue);font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;">3</span>
-&nbsp; &nbsp; <span style="flex:1;font-size:16px;font-weight:700;color:var(--text-main);">Доставка до терминала</span>
-&nbsp; </div>
-&nbsp; <div class="pvvz-rows" style="padding:0 0 18px 56px;">
-&nbsp; &nbsp; <p style="font-size:15px;line-height:1.65;color:var(--text-main);margin:0;">Сообщает расценки на доставку товара до терминала ТК силами нашей компании. <strong>Стоимость соответствует тарифам доставки по Москве.</strong></p>
-&nbsp; </div>
-</div>
-</div></div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-regions','c-1798294786950-200',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-regions','c-1798294786950-200',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-regions','c-1798294786950-200')">✏️ Изменить</button>
-        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-regions','c-1798294786950-200')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-regions','c-1798294786950-200')">🗑️</button>
-      </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-M card-has-table" data-size="M" data-id="c-1798295988337-490" data-sec-id="sec-regions" data-type="card" draggable="true" style="position: absolute; left: 708px; top: 0px; width: 692px;">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798295988337-490','S')">S</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798295988337-490','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798295988337-490','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798295988337-490','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Ограничения по Весу в магазинах Москвы</div>
-        
-      </div>
-      <div class="card-full-text" style="margin-top:10px;"><div class="pvvz-block" style="display:flex;flex-direction:column;gap:10px">
-<div class="pvvz-group pvvz-collapsible" style="background:var(--card-bg);box-shadow:0 1px 3px rgba(31,39,51,.06);padding:2px 16px 4px;margin-bottom:0">
-&nbsp; <div class="pvvz-head" style="gap:12px;padding:12px 0 6px">
-&nbsp; &nbsp; <span style="flex-shrink:0;width:30px;height:30px;border-radius:9px;background:rgba(47,198,246,.14);color:var(--accent-blue);font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center">1</span>
-&nbsp; &nbsp; <span style="flex:1;font-weight:800;font-size:14px">С ограничениями по весу <span style="font-weight:700;font-size:12px;opacity:.6">(8 адресов)</span></span>
-&nbsp; </div>
-&nbsp; <div class="pvvz-rows" style="padding:0 0 4px 42px">
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>Москва</strong>, ул. Красная Сосна, 2А (ТЦ «Компас»)</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">до 50 кг</span></div>
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>Москва</strong>, ул. Ленинская Слобода, 26</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">до 30 кг</span></div>
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>Москва</strong>, Рязанский пр-т, 2к3 (ТЦ «Декоратор»)</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">до 15 кг</span></div>
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>Москва</strong>, Профсоюзная ул., 144</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">до 30 кг</span></div>
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>Москва</strong>, ул. Поляны, 8</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">до 100 кг</span></div>
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>МО</strong>, Одинцовский г.о., р.п. Новоивановское, Западная ул., с100</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">до 30 кг</span></div>
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>Москва</strong>, Мичуринский пр-т, 10к1</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">до 60 кг</span></div>
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>Москва</strong>, Варшавское ш., 94</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">до 60 кг</span></div>
-&nbsp; </div>
-</div>
-<div class="pvvz-group pvvz-collapsible open" style="background:var(--card-bg);box-shadow:0 1px 3px rgba(31,39,51,.06);padding:2px 16px 4px;margin-bottom:0">
-&nbsp; <div class="pvvz-head" style="gap:12px;padding:12px 0 6px">
-&nbsp; &nbsp; <span style="flex-shrink:0;width:30px;height:30px;border-radius:9px;background:rgba(47,198,246,.14);color:var(--accent-blue);font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center">2</span>
-&nbsp; &nbsp; <span style="flex:1;font-weight:800;font-size:14px">Без ограничений <span style="font-weight:700;font-size:12px;opacity:.6">(3 адреса)</span></span>
-&nbsp; </div>
-&nbsp; <div class="pvvz-rows" style="padding:0 0 4px 42px">
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>Москва</strong>, ул. Авиаконструктора Миля, 2к1</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">без ограничений</span></div>
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>Москва</strong>, Волоколамское ш., 116с1 (пом. 102 и 102А, ТОК СТРОЙДОМ «Академия»)</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">без ограничений</span></div>
-&nbsp; &nbsp; <div class="pvvz-row" style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0"><span><strong>Москва</strong>, Ленинградское ш., 100</span><span style="flex-shrink:0;font-weight:700;color:#1e9e57;white-space:nowrap;font-size:12.5px">без ограничений</span></div>
-&nbsp; </div>
-</div>
-</div></div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-regions','c-1798295988337-490',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-regions','c-1798295988337-490',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-regions','c-1798295988337-490')">✏️ Изменить</button>
-        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-regions','c-1798295988337-490')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-regions','c-1798295988337-490')">🗑️</button>
-      </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-Full card-has-table" data-size="Full" data-id="c-1798298819981-796" data-sec-id="sec-regions" data-type="card" draggable="true" style="position: absolute; left: 0px; top: 1008px; width: 1400px;">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798298819981-796','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798298819981-796','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798298819981-796','L')">L</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-regions','c-1798298819981-796','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">Особенности работы с юр.лицом</div>
-        
-      </div>
-      <div class="card-full-text" style="margin-top:10px;"><div class="pvvz-block" style="display:flex;flex-direction:column;gap:14px;">
-<div class="pvvz-group pvvz-collapsible open" style="background:var(--card-bg);border-radius:12px;padding:0 24px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:0;">
-&nbsp; <div class="pvvz-head" style="gap:16px;padding:20px 0 14px;">
-&nbsp; &nbsp; <span style="flex-shrink:0;width:40px;height:40px;border-radius:10px;background:rgba(47,198,246,.14);color:var(--accent-blue);font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;">1</span>
-&nbsp; &nbsp; <span style="flex:1;font-size:16px;font-weight:700;color:var(--text-main);">Юрлицо — ЭДО, возвраты, оплата, документы</span>
-&nbsp; </div>
-&nbsp; <div class="pvvz-rows" style="padding:0 0 18px 0;">
-&nbsp; &nbsp; <div style="display:flex;flex-wrap:wrap;gap:0 28px;align-items:flex-start;">
-&nbsp; &nbsp; &nbsp; <div style="flex:1 1 280px;min-width:260px;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-size:14px;font-weight:800;color:var(--text-main);margin-bottom:8px;">ЭДО и транспортные накладные</div>
-&nbsp; &nbsp; &nbsp; &nbsp; <p style="font-size:15px;line-height:1.6;color:var(--text-main);margin:0 0 10px;">С 01.09.2026 г. при оформлении и подтверждении даты отгрузки заказа контрагенту <strong>«Юридическое лицо»</strong> со способом доставки <strong>«Наша машина»</strong> транспортные накладные оформляются и подписываются в электронном виде (ЭДО) — в связи со вступлением в силу Федерального закона от 07.06.2025 г. № 140-ФЗ.</p>
-&nbsp; &nbsp; &nbsp; &nbsp; <p style="font-size:15px;line-height:1.6;color:var(--text-main);margin:0 0 10px;">Заранее попросить клиента настроить юрлицо для подписания документов ЭДО. Документы клиент отправляет нам через сервис ЭДО — наша компания использует <strong>«Контур.Диадок»</strong>.</p>
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-size:15px;line-height:1.6;color:var(--text-main);"><strong>Реквизиты для ЭДО:</strong></div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="display:flex;gap:9px;padding:5px 0;"><span style="color:var(--accent-blue);font-weight:800;flex-shrink:0;">•</span><p style="font-size:15px;line-height:1.6;color:var(--text-main);margin:0;">Наш менеджер в сервисе ЭДО «Контур.Диадок»: <strong>2БМ-5003109855-500301001-201412040952559970540</strong></p></div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="display:flex;gap:9px;padding:5px 0;"><span style="color:var(--accent-blue);font-weight:800;flex-shrink:0;">•</span><p style="font-size:15px;line-height:1.6;color:var(--text-main);margin:0;">Компания: <strong>ООО «Сантехника-Онлайн»</strong>, ИНН <strong>5003109855</strong></p></div>
-&nbsp; &nbsp; &nbsp; </div>
-&nbsp; &nbsp; &nbsp; <div style="flex:1 1 280px;min-width:260px;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-size:14px;font-weight:800;color:var(--text-main);margin-bottom:8px;">Возвраты, оплата картой, документы</div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div class="pvvz-group pvvz-collapsible open" style="background:var(--bg-main);border-radius:10px;padding:0 12px;box-shadow:none;margin:0 0 8px;">
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <div class="pvvz-head" style="gap:10px;padding:10px 0 8px;"><span style="flex:1;font-size:14px;font-weight:700;color:var(--text-main);">Возврат денежных средств</span></div>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <div class="pvvz-rows" style="padding:0 0 10px 22px;"><p style="font-size:14.5px;line-height:1.6;color:var(--text-main);margin:0;">Денежные средства юрлицу автоматически <strong>не возвращаются и не зачисляются на баланс</strong>, пока нет заявления на возврат с реквизитами. Создаём обычную заявку на возврат в 1С и сообщаем клиенту, что бухгалтерия свяжется с ним для заполнения дополнительных документов.</p></div>
-&nbsp; &nbsp; &nbsp; &nbsp; </div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div class="pvvz-group pvvz-collapsible open" style="background:var(--bg-main);border-radius:10px;padding:0 12px;box-shadow:none;margin:0 0 8px;">
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <div class="pvvz-head" style="gap:10px;padding:10px 0 8px;"><span style="flex:1;font-size:14px;font-weight:700;color:var(--text-main);">Оплата корпоративной картой</span></div>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <div class="pvvz-rows" style="padding:0 0 10px 22px;"><p style="font-size:14.5px;line-height:1.6;color:var(--text-main);margin:0;">Если юрлицо хочет срочно оплатить <strong>корпоративной картой</strong> — сразу предупредить: оплата в любом случае пройдёт <strong>как от физлица</strong>, и по этой отгрузке юрлицо не сможет вернуть себе НДС.</p></div>
-&nbsp; &nbsp; &nbsp; &nbsp; </div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div class="pvvz-group pvvz-collapsible open" style="background:var(--bg-main);border-radius:10px;padding:0 12px;box-shadow:none;margin:0 0 8px;">
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <div class="pvvz-head" style="gap:10px;padding:10px 0 8px;"><span style="flex:1;font-size:14px;font-weight:700;color:var(--text-main);">Учредительные документы</span></div>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <div class="pvvz-rows" style="padding:0 0 10px 22px;"><p style="font-size:14.5px;line-height:1.6;color:var(--text-main);margin:0;">Если учредительные документы в ЛК установлены или клиент запрашивает другие — по текущему регламенту сотрудник передаёт информацию на эл. почту <strong>legal@sant-ru</strong> и по ссылке: <a href="https://h24.santechika.online/company/personal/user/244/blog/3528/" style="color:var(--accent-blue);text-decoration:underline;">регламент (Битрикс24)</a>.</p></div>
-&nbsp; &nbsp; &nbsp; &nbsp; </div>
-&nbsp; &nbsp; &nbsp; </div>
+&nbsp; <!-- Скрытый текст для буфера обмена -->
+&nbsp; <textarea id="so-raw-copy-text" readonly="" style="display: none;">Рады сообщить, что в «Сантехнике-Онлайн» для дизайнеров действуют особые условия сотрудничества. Теперь Вы и Ваши клиенты получите доступ к наиболее интересным предложениям и персональным скидкам:
+
+
+Наши скидки и бонусы для Дизайнеров:
+- менее 50 т.р. — 5%
+- 50 т.р. - 100 т.р. — 6%
+- 100 т.р. - 250 т.р. — 8%
+- 250 т.р. - 500 т.р. — 10%
+- 500 т.р. - 1 млн — 12%
+- Свыше 1 млн — 15%
+
+
+На первый заказ от 50 т.р. предоставляем 10% скидку. Размер скидки зависит от суммы заказов за последний год, учитывая стоимость текущего заказа. Минимальный уровень скидки — 5%, максимальный — 15%. Доставку, подъем на этаж и установку не учитываем.
+
+
+Из плюсов программы:
+🔸 скидки распространяются на акционный товар
+🔸 дополнительные скидки на товары собственной марки
+🔸 помощь персонального менеджера
+🔸 генерация промокодов для клиентов в ЛК
+🔸 возможность размещения портфолио на сайте
+🔸 личный кабинет, который позволит управлять вашими заказами и начислением бонусов
+🔸 собственный портал 3D-моделей Planeroom
+
+
+У нас есть 2 варианта сотрудничества с дизайнерами:
+- Вы можете зарегистрироваться на получение ВОЗНАГРАЖДЕНИЯ (выплаты), если есть ИП или ООО (подписываем договор через ЭДО).
+- В случае, если у вас нет ИП или ООО — можно зарегистрироваться как физическое лицо/самозанятый на получение СКИДКИ/БОНУСНЫХ БАЛЛОВ (требуется диплом/портфолио).
+
+
+🔶 Что Вам необходимо сделать, чтобы получать скидку/бонусные баллы:
+Зайти в личный кабинет и зарегистрироваться как профессионал https://santehnika-online.ru (указать, что Вы ФИЗ ЛИЦО и вложить соответствующие документы; если документы не получается вложить, то просьба направить их мне в ответном письме).
+
+
+🔶 Что Вам необходимо сделать, чтобы получать вознаграждение:
+1) Зайти в личный кабинет и зарегистрироваться как профессионал https://santehnika-online.ru (указать, что Вы ИП и вложить соответствующие документы; если документы не получается вложить, то просьба направить их мне в ответном письме);
+2) Зарегистрироваться в приложении Контур.Диадок (ЭДО) — должна быть электронная подпись. Ссылка на Контур.Диадок: https://diadoc.ru (регистрация бесплатная). Вам направят туда приглашение. Затем Вы сможете подписать ОФЕРТУ в личном кабинете на сайте.</textarea>
+
+
+&nbsp; <!-- Зеленая плашка первого заказа -->
+&nbsp; <div style="background-color: #eef8f2; border-left: 4px solid #27ae60; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+&nbsp; &nbsp; <div style="font-size: 14px; color: #1e8449;">
+&nbsp; &nbsp; &nbsp; <strong>🎁 Первый заказ от 50 000 ₽ — со скидкой 10%</strong>
 &nbsp; &nbsp; </div>
+&nbsp; &nbsp; <span style="background-color: #27ae60; color: #fff; font-weight: 800; font-size: 15px; padding: 3px 10px; border-radius: 6px; white-space: nowrap;">10%</span>
 &nbsp; </div>
-</div>
+
+
+&nbsp; <!-- Таблица скидок 3x2 -->
+&nbsp; 
+&nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; 
+&nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; 
+&nbsp; <table width="100%" cellpadding="0" cellspacing="8" border="0" style="margin: 0 -8px 6px -8px; width: calc(100% + 16px); border-collapse: separate;"><tbody><tr><td width="33.33%" style="background-color: #f4f5f7; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #595959;">Менее 50 т.р.</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">5%</strong>
+&nbsp; &nbsp; &nbsp; </td><td width="33.33%" style="background-color: #f4f5f7; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #595959;">50 – 100 т.р.</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">6%</strong>
+&nbsp; &nbsp; &nbsp; </td><td width="33.33%" style="background-color: #f4f5f7; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #595959;">100 – 250 т.р.</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">8%</strong>
+&nbsp; &nbsp; &nbsp; </td></tr><tr><td width="33.33%" style="background-color: #f4f5f7; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #595959;">250 – 500 т.р.</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">10%</strong>
+&nbsp; &nbsp; &nbsp; </td><td width="33.33%" style="background-color: #f4f5f7; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #595959;">500 т.р. – 1 млн</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">12%</strong>
+&nbsp; &nbsp; &nbsp; </td><td width="33.33%" style="background-color: #eaf5fc; border-radius: 8px; padding: 11px 14px; border: none;">
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13.5px; color: #1f1f1f; font-weight: 600;">Свыше 1 млн</span>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong style="float: right; font-size: 17px; color: #0088cc;">15%</strong>
+&nbsp; &nbsp; &nbsp; </td></tr></tbody></table>
+
+
+&nbsp; <p style="font-size: 12.5px; color: #8c8c8c; margin: 0 0 16px 0;">
+&nbsp; &nbsp; * Расчет по сумме заказов за год с учетом текущего заказа (от 5% до 15%). Доставка, подъем и установка не учитываются.
+&nbsp; </p>
+
+
+&nbsp; <!-- Раскрывающийся спойлер с полным текстом -->
+&nbsp; <details style="background-color: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px;">
+&nbsp; &nbsp; <summary style="font-weight: 600; font-size: 14.5px; color: #0088cc; cursor: pointer;">📄 Открыть полный текст письма-шаблона</summary>
+&nbsp; &nbsp; <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #333; white-space: pre-line; line-height: 1.55;">Рады сообщить, что в «Сантехнике-Онлайн» для дизайнеров действуют особые условия сотрудничества. Теперь Вы и Ваши клиенты получите доступ к наиболее интересным предложениям и персональным скидкам:
+
+
+<strong>Наши скидки и бонусы для Дизайнеров:</strong>
+- менее 50 т.р. — 5%
+- 50 т.р. - 100 т.р. — 6%
+- 100 т.р. - 250 т.р. — 8%
+- 250 т.р. - 500 т.р. — 10%
+- 500 т.р. - 1 млн — 12%
+- Свыше 1 млн — 15%
+
+
+На первый заказ от 50 т.р. предоставляем 10% скидку. Размер скидки зависит от суммы заказов за последний год, учитывая стоимость текущего заказа. Минимальный уровень скидки — 5%, максимальный — 15%. Доставку, подъем на этаж и установку не учитываем.
+
+
+<strong>Из плюсов программы:</strong>
+🔸 скидки распространяются на акционный товар
+🔸 дополнительные скидки на товары собственной марки
+🔸 помощь персонального менеджера
+🔸 генерация промокодов для клиентов в ЛК
+🔸 возможность размещения портфолио на сайте
+🔸 личный кабинет, который позволит управлять вашими заказами и начислением бонусов
+🔸 собственный портал 3D-моделей Planeroom
+
+
+<strong>У нас есть 2 варианта сотрудничества с дизайнерами:</strong>
+- Вы можете зарегистрироваться на получение ВОЗНАГРАЖДЕНИЯ (выплаты), если есть ИП или ООО (подписываем договор через ЭДО).
+- В случае, если у вас нет ИП или ООО — можно зарегистрироваться как физическое лицо/самозанятый на получение СКИДКИ/БОНУСНЫХ БАЛЛОВ (требуется диплом/портфолио).
+
+
+<strong>🔶 Что Вам необходимо сделать, чтобы получать скидку/бонусные баллы:</strong>
+Зайти в личный кабинет и зарегистрироваться как профессионал https://santehnika-online.ru (указать, что Вы ФИЗ ЛИЦО и вложить соответствующие документы; если документы не получается вложить, то просьба направить их мне в ответном письме).
+
+
+<strong>🔶 Что Вам необходимо сделать, чтобы получать вознаграждение:</strong>
+1) Зайти в личный кабинет и зарегистрироваться как профессионал https://santehnika-online.ru (указать, что Вы ИП и вложить соответствующие документы; если документы не получается вложить, то просьба направить их мне в ответном письме);
+2) Зарегистрироваться в приложении Контур.Диадок (ЭДО) — должна быть электронная подпись. Ссылка на Контур.Диадок: https://diadoc.ru (регистрация бесплатная). Вам направят туда приглашение. Затем Вы сможете подписать ОФЕРТУ в личном кабинете на сайте.</div>
+&nbsp; </details>
+
+
 </div></div>
       <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-regions','c-1798298819981-796',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-regions','c-1798298819981-796',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-regions','c-1798298819981-796')">✏️ Изменить</button>
-        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-regions','c-1798298819981-796')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-regions','c-1798298819981-796')">🗑️</button>
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-1798545321638-139','c-1798545382911-289',-1)" title="Выше">↑</button>
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-1798545321638-139','c-1798545382911-289',1)" title="Ниже">↓</button>
+        <button onclick="event.stopPropagation(); openCardEditor('sec-1798545321638-139','c-1798545382911-289')">✏️ Изменить</button>
+        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-1798545321638-139','c-1798545382911-289')">👁️</button>
+        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-1798545321638-139','c-1798545382911-289')">🗑️</button>
       </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><button class="add-card-btn" style="position: absolute; left: 0px; top: 2121px; width: 100%;">+ Карточка</button></div><button class="add-card-btn" style="width: 100%;">+ Добавить карточку</button><button class="add-card-btn" style="width: 100%; margin-top: 8px; border-color: rgb(245, 158, 11); color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.08);">🎯 Добавить сценарий</button></div>
-      <button class="add-banner-btn" onclick="addSectionItemBanner('sec-regions', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button></section><section class="section-block" id="sec-1796938657704-477">
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><button class="add-card-btn" style="position: absolute; left: 0px; top: 635px; width: 100%;">+ Карточка</button></div><button class="add-card-btn" style="width: 100%;">+ Добавить карточку</button><button class="add-card-btn" style="width: 100%; margin-top: 8px; border-color: rgb(245, 158, 11); color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.08);">🎯 Добавить сценарий</button></div>
+      <button class="add-banner-btn" onclick="addSectionItemBanner('sec-1798545321638-139', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button></section><section class="section-block" id="sec-1798560807263-253">
       <div class="section-header">
         <div class="section-title">
           <span>📄</span>
-          <span contenteditable="false" data-edit-type="section-title" data-sec-id="sec-1796938657704-477">Бонусы</span>
+          <span contenteditable="false" data-edit-type="section-title" data-sec-id="sec-1798560807263-253">Документы для юр лиц</span>
         </div>
-        <div class="section-layout-toggle" data-sec-id="sec-1796938657704-477">
-          <button class="" onclick="setSectionLayout('sec-1796938657704-477', 'stack')">В столбец</button>
-          <button class="active" onclick="setSectionLayout('sec-1796938657704-477', 'dense')">По размеру (плотно)</button>
+        <div class="section-layout-toggle" data-sec-id="sec-1798560807263-253">
+          <button class="" onclick="setSectionLayout('sec-1798560807263-253', 'stack')">В столбец</button>
+          <button class="active" onclick="setSectionLayout('sec-1798560807263-253', 'dense')">По размеру (плотно)</button>
         </div>
         <div class="section-edit-controls">
-          <button onclick="moveSection('sec-1796938657704-477', -1)" title="Вверх">↑</button>
-          <button onclick="moveSection('sec-1796938657704-477', 1)" title="Вниз">↓</button>
-          <button onclick="openSectionEmojiPicker('sec-1796938657704-477', this)" title="Сменить смайл">😀</button>
-          <button onclick="deleteSection(event, 'sec-1796938657704-477')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
+          <button onclick="moveSection('sec-1798560807263-253', -1)" title="Вверх">↑</button>
+          <button onclick="moveSection('sec-1798560807263-253', 1)" title="Вниз">↓</button>
+          <button onclick="openSectionEmojiPicker('sec-1798560807263-253', this)" title="Сменить смайл">😀</button>
+          <button onclick="deleteSection(event, 'sec-1798560807263-253')" style="color:#ef4444;" title="Удалить раздел">🗑️</button>
         </div>
       </div>
-      <div class="section-flow" id="flow-sec-1796938657704-477"><button class="add-item-between">+ Баннер в начало раздела</button><div class="banner-item banner-blue" data-banner-id="b-1796938712433-136" draggable="true">
-    <span class="banner-icon">📌</span>
-    <span class="banner-text">Бонусы можно использовать для оплаты до 20% от суммы следующих покупок на сайте и в розничных магазинах «Сантехники-Онлайн». Один бонус равен одному рублю.</span>
-    <div class="banner-move-tools">
-      <button onclick="moveSectionItem('sec-1796938657704-477','b-1796938712433-136',-1)" title="Выше">↑</button>
-      <button onclick="moveSectionItem('sec-1796938657704-477','b-1796938712433-136',1)" title="Ниже">↓</button>
-      <button onclick="duplicateBanner('section','sec-1796938657704-477','b-1796938712433-136')" title="Дублировать">📋</button>
-      <button class="btn-eye" onclick="toggleBlockHidden('banner','sec-1796938657704-477','b-1796938712433-136')" title="Скрыть блок">👁️</button>
-      <button onclick="deleteSectionItem(event, 'sec-1796938657704-477','b-1796938712433-136')" title="Удалить">🗑️</button>
-      <button onclick="editBanner('section','sec-1796938657704-477','b-1796938712433-136')" title="Изменить">✏️</button>
-    </div></div><button class="add-item-between">+ Баннер после баннера</button><div class="cards-row dense" style="display: block; position: relative; height: 1926px;"><div class="card-item size-L card-has-table" data-size="L" data-id="c-1796938814337-253" data-sec-id="sec-1796938657704-477" data-type="card" draggable="true" style="position: absolute; left: 0px; top: 0px; width: 1400px;">
+      <div class="section-flow" id="flow-sec-1798560807263-253"><button class="add-item-between">+ Баннер в начало раздела</button><div class="cards-row dense" style="display: block; position: relative; height: 1098px;"><div class="card-item size-Full card-has-table" data-size="Full" data-id="c-1798560910151-273" data-sec-id="sec-1798560807263-253" data-type="card" draggable="true" style="position: absolute; left: 0px; top: 0px; width: 1400px;">
     <div class="card-content">
       <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
         <div class="card-badge badge-info">INFO</div>
         <div class="card-size-btns">
-          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796938657704-477','c-1796938814337-253','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796938657704-477','c-1796938814337-253','M')">M</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-1796938657704-477','c-1796938814337-253','L')">L</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796938657704-477','c-1796938814337-253','Full')">Full</button>
+          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-1798560807263-253','c-1798560910151-273','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1798560807263-253','c-1798560910151-273','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1798560807263-253','c-1798560910151-273','L')">L</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-1798560807263-253','c-1798560910151-273','Full')">Full</button>
         </div>
         <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
       </div>
       <div class="card-title-row">
-        <div class="card-title"></div>
+        <div class="card-title">Документы для получения заказа если юр лицо работает БЕЗ ПЕЧАТИ</div>
         
       </div>
-      <div class="card-full-text" style="margin-top:10px;"><div style="background: linear-gradient(135deg, #1e2c4d, #3b4d7a); border-radius: 20px; padding: 40px; color: white; font-family: Arial, sans-serif; box-sizing: border-box;"><h2 style="margin-top: 0; font-size: 26px; font-weight: bold; margin-bottom: 15px;">Уровни в программе лояльности</h2><p style="font-size: 15px; opacity: 0.9; margin-top: 0; margin-bottom: 40px; line-height: 1.5;">Повышайте уровень для получения более выгодных условий в программе!<br>Уровень участника рассчитывается согласно стоимости покупок, сделанных за последние 365 дней.<br><strong>Оплата бонусами до 20% от суммы заказа</strong></p><div style="display: flex; justify-content: space-between; align-items: flex-start;" class="kb-loyalty-cols"><div style="width: 22%;" class="kb-loyalty-col"><div style="font-size: 52px; font-weight: bold; line-height: 1; margin-bottom: 15px;">1%</div><div style="font-size: 14px; font-weight: bold; margin-bottom: 25px;">Базовый — кешбэк 1%</div></div><div style="width: 22%;" class="kb-loyalty-col"><div style="font-size: 52px; font-weight: bold; line-height: 1; margin-bottom: 15px;">2%</div><div style="font-size: 14px; font-weight: bold; margin-bottom: 25px;">Серебро — кешбэк 2%</div></div><div style="width: 22%;" class="kb-loyalty-col"><div style="font-size: 52px; font-weight: bold; line-height: 1; margin-bottom: 15px;">4%</div><div style="font-size: 14px; font-weight: bold; margin-bottom: 25px;">Золото — кешбэк 4%</div></div><div style="width: 22%;" class="kb-loyalty-col"><div style="font-size: 52px; font-weight: bold; line-height: 1; margin-bottom: 15px;">5%</div><div style="font-size: 14px; font-weight: bold; margin-bottom: 25px;">Платина — кешбэк 5%</div></div></div><div style="position: relative; height: 20px; margin-bottom: 10px;"><div style="position: absolute; top: 7px; left: 0; right: 0; height: 6px; background: #ffffff; opacity: 0.3; border-radius: 3px; z-index: 1;"></div><div style="position: absolute; top: 7px; left: 0; width: 33.33%; height: 6px; background: #5b8cff; border-radius: 3px; z-index: 2;"></div><div style="display: flex; justify-content: space-between; position: absolute; top: 0; left: 0; right: 0; z-index: 3;"><div style="width: 22%;"><div style="width: 20px; height: 20px; background: #5b8cff; border-radius: 50%;"></div></div><div style="width: 22%; display: flex; justify-content: flex-start;"><div style="width: 20px; height: 20px; background: white; border-radius: 50%;"></div></div><div style="width: 22%; display: flex; justify-content: flex-start;"><div style="width: 20px; height: 20px; background: white; border-radius: 50%;"></div></div><div style="width: 22%; display: flex; justify-content: flex-start;"><div style="width: 20px; height: 20px; background: white; border-radius: 50%;"></div></div></div></div><div style="display: flex; justify-content: space-between;" class="kb-loyalty-cols"><div style="width: 22%; font-size: 14px;" class="kb-loyalty-col">0 ₽</div><div style="width: 22%; font-size: 14px;" class="kb-loyalty-col">35 000 ₽</div><div style="width: 22%; font-size: 14px;" class="kb-loyalty-col">70 000 ₽</div><div style="width: 22%; font-size: 14px;" class="kb-loyalty-col">140 000 ₽</div></div></div></div>
-      <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-1796938657704-477','c-1796938814337-253',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-1796938657704-477','c-1796938814337-253',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-1796938657704-477','c-1796938814337-253')">✏️ Изменить</button>
-        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-1796938657704-477','c-1796938814337-253')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-1796938657704-477','c-1796938814337-253')">🗑️</button>
-      </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><div class="card-item size-Full card-has-table" data-size="Full" data-id="c-1797173158887-569" data-sec-id="sec-1796938657704-477" data-type="card" draggable="true" style="position: absolute; left: 0px; top: 589px; width: 1400px;">
-    <div class="card-content">
-      <div class="card-head-row" style="display:flex; align-items:center; margin-bottom:12px; gap:6px;">
-        <div class="card-badge badge-info">INFO</div>
-        <div class="card-size-btns">
-          <button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796938657704-477','c-1797173158887-569','S')">S</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796938657704-477','c-1797173158887-569','M')">M</button><button class="" onclick="event.stopPropagation(); changeCardSize('sec-1796938657704-477','c-1797173158887-569','L')">L</button><button class="active" onclick="event.stopPropagation(); changeCardSize('sec-1796938657704-477','c-1797173158887-569','Full')">Full</button>
-        </div>
-        <span class="drag-handle" style="margin-left:auto;">⋮⋮</span>
-      </div>
-      <div class="card-title-row">
-        <div class="card-title">ㅤ</div>
-        
-      </div>
-      <div class="card-full-text" style="margin-top:10px;"><div style="display: flex; flex-wrap: wrap; gap: 30px; width: 100%; font-family: 'Google Sans', Arial, sans-serif; color: var(--text-main, #333);">
+      <div class="card-full-text" style="margin-top:10px;"><div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2b3a4a; background-color: #ffffff; padding: 16px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border-left: 5px solid #99cc33; width: 100%; box-sizing: border-box;">
 
 
-&nbsp; <!-- ЛЕВАЯ КОЛОНКА -->
-&nbsp; <div style="flex: 1 1 350px; display: flex; flex-direction: column; gap: 20px;">
-&nbsp; &nbsp; <div>
-&nbsp; &nbsp; &nbsp; <h3 style="margin-top: 0; font-size: 18px; font-weight: bold; color: var(--text-main, #1e2c4d); margin-bottom: 10px;">⏱️ Как начисляются бонусы?</h3>
-&nbsp; &nbsp; &nbsp; <div style="font-size: 14px; line-height: 1.6;">
-&nbsp; &nbsp; &nbsp; &nbsp; Бонусы начисляются через <b>14 дней</b> после получения товара и сразу могут быть использованы для следующей покупки. <span style="color: #d97706; font-weight: bold;">Важно:</span> товар может быть оплачен за несколько дней до получения, но бонусы придут только после фактического получения товара.
-&nbsp; &nbsp; &nbsp; </div>&nbsp; &nbsp;</div><div style="display: flex; flex-direction: column; gap: 10px;"><div style="background: rgba(22, 163, 74, 0.1); border-left: 4px solid #16a34a; border-radius: 8px; padding: 15px;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-size: 15px; font-weight: bold; color: #16a34a; margin-bottom: 5px;">✅ На что можно тратить:</div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-size: 14px;">На товары всех категорий, кроме уцененных.</div>
-&nbsp; &nbsp; &nbsp; </div>
-&nbsp; &nbsp; &nbsp; <div style="background: rgba(220, 38, 38, 0.1); border-left: 4px solid #dc2626; border-radius: 8px; padding: 15px;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-size: 15px; font-weight: bold; color: #dc2626; margin-bottom: 5px;">❌ На что нельзя:</div>
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-size: 14px;">На услуги (доставка, установка и др.) и уцененные товары.</div>
-&nbsp; &nbsp; &nbsp; </div></div><div><br><h3 style="margin-top: 0; font-size: 18px; font-weight: bold; color: var(--text-main, #1e2c4d); margin-bottom: 10px;">🛒 За какие товары дают?<span style="font-size: 14px; color: var(--text-main, #333);">&nbsp; &nbsp; &nbsp; &nbsp;</span></h3><ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6;"><li style="margin-bottom: 8px;">Только за покупки в «Сантехника-Онлайн» (по вашему уровню).&nbsp; &nbsp; &nbsp; &nbsp;</li><li style="margin-bottom: 8px;">Если товар со скидкой — бонусы идут только на сумму фактической оплаты.&nbsp; &nbsp; &nbsp; &nbsp;</li><li><b>Срок действия:</b> 365 дней (для акций может отличаться).</li>&nbsp; &nbsp; &nbsp;&nbsp;<span style="color: var(--text-main, #333);">&nbsp;</span></ul></div></div><div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 15px;"><div style="font-size: 18px; font-weight: bold; color: var(--text-main, #1e2c4d); margin-bottom: 5px;">💎 Условия начисления</div><div style="background: var(--bg-main, #ffffff); border: 1px solid var(--border, #eaeaea); border-radius: 10px; padding: 20px;">
-&nbsp; &nbsp; &nbsp; <div style="font-size: 24px; margin-bottom: 10px;">🏪<span style="color: var(--text-main, #333); font-size: 14px;">&nbsp; &nbsp; &nbsp;</span></div><div style="font-size: 16px; font-weight: bold; margin-bottom: 6px; color: var(--text-main, #1e2c4d);">Только в «Сантехнике-Онлайн»</div><span style="color: var(--text-muted, #555);">Бонусы начисляются согласно вашему уровню участника.</span><br>&nbsp; &nbsp;&nbsp;</div><div style="background: var(--bg-main, #ffffff); border: 1px solid var(--border, #eaeaea); border-radius: 10px; padding: 20px;"><div style="font-size: 24px; margin-bottom: 10px;">🏷️</div><span style="color: var(--text-main, #1e2c4d); font-size: 16px; font-weight: bold;">Покупки со скидкой</span><span style="color: var(--text-main, #333); font-weight: bold;">&nbsp; &nbsp; &nbsp;</span><div style="font-size: 14px; color: var(--text-muted, #555); line-height: 1.4;">Начисление идет только на сумму фактической оплаты деньгами.</div>&nbsp; &nbsp;&nbsp;</div><div style="background: var(--bg-main, #ffffff); border: 1px solid var(--border, #eaeaea); border-radius: 10px; padding: 20px;"><div style="font-size: 24px; margin-bottom: 10px;">🗓️</div>
-&nbsp; &nbsp; &nbsp; <div style="font-size: 16px; font-weight: bold; margin-bottom: 6px; color: var(--text-main, #1e2c4d);">Срок действия<span style="color: var(--text-main, #333); font-size: 14px;">&nbsp; &nbsp; &nbsp;</span></div><div style="font-size: 14px; color: var(--text-muted, #555); line-height: 1.4;">365 дней с момента начисления.</div><div style="font-size: 14px; color: var(--text-muted, #555); line-height: 1.4;">&nbsp;Для акций — свой срок.</div>
-&nbsp; &nbsp; </div>
+&nbsp; <div style="display: inline-block; background-color: #eef9d6; color: #4a6b0d; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 6px; margin-bottom: 10px; text-transform: uppercase; line-height: 1.3;">
+&nbsp; &nbsp; 📌 Памятка: Пакет документов, если клиент работает без печати
 &nbsp; </div>
 
 
-&nbsp;&nbsp;<div style="width: 100%; margin-top: -50px; text-align: center;"><h3 style="margin-top: 0; font-size: 18px; font-weight: bold; color: var(--text-main, #1e2c4d); margin-bottom: 15px;"><span style="color: var(--text-main, #1e2c4d);"><br></span></h3><h3 style="margin-top: 0; font-size: 18px; font-weight: bold; color: var(--text-main, #1e2c4d); margin-bottom: 15px;"><span style="color: var(--text-main, #1e2c4d);">🔄 Что происходит с бонусами при возврате товара?</span></h3>
+&nbsp; <p style="margin: 0 0 14px 0; font-size: 13.5px; line-height: 1.45; color: #5a6b7c;">
+&nbsp; &nbsp; Запрашивается в заверенных копиях, чтобы подтвердить полномочия подписанта и законное право организации или ИП работать без печати.
+&nbsp; </p>
+
+
+&nbsp; <div style="display: flex; flex-wrap: wrap; gap: 12px;">
 &nbsp; &nbsp;&nbsp;
-&nbsp; &nbsp; <!-- Колонки -->
-&nbsp; &nbsp; <div style="display: flex; gap: 20px; width: 100%; text-align: left;"> <!-- ВОЗВРАЩАЕМ text-align: left для самих колонок -->
-&nbsp; &nbsp; &nbsp;&nbsp;
-&nbsp; &nbsp; &nbsp; <div style="flex: 1; padding-left: 15px; border-left: 3px solid #5b8cff;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-weight: bold; margin-bottom: 8px; font-size: 15px; color: var(--text-main, #1e2c4d);">В течение 14 суток:</div>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<span style="color: var(--text-main, #333);">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span><ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: var(--text-main, #333);"><li style="margin-bottom: 6px;">Бонусы, начисленные за этот товар, <b>списываются</b> с вашего счета.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</li><li>Бонусы, которыми вы <b>оплачивали</b> товар, <b>возвращаются</b> на счет в течение суток.</li>
-&nbsp; &nbsp; &nbsp; &nbsp; </ul>
+&nbsp; &nbsp; <!-- Колонка ООО -->
+&nbsp; &nbsp; <div style="flex: 1 1 250px; background-color: #f8fbfd; border: 1px solid #dce8f0; border-radius: 8px; padding: 14px; box-sizing: border-box;">
+&nbsp; &nbsp; &nbsp; <div style="font-weight: 700; font-size: 14.5px; color: #0095d9; margin-bottom: 10px; border-bottom: 2px solid #0095d9; padding-bottom: 5px;">
+&nbsp; &nbsp; &nbsp; &nbsp; Для Юридического лица (ООО)
 &nbsp; &nbsp; &nbsp; </div>
-&nbsp; &nbsp; &nbsp;&nbsp;
-&nbsp; &nbsp; &nbsp; <div style="flex: 1; padding-left: 15px; border-left: 3px solid #ef4444;">
-&nbsp; &nbsp; &nbsp; &nbsp; <div style="font-weight: bold; margin-bottom: 8px; font-size: 15px; color: var(--text-main, #1e2c4d);">После 14 суток:</div>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<span style="color: var(--text-main, #333);">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span><ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: var(--text-main, #333);"><li>Бонусы, которыми вы <b>оплачивали</b> товар, <b>НЕ возвращаются</b> на бонусный счет.</li>
-&nbsp; &nbsp; &nbsp; &nbsp; </ul>
+&nbsp; &nbsp; &nbsp; <ul style="margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5;">
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Устав ООО</b> (все страницы с отметкой ФНС — проверяем пункт об отсутствии печати и срок полномочий директора).</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Лист записи ЕГРЮЛ</b> или Свидетельство о гос. регистрации (ОГРН).</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Свидетельство ИНН</b> (или выписка из ЕГРН о постановке на учет).</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Решение / Протокол</b> о назначении Генерального директора + <b>Приказ</b> о вступлении в должность.</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Свежая выписка из ЕГРЮЛ</b> (не старше 30 дней).</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li><b>Информационное письмо</b> о том, что компания работает без печати.</li>
+&nbsp; &nbsp; &nbsp; </ul>
+&nbsp; &nbsp; </div>
+
+
+&nbsp; &nbsp; <!-- Колонка ИП -->
+&nbsp; &nbsp; <div style="flex: 1 1 250px; background-color: #f8fbfd; border: 1px solid #dce8f0; border-radius: 8px; padding: 14px; box-sizing: border-box;">
+&nbsp; &nbsp; &nbsp; <div style="font-weight: 700; font-size: 14.5px; color: #0095d9; margin-bottom: 10px; border-bottom: 2px solid #0095d9; padding-bottom: 5px;">
+&nbsp; &nbsp; &nbsp; &nbsp; Для Индивидуального предпринимателя (ИП)
 &nbsp; &nbsp; &nbsp; </div>
-&nbsp; &nbsp; &nbsp;&nbsp;
-&nbsp; &nbsp; </div>						
+&nbsp; &nbsp; &nbsp; <div style="background-color: #fff9e6; border-left: 3px solid #f0b400; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; color: #664d03; border-radius: 4px; margin-bottom: 10px;">
+&nbsp; &nbsp; &nbsp; &nbsp; У ИП по закону нет Устава — запрашиваются регистрационные документы:
+&nbsp; &nbsp; &nbsp; </div>
+&nbsp; &nbsp; &nbsp; <ul style="margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5;">
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Лист записи ЕГРИП</b> (форма Р60009) или Свидетельство ОГРНИП.</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Свидетельство ИНН</b> (или выписка из ЕГРН).</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Свежая выписка из ЕГРИП</b> (не старше 30 дней).</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li><b>Уведомление о работе без печати</b> (в свободной форме за подписью ИП).</li>
+&nbsp; &nbsp; &nbsp; </ul>
+&nbsp; &nbsp; </div>
+
+
+&nbsp; </div>
+
+
+&nbsp; <!-- Важное примечание -->
+&nbsp; <div style="margin-top: 12px; font-size: 13px; line-height: 1.45; color: #2b3a4a; background-color: #f0f8ff; padding: 10px 12px; border-radius: 6px; border-left: 3px solid #0095d9;">
+&nbsp; &nbsp; <b>Важно:</b> Все бумажные копии от контрагента без печати должны быть заверены от руки: надпись <i>«Копия верна»</i>, должность, личная подпись руководителя/ИП, расшифровка подписи и дата.
+&nbsp; </div>
+
+
+&nbsp; <!-- Всплывающий / раскрывающийся блок -->
+&nbsp; <details style="margin-top: 14px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
+&nbsp; &nbsp; <summary style="cursor: pointer; font-size: 13.5px; font-weight: 600; color: #0284c7; outline: none;">
+&nbsp; &nbsp; &nbsp; 📄 Особенности работы с юр. лицами (ЭДО, оплата, возвраты)
+&nbsp; &nbsp; </summary>
+&nbsp; &nbsp; <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 13.5px; line-height: 1.5; color: #334155;">
+&nbsp; &nbsp; &nbsp; <ul style="margin: 0; padding-left: 18px;">
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>ЭДО (Контур.Диадок / СБИС):</b> если клиент работает по ЭДО, бумажные копии уставных документов и печать не требуются — УПД и доверенность (МЧД) подписываются квалифицированной электронной подписью (КЭП).</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Оплата корпоративной картой:</b> приравнивается к безналичному расчету юрлица; для получения товара также нужна доверенность или печать организации.</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Возврат денежных средств:</b> осуществляется только на расчетный счет организации/ИП по официальному письму на возврат с подписью руководителя (и печатью, если компания работает с ней).</li>
+&nbsp; &nbsp; &nbsp; </ul>
+&nbsp; &nbsp; &nbsp; <div style="margin-top: 8px; font-size: 12.5px; color: #64748b;">
+&nbsp; &nbsp; &nbsp; &nbsp; Полный регламент находится в разделе: <b>База знаний ➔ Доставка и условия ➔ Особенности работы с юр.лицом</b>.
+&nbsp; &nbsp; &nbsp; </div>
+&nbsp; &nbsp; </div>
+&nbsp; </details>
 
 
 
-</div></div></div>
+<div style="margin-top: 14px;"><br>
+</div>
+
+</div></div>
       <div class="card-edit-tools">
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-1796938657704-477','c-1797173158887-569',-1)" title="Выше">↑</button>
-        <button onclick="event.stopPropagation(); moveSectionItem('sec-1796938657704-477','c-1797173158887-569',1)" title="Ниже">↓</button>
-        <button onclick="event.stopPropagation(); openCardEditor('sec-1796938657704-477','c-1797173158887-569')">✏️ Изменить</button>
-        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-1796938657704-477','c-1797173158887-569')">👁️</button>
-        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-1796938657704-477','c-1797173158887-569')">🗑️</button>
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-1798560807263-253','c-1798560910151-273',-1)" title="Выше">↑</button>
+        <button onclick="event.stopPropagation(); moveSectionItem('sec-1798560807263-253','c-1798560910151-273',1)" title="Ниже">↓</button>
+        <button onclick="event.stopPropagation(); openCardEditor('sec-1798560807263-253','c-1798560910151-273')">✏️ Изменить</button>
+        <button class="btn-eye" title="Скрыть блок" onclick="event.stopPropagation(); toggleBlockHidden('card','sec-1798560807263-253','c-1798560910151-273')">👁️</button>
+        <button class="btn-del" onclick="event.stopPropagation(); deleteSectionItem(event, 'sec-1798560807263-253','c-1798560910151-273')">🗑️</button>
       </div>
-    </div><button class="dup-card-btn">📋 Дублировать</button></div><button class="add-card-btn" style="position: absolute; left: 0px; top: 1805px; width: 100%;">+ Карточка</button></div><button class="add-card-btn" style="width: 100%;">+ Добавить карточку</button><button class="add-card-btn" style="width: 100%; margin-top: 8px; border-color: rgb(245, 158, 11); color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.08);">🎯 Добавить сценарий</button></div>
-      <button class="add-banner-btn" onclick="addSectionItemBanner('sec-1796938657704-477', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button></section></div>
+    </div><button class="dup-card-btn">📋 Дублировать</button></div><button class="add-card-btn" style="position: absolute; left: 0px; top: 977px; width: 100%;">+ Карточка</button></div><button class="add-card-btn" style="width: 100%;">+ Добавить карточку</button><button class="add-card-btn" style="width: 100%; margin-top: 8px; border-color: rgb(245, 158, 11); color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.08);">🎯 Добавить сценарий</button></div>
+      <button class="add-banner-btn" onclick="addSectionItemBanner('sec-1798560807263-253', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button></section></div>
       <button class="add-banner-btn" onclick="addSectionItemBanner('sec-1796938657704-477', undefined)" style="margin-top:16px;">+ Баннер в конец раздела</button></div>
       <div class="empty-state" id="emptyState" style="display: none;">
         <h2>Раздел пуст</h2>
@@ -2647,118 +2438,68 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
     </div>
     <div class="tree-group-title">Структура базы знаний</div>
     <div id="adminTree"><div class="tree-cat"><div class="tree-cat-head">
-      <span class="tree-name">БЫСТРЫЙ СТАРТ / СКРИПТЫ</span>
+      <span class="tree-name">Информация  ГП</span>
+      <span class="tree-count">1</span>
+      <div class="tree-tools">
+        <button onclick="addSection('cat-podbor')" title="Добавить раздел">➕</button>
+        <button onclick="renameCategory('cat-podbor')" title="Переименовать">✏️</button>
+        <button class="tree-del" onclick="deleteCategory('cat-podbor')" title="Удалить">🗑️</button>
+      </div></div><div class="tree-sec"><div><div class="tree-sec-head">
+        <span class="tree-name" onclick="scrollToSection('sec-podbor-1')">✍️ Расчёт зарплаты</span>
+        <span class="tree-count">3</span>
+        <div class="tree-tools">
+          <button onclick="openAddCardFromTree('sec-podbor-1')" title="Добавить карточку">➕</button>
+          <button onclick="createScenarioInSection('sec-podbor-1')" title="Добавить сценарий">🎯</button>
+          <button onclick="renameSection('sec-podbor-1')" title="Переименовать">✏️</button>
+          <button class="tree-del" onclick="deleteSection(event, 'sec-podbor-1')" title="Удалить">🗑️</button>
+        </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-podbor-1','c-podbor-1')">Мотивация ЧАТЫ ГП</span>
+            <div class="tree-tools">
+              <button onclick="openCardEditor('sec-podbor-1','c-podbor-1')" title="Изменить">✏️</button>
+              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-podbor-1','c-podbor-1')" title="Удалить">🗑️</button>
+            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-podbor-1','c-1796490531091-837')">Единороги 🦄</span>
+            <div class="tree-tools">
+              <button onclick="openCardEditor('sec-podbor-1','c-1796490531091-837')" title="Изменить">✏️</button>
+              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-podbor-1','c-1796490531091-837')" title="Удалить">🗑️</button>
+            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-podbor-1','c-1796490554387-238')">ОПТ/КОРП</span>
+            <div class="tree-tools">
+              <button onclick="openCardEditor('sec-podbor-1','c-1796490554387-238')" title="Изменить">✏️</button>
+              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-podbor-1','c-1796490554387-238')" title="Удалить">🗑️</button>
+            </div></div></div></div></div><div class="tree-cat"><div class="tree-cat-head">
+      <span class="tree-name">Юридические лица</span>
       <span class="tree-count">2</span>
       <div class="tree-tools">
-        <button onclick="addSection('cat-scripts')" title="Добавить раздел">➕</button>
-        <button onclick="renameCategory('cat-scripts')" title="Переименовать">✏️</button>
-        <button class="tree-del" onclick="deleteCategory('cat-scripts')" title="Удалить">🗑️</button>
+        <button onclick="addSection('cat-1798545306279-370')" title="Добавить раздел">➕</button>
+        <button onclick="renameCategory('cat-1798545306279-370')" title="Переименовать">✏️</button>
+        <button class="tree-del" onclick="deleteCategory('cat-1798545306279-370')" title="Удалить">🗑️</button>
       </div></div><div class="tree-sec"><div><div class="tree-sec-head">
-        <span class="tree-name" onclick="scrollToSection('sec-1796130089388')">📌 Общая информация</span>
-        <span class="tree-count">3</span>
+        <span class="tree-name" onclick="scrollToSection('sec-1798545321638-139')">✍️ Дизы и корпы</span>
+        <span class="tree-count">2</span>
         <div class="tree-tools">
-          <button onclick="openAddCardFromTree('sec-1796130089388')" title="Добавить карточку">➕</button>
-          <button onclick="createScenarioInSection('sec-1796130089388')" title="Добавить сценарий">🎯</button>
-          <button onclick="renameSection('sec-1796130089388')" title="Переименовать">✏️</button>
-          <button class="tree-del" onclick="deleteSection(event, 'sec-1796130089388')" title="Удалить">🗑️</button>
-        </div></div><div class="tree-card"><span class="tree-name" onclick="editBanner('section','sec-1796130089388','b-1796924251218-483')">🟧 Баннер: МСС код у нас 5200 товары для …</span>
+          <button onclick="openAddCardFromTree('sec-1798545321638-139')" title="Добавить карточку">➕</button>
+          <button onclick="createScenarioInSection('sec-1798545321638-139')" title="Добавить сценарий">🎯</button>
+          <button onclick="renameSection('sec-1798545321638-139')" title="Переименовать">✏️</button>
+          <button class="tree-del" onclick="deleteSection(event, 'sec-1798545321638-139')" title="Удалить">🗑️</button>
+        </div></div><div class="tree-card"><span class="tree-name" onclick="editBanner('section','sec-1798545321638-139','b-1798552609667-256')">🟧 Баннер: • КОРП: дизайнеры, строители
+•…</span>
             <div class="tree-tools">
-              <button onclick="editBanner('section','sec-1796130089388','b-1796924251218-483')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-1796130089388','b-1796924251218-483')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-1796130089388','c-1796132409821')">Рекламация на старые заказы</span>
+              <button onclick="editBanner('section','sec-1798545321638-139','b-1798552609667-256')" title="Изменить">✏️</button>
+              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-1798545321638-139','b-1798552609667-256')" title="Удалить">🗑️</button>
+            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-1798545321638-139','c-1798545382911-289')">Условия сотрудничества с дизайнерами</span>
             <div class="tree-tools">
-              <button onclick="openCardEditor('sec-1796130089388','c-1796132409821')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-1796130089388','c-1796132409821')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-1796130089388','c-1796132873724')">Рекламация в личном кабинете</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-1796130089388','c-1796132873724')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-1796130089388','c-1796132873724')" title="Удалить">🗑️</button>
+              <button onclick="openCardEditor('sec-1798545321638-139','c-1798545382911-289')" title="Изменить">✏️</button>
+              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-1798545321638-139','c-1798545382911-289')" title="Удалить">🗑️</button>
             </div></div></div><div><div class="tree-sec-head">
-        <span class="tree-name" onclick="scrollToSection('sec-scripts')">⚙️ Основные скрипты</span>
-        <span class="tree-count">6</span>
+        <span class="tree-name" onclick="scrollToSection('sec-1798560807263-253')">📄 Документы для юр лиц</span>
+        <span class="tree-count">1</span>
         <div class="tree-tools">
-          <button onclick="openAddCardFromTree('sec-scripts')" title="Добавить карточку">➕</button>
-          <button onclick="createScenarioInSection('sec-scripts')" title="Добавить сценарий">🎯</button>
-          <button onclick="renameSection('sec-scripts')" title="Переименовать">✏️</button>
-          <button class="tree-del" onclick="deleteSection(event, 'sec-scripts')" title="Удалить">🗑️</button>
-        </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-scripts','c1')">Заказы до 2024 года, включая 2024</span>
+          <button onclick="openAddCardFromTree('sec-1798560807263-253')" title="Добавить карточку">➕</button>
+          <button onclick="createScenarioInSection('sec-1798560807263-253')" title="Добавить сценарий">🎯</button>
+          <button onclick="renameSection('sec-1798560807263-253')" title="Переименовать">✏️</button>
+          <button class="tree-del" onclick="deleteSection(event, 'sec-1798560807263-253')" title="Удалить">🗑️</button>
+        </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-1798560807263-253','c-1798560910151-273')">Документы для получения заказа если юр лицо работает БЕЗ ПЕЧАТИ</span>
             <div class="tree-tools">
-              <button onclick="openCardEditor('sec-scripts','c1')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-scripts','c1')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-scripts','c-1795899199161')">Обмен и возврат</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-scripts','c-1795899199161')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-scripts','c-1795899199161')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-scripts','c-1795899649792')">Рекламация в ЛК</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-scripts','c-1795899649792')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-scripts','c-1795899649792')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-scripts','c-1795899778060')">Подтверждение в MAX</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-scripts','c-1795899778060')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-scripts','c-1795899778060')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-scripts','c-1795900708092')">Товар на выбор</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-scripts','c-1795900708092')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-scripts','c-1795900708092')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-scripts','c-1795900890427')">Точное время доставки</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-scripts','c-1795900890427')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-scripts','c-1795900890427')" title="Удалить">🗑️</button>
-            </div></div></div></div></div><div class="tree-cat"><div class="tree-cat-head">
-      <span class="tree-name">ДОСТАВКА И УСЛОВИЯ</span>
-      <span class="tree-count">1</span>
-      <div class="tree-tools">
-        <button onclick="addSection('cat-delivery')" title="Добавить раздел">➕</button>
-        <button onclick="renameCategory('cat-delivery')" title="Переименовать">✏️</button>
-        <button class="tree-del" onclick="deleteCategory('cat-delivery')" title="Удалить">🗑️</button>
-      </div></div><div class="tree-sec"><div><div class="tree-sec-head">
-        <span class="tree-name" onclick="scrollToSection('sec-regions')">🚚 Доставка и условия</span>
-        <span class="tree-count">3</span>
-        <div class="tree-tools">
-          <button onclick="openAddCardFromTree('sec-regions')" title="Добавить карточку">➕</button>
-          <button onclick="createScenarioInSection('sec-regions')" title="Добавить сценарий">🎯</button>
-          <button onclick="renameSection('sec-regions')" title="Переименовать">✏️</button>
-          <button class="tree-del" onclick="deleteSection(event, 'sec-regions')" title="Удалить">🗑️</button>
-        </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-regions','c-1798294786950-200')">Вопрос по доставке сторонней ТК</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-regions','c-1798294786950-200')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-regions','c-1798294786950-200')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-regions','c-1798295988337-490')">Ограничения по Весу в магазинах Москвы</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-regions','c-1798295988337-490')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-regions','c-1798295988337-490')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-regions','c-1798298819981-796')">Особенности работы с юр.лицом</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-regions','c-1798298819981-796')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-regions','c-1798298819981-796')" title="Удалить">🗑️</button>
-            </div></div></div></div></div><div class="tree-cat"><div class="tree-cat-head">
-      <span class="tree-name">Программа лояльности</span>
-      <span class="tree-count">1</span>
-      <div class="tree-tools">
-        <button onclick="addSection('cat-1796938640209-373')" title="Добавить раздел">➕</button>
-        <button onclick="renameCategory('cat-1796938640209-373')" title="Переименовать">✏️</button>
-        <button class="tree-del" onclick="deleteCategory('cat-1796938640209-373')" title="Удалить">🗑️</button>
-      </div></div><div class="tree-sec"><div><div class="tree-sec-head">
-        <span class="tree-name" onclick="scrollToSection('sec-1796938657704-477')">📄 Бонусы</span>
-        <span class="tree-count">3</span>
-        <div class="tree-tools">
-          <button onclick="openAddCardFromTree('sec-1796938657704-477')" title="Добавить карточку">➕</button>
-          <button onclick="createScenarioInSection('sec-1796938657704-477')" title="Добавить сценарий">🎯</button>
-          <button onclick="renameSection('sec-1796938657704-477')" title="Переименовать">✏️</button>
-          <button class="tree-del" onclick="deleteSection(event, 'sec-1796938657704-477')" title="Удалить">🗑️</button>
-        </div></div><div class="tree-card"><span class="tree-name" onclick="editBanner('section','sec-1796938657704-477','b-1796938712433-136')">🟧 Баннер: Бонусы можно использовать для …</span>
-            <div class="tree-tools">
-              <button onclick="editBanner('section','sec-1796938657704-477','b-1796938712433-136')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-1796938657704-477','b-1796938712433-136')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-1796938657704-477','c-1796938814337-253')"></span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-1796938657704-477','c-1796938814337-253')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-1796938657704-477','c-1796938814337-253')" title="Удалить">🗑️</button>
-            </div></div><div class="tree-card"><span class="tree-name" onclick="openCardEditor('sec-1796938657704-477','c-1797173158887-569')">ㅤ</span>
-            <div class="tree-tools">
-              <button onclick="openCardEditor('sec-1796938657704-477','c-1797173158887-569')" title="Изменить">✏️</button>
-              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-1796938657704-477','c-1797173158887-569')" title="Удалить">🗑️</button>
+              <button onclick="openCardEditor('sec-1798560807263-253','c-1798560910151-273')" title="Изменить">✏️</button>
+              <button class="tree-del" onclick="deleteSectionItem(event, 'sec-1798560807263-253','c-1798560910151-273')" title="Удалить">🗑️</button>
             </div></div></div></div></div></div>
     <div class="admin-hint">Клик по названию — перейти к блоку, ✏️ — изменить, 🗑️ — удалить. Крестик в шапке только скрывает панель — режим редактирования остаётся.</div>
   </div>
@@ -2880,11 +2621,11 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
       <button type="button" class="btn-close-panel" title="Закрыть" onclick="closeModal('cardEditModal')">×</button>
     </div>
     <label class="cev-label">Размер блока</label>
-    <div class="size-buttons" id="cardSizeButtons" data-selected="M">
+    <div class="size-buttons" id="cardSizeButtons" data-selected="Full">
       <button type="button" class="size-btn" data-size="S" onclick="selectCardSize('S')">S — Компактный</button>
-      <button type="button" class="size-btn active" data-size="M" onclick="selectCardSize('M')">M — Средний</button>
+      <button type="button" class="size-btn" data-size="M" onclick="selectCardSize('M')">M — Средний</button>
       <button type="button" class="size-btn" data-size="L" onclick="selectCardSize('L')">L — Большой</button>
-      <button type="button" class="size-btn" data-size="Full" onclick="selectCardSize('Full')">Full — На всю ширину</button>
+      <button type="button" class="size-btn active" data-size="Full" onclick="selectCardSize('Full')">Full — На всю ширину</button>
     </div>
     <label class="cev-label" for="cardTitleInput">Заголовок</label>
     <input type="text" id="cardTitleInput" class="cev-input" placeholder="Заголовок блока">
@@ -2922,7 +2663,97 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
         <button type="button" class="tb-btn" title="Отменить" onmousedown="event.preventDefault()" onclick="document.execCommand('undo')">↶</button>
         <button type="button" class="tb-btn" title="Повторить" onmousedown="event.preventDefault()" onclick="document.execCommand('redo')">↷</button>
       </div>
-      <div id="cardFullInput" contenteditable="true" data-htmlmode="false" data-saved-html="" style="" data-pvvz-group-bound="1"><div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2b3a4a; background-color: #ffffff; padding: 16px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border-left: 5px solid #99cc33; width: 100%; box-sizing: border-box;">
+      <div id="cardFullInput" contenteditable="true" data-htmlmode="false" data-saved-html="&lt;div style=&quot;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2b3a4a; background-color: #ffffff; padding: 16px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border-left: 5px solid #99cc33; width: 100%; box-sizing: border-box;&quot;&gt;
+
+
+&amp;nbsp; &lt;div style=&quot;display: inline-block; background-color: #eef9d6; color: #4a6b0d; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 6px; margin-bottom: 10px; text-transform: uppercase; line-height: 1.3;&quot;&gt;
+&amp;nbsp; &amp;nbsp; 📌 Памятка: Пакет документов, если клиент работает без печати
+&amp;nbsp; &lt;/div&gt;
+
+
+&amp;nbsp; &lt;p style=&quot;margin: 0 0 14px 0; font-size: 13.5px; line-height: 1.45; color: #5a6b7c;&quot;&gt;
+&amp;nbsp; &amp;nbsp; Запрашивается в заверенных копиях, чтобы подтвердить полномочия подписанта и законное право организации или ИП работать без печати.
+&amp;nbsp; &lt;/p&gt;
+
+
+&amp;nbsp; &lt;div style=&quot;display: flex; flex-wrap: wrap; gap: 12px;&quot;&gt;
+&amp;nbsp; &amp;nbsp;&amp;nbsp;
+&amp;nbsp; &amp;nbsp; &lt;!-- Колонка ООО --&gt;
+&amp;nbsp; &amp;nbsp; &lt;div style=&quot;flex: 1 1 250px; background-color: #f8fbfd; border: 1px solid #dce8f0; border-radius: 8px; padding: 14px; box-sizing: border-box;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;div style=&quot;font-weight: 700; font-size: 14.5px; color: #0095d9; margin-bottom: 10px; border-bottom: 2px solid #0095d9; padding-bottom: 5px;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Для Юридического лица (ООО)
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/div&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;ul style=&quot;margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;Устав ООО&lt;/b&gt; (все страницы с отметкой ФНС — проверяем пункт об отсутствии печати и срок полномочий директора).&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;Лист записи ЕГРЮЛ&lt;/b&gt; или Свидетельство о гос. регистрации (ОГРН).&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;Свидетельство ИНН&lt;/b&gt; (или выписка из ЕГРН о постановке на учет).&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;Решение / Протокол&lt;/b&gt; о назначении Генерального директора + &lt;b&gt;Приказ&lt;/b&gt; о вступлении в должность.&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;Свежая выписка из ЕГРЮЛ&lt;/b&gt; (не старше 30 дней).&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li&gt;&lt;b&gt;Информационное письмо&lt;/b&gt; о том, что компания работает без печати.&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/ul&gt;
+&amp;nbsp; &amp;nbsp; &lt;/div&gt;
+
+
+&amp;nbsp; &amp;nbsp; &lt;!-- Колонка ИП --&gt;
+&amp;nbsp; &amp;nbsp; &lt;div style=&quot;flex: 1 1 250px; background-color: #f8fbfd; border: 1px solid #dce8f0; border-radius: 8px; padding: 14px; box-sizing: border-box;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;div style=&quot;font-weight: 700; font-size: 14.5px; color: #0095d9; margin-bottom: 10px; border-bottom: 2px solid #0095d9; padding-bottom: 5px;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Для Индивидуального предпринимателя (ИП)
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/div&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;div style=&quot;background-color: #fff9e6; border-left: 3px solid #f0b400; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; color: #664d03; border-radius: 4px; margin-bottom: 10px;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; У ИП по закону нет Устава — запрашиваются регистрационные документы:
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/div&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;ul style=&quot;margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;Лист записи ЕГРИП&lt;/b&gt; (форма Р60009) или Свидетельство ОГРНИП.&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;Свидетельство ИНН&lt;/b&gt; (или выписка из ЕГРН).&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;Свежая выписка из ЕГРИП&lt;/b&gt; (не старше 30 дней).&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li&gt;&lt;b&gt;Уведомление о работе без печати&lt;/b&gt; (в свободной форме за подписью ИП).&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/ul&gt;
+&amp;nbsp; &amp;nbsp; &lt;/div&gt;
+
+
+&amp;nbsp; &lt;/div&gt;
+
+
+&amp;nbsp; &lt;!-- Важное примечание --&gt;
+&amp;nbsp; &lt;div style=&quot;margin-top: 12px; font-size: 13px; line-height: 1.45; color: #2b3a4a; background-color: #f0f8ff; padding: 10px 12px; border-radius: 6px; border-left: 3px solid #0095d9;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &lt;b&gt;Важно:&lt;/b&gt; Все бумажные копии от контрагента без печати должны быть заверены от руки: надпись &lt;i&gt;«Копия верна»&lt;/i&gt;, должность, личная подпись руководителя/ИП, расшифровка подписи и дата.
+&amp;nbsp; &lt;/div&gt;
+
+
+&amp;nbsp; &lt;!-- Всплывающий / раскрывающийся блок --&gt;
+&amp;nbsp; &lt;details style=&quot;margin-top: 14px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &lt;summary style=&quot;cursor: pointer; font-size: 13.5px; font-weight: 600; color: #0284c7; outline: none;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; 📄 Особенности работы с юр. лицами (ЭДО, оплата, возвраты)
+&amp;nbsp; &amp;nbsp; &lt;/summary&gt;
+&amp;nbsp; &amp;nbsp; &lt;div style=&quot;margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 13.5px; line-height: 1.5; color: #334155;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;ul style=&quot;margin: 0; padding-left: 18px;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;ЭДО (Контур.Диадок / СБИС):&lt;/b&gt; если клиент работает по ЭДО, бумажные копии уставных документов и печать не требуются — УПД и доверенность (МЧД) подписываются квалифицированной электронной подписью (КЭП).&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;Оплата корпоративной картой:&lt;/b&gt; приравнивается к безналичному расчету юрлица; для получения товара также нужна доверенность или печать организации.&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;li style=&quot;margin-bottom: 6px;&quot;&gt;&lt;b&gt;Возврат денежных средств:&lt;/b&gt; осуществляется только на расчетный счет организации/ИП по официальному письму на возврат с подписью руководителя (и печатью, если компания работает с ней).&lt;/li&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/ul&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;div style=&quot;margin-top: 8px; font-size: 12.5px; color: #64748b;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Полный регламент находится в разделе: &lt;b&gt;База знаний ➔ Доставка и условия ➔ Особенности работы с юр.лицом&lt;/b&gt;.
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/div&gt;
+&amp;nbsp; &amp;nbsp; &lt;/div&gt;
+&amp;nbsp; &lt;/details&gt;
+
+
+
+&lt;div style=&quot;margin-top: 14px;&quot;&gt;
+&amp;nbsp;
+&amp;nbsp; &amp;nbsp;
+&amp;nbsp; &amp;nbsp; &amp;nbsp;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;
+&amp;nbsp; &amp;nbsp; &amp;nbsp;
+&amp;nbsp; &amp;nbsp;
+&amp;nbsp; &lt;table style=&quot;border-collapse: separate; border-spacing: 0;&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 14px;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;a href=&quot;https://gitverse.site&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;color: #0284c7 !important; text-decoration: none !important; font-size: 13px; font-weight: 500; display: block;&quot;&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;span style=&quot;color: #0284c7; text-decoration: none;&quot;&gt;▶ 📄 Особенности работы с юр. лицами&lt;/span&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/a&gt;
+&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;/div&gt;
+
+&lt;/div&gt;" style="" data-pvvz-group-bound="1"><div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #2b3a4a; background-color: #ffffff; padding: 16px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border-left: 5px solid #99cc33; width: 100%; box-sizing: border-box;">
 
 
 &nbsp; <div style="display: inline-block; background-color: #eef9d6; color: #4a6b0d; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 6px; margin-bottom: 10px; text-transform: uppercase; line-height: 1.3;">
@@ -2979,21 +2810,38 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
 &nbsp; </div>
 
 
-&nbsp; <!-- Компактная кнопка перехода -->
-&nbsp; <div style="margin-top: 14px;">
-&nbsp; &nbsp; 
-&nbsp; &nbsp; &nbsp; 
-&nbsp; &nbsp; &nbsp; &nbsp; 
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 
-&nbsp; &nbsp; &nbsp; &nbsp; 
-&nbsp; &nbsp; &nbsp; 
-&nbsp; &nbsp; <table style="border-collapse: separate; border-spacing: 0;"><tbody><tr><td style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 14px;">
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="https://neko-0.gitverse.site/wiki-neko-ru/#sec-1798560807263-253:~:text=INFO-,%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D1%81%20%D1%8E%D1%80.%D0%BB%D0%B8%D1%86%D0%BE%D0%BC,-1" target="_blank" rel="noopener noreferrer" style="color: #0284c7 !important; text-decoration: none !important; font-size: 13px; font-weight: 500; display: block;">
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #0284c7; text-decoration: none;">▶ 📄 Особенности работы с юр. лицами</span>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </a>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </td></tr></tbody></table>
-&nbsp; </div>
+&nbsp; <!-- Всплывающий / раскрывающийся блок -->
+&nbsp; <details style="margin-top: 14px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
+&nbsp; &nbsp; <summary style="cursor: pointer; font-size: 13.5px; font-weight: 600; color: #0284c7; outline: none;">
+&nbsp; &nbsp; &nbsp; 📄 Особенности работы с юр. лицами (ЭДО, оплата, возвраты)
+&nbsp; &nbsp; </summary>
+&nbsp; &nbsp; <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 13.5px; line-height: 1.5; color: #334155;">
+&nbsp; &nbsp; &nbsp; <ul style="margin: 0; padding-left: 18px;">
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>ЭДО (Контур.Диадок / СБИС):</b> если клиент работает по ЭДО, бумажные копии уставных документов и печать не требуются — УПД и доверенность (МЧД) подписываются квалифицированной электронной подписью (КЭП).</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Оплата корпоративной картой:</b> приравнивается к безналичному расчету юрлица; для получения товара также нужна доверенность или печать организации.</li>
+&nbsp; &nbsp; &nbsp; &nbsp; <li style="margin-bottom: 6px;"><b>Возврат денежных средств:</b> осуществляется только на расчетный счет организации/ИП по официальному письму на возврат с подписью руководителя (и печатью, если компания работает с ней).</li>
+&nbsp; &nbsp; &nbsp; </ul>
+&nbsp; &nbsp; &nbsp; <div style="margin-top: 8px; font-size: 12.5px; color: #64748b;">
+&nbsp; &nbsp; &nbsp; &nbsp; Полный регламент находится в разделе: <b>База знаний ➔ Доставка и условия ➔ Особенности работы с юр.лицом</b>.
+&nbsp; &nbsp; &nbsp; </div>
+&nbsp; &nbsp; </div>
+&nbsp; </details>
 
+
+
+<div style="margin-top: 14px;">
+&nbsp;
+&nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp;
+&nbsp; <table style="border-collapse: separate; border-spacing: 0;"><tbody><tr><td style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 14px;">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="font-size: 13px; font-weight: 500; display: block; color: rgb(2, 132, 199) !important; text-decoration: none !important;"><a href="https://gitverse.site" target="_blank" rel="noopener noreferrer">
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </a><span style="color: #0284c7; text-decoration: none;"><a href="https://gitverse.site" target="_blank" rel="noopener noreferrer">▶ 📄 </a><a href="https://neko-0.gitverse.site/wiki-neko-ru/#sec-1798560807263-253:~:text=INFO-,%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D1%81%20%D1%8E%D1%80.%D0%BB%D0%B8%D1%86%D0%BE%D0%BC,-1">Особенности работы с юр. лицами</a></span>
+</span><a href="https://gitverse.site" target="_blank" rel="noopener noreferrer"><span style="font-size: 13px; font-weight: 500; display: block; color: rgb(2, 132, 199) !important; text-decoration: none !important;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </span></a>
+&nbsp; &nbsp; &nbsp; &nbsp; </td></tr></tbody></table>
+</div>
 
 </div></div>
     </div>
@@ -3026,7 +2874,7 @@ body.edit-mode .section-layout-toggle { display:inline-flex; }
 </div>
 
 <div class="emoji-picker-panel" id="emojiPickerPanel" style="top: 266.375px; left: -48px;"><button type="button">😀</button><button type="button">😃</button><button type="button">😄</button><button type="button">😁</button><button type="button">😆</button><button type="button">😅</button><button type="button">😂</button><button type="button">🤣</button><button type="button">😊</button><button type="button">😇</button><button type="button">🙂</button><button type="button">🙃</button><button type="button">😉</button><button type="button">😌</button><button type="button">😍</button><button type="button">🥰</button><button type="button">😘</button><button type="button">😗</button><button type="button">😙</button><button type="button">😚</button><button type="button">😋</button><button type="button">😛</button><button type="button">😝</button><button type="button">😜</button><button type="button">🤪</button><button type="button">🤨</button><button type="button">🧐</button><button type="button">🤓</button><button type="button">😎</button><button type="button">🤩</button><button type="button">🥳</button><button type="button">😏</button><button type="button">😒</button><button type="button">😞</button><button type="button">😔</button><button type="button">😟</button><button type="button">😕</button><button type="button">🙁</button><button type="button">☹️</button><button type="button">😣</button><button type="button">😖</button><button type="button">😫</button><button type="button">😩</button><button type="button">🥺</button><button type="button">😢</button><button type="button">😭</button><button type="button">😤</button><button type="button">😠</button><button type="button">😡</button><button type="button">🤬</button><button type="button">🤯</button><button type="button">😳</button><button type="button">🥵</button><button type="button">🥶</button><button type="button">😱</button><button type="button">😨</button><button type="button">😰</button><button type="button">😥</button><button type="button">😓</button><button type="button">🤗</button><button type="button">🤔</button><button type="button">🤭</button><button type="button">🤫</button><button type="button">🤥</button><button type="button">😶</button><button type="button">😐</button><button type="button">😑</button><button type="button">😬</button><button type="button">🙄</button><button type="button">😯</button><button type="button">😦</button><button type="button">😧</button><button type="button">😮</button><button type="button">😲</button><button type="button">🥱</button><button type="button">😴</button><button type="button">🤤</button><button type="button">😪</button><button type="button">😵</button><button type="button">🤐</button><button type="button">🥴</button><button type="button">🤢</button><button type="button">🤮</button><button type="button">🤧</button><button type="button">😷</button><button type="button">🤒</button><button type="button">🤕</button><button type="button">🤑</button><button type="button">🤠</button><button type="button">😈</button><button type="button">👿</button><button type="button">👹</button><button type="button">👺</button><button type="button">🤡</button><button type="button">💩</button><button type="button">👻</button><button type="button">💀</button><button type="button">☠️</button><button type="button">👽</button><button type="button">👾</button><button type="button">🤖</button><button type="button">🎃</button><button type="button">😺</button><button type="button">😸</button><button type="button">😹</button><button type="button">😻</button><button type="button">😼</button><button type="button">😽</button><button type="button">🙀</button><button type="button">😿</button><button type="button">😾</button><button type="button">👋</button><button type="button">🤚</button><button type="button">🖐</button><button type="button">✋</button><button type="button">🖖</button><button type="button">👌</button><button type="button">🤏</button><button type="button">✌️</button><button type="button">🤞</button><button type="button">🤟</button><button type="button">🤘</button><button type="button">🤙</button><button type="button">👈</button><button type="button">👉</button><button type="button">👆</button><button type="button">🖕</button><button type="button">👇</button><button type="button">☝️</button><button type="button">👍</button><button type="button">👎</button><button type="button">✊</button><button type="button">👊</button><button type="button">🤛</button><button type="button">🤜</button><button type="button">👏</button><button type="button">🙌</button><button type="button">👐</button><button type="button">🤲</button><button type="button">🤝</button><button type="button">🙏</button><button type="button">✍️</button><button type="button">💅</button><button type="button">🤳</button><button type="button">💪</button><button type="button">🦾</button><button type="button">🦿</button><button type="button">🦵</button><button type="button">🦶</button><button type="button">👂</button><button type="button">🦻</button><button type="button">👃</button><button type="button">🧠</button><button type="button">🦷</button><button type="button">🦴</button><button type="button">👀</button><button type="button">👁</button><button type="button">👅</button><button type="button">👄</button><button type="button">💋</button><button type="button">🩸</button><button type="button">❤️</button><button type="button">🧡</button><button type="button">💛</button><button type="button">💚</button><button type="button">💙</button><button type="button">💜</button><button type="button">🖤</button><button type="button">🤍</button><button type="button">🤎</button><button type="button">💔</button><button type="button">❣️</button><button type="button">💕</button><button type="button">💞</button><button type="button">💓</button><button type="button">💗</button><button type="button">💖</button><button type="button">💘</button><button type="button">💝</button><button type="button">💟</button><button type="button">☮️</button><button type="button">✝️</button><button type="button">☪️</button><button type="button">🕉</button><button type="button">☸️</button><button type="button">✡️</button><button type="button">🔯</button><button type="button">🕎</button><button type="button">☯️</button><button type="button">☦️</button><button type="button">🛐</button><button type="button">⛎</button><button type="button">♈</button><button type="button">♉</button><button type="button">♊</button><button type="button">♋</button><button type="button">♌</button><button type="button">♍</button><button type="button">♎</button><button type="button">♏</button><button type="button">♐</button><button type="button">♑</button><button type="button">♒</button><button type="button">♓</button><button type="button">🆔</button><button type="button">⚛️</button><button type="button">🉑</button><button type="button">☢️</button><button type="button">☣️</button><button type="button">📴</button><button type="button">📳</button><button type="button">🈶</button><button type="button">🈚</button><button type="button">🈸</button><button type="button">🈺</button><button type="button">🈷️</button><button type="button">✴️</button><button type="button">🆚</button><button type="button">💮</button><button type="button">🉐</button><button type="button">㊙️</button><button type="button">㊗️</button><button type="button">🈴</button><button type="button">🈵</button><button type="button">🈹</button><button type="button">🈲</button><button type="button">🅰️</button><button type="button">🅱️</button><button type="button">🆎</button><button type="button">🆑</button><button type="button">🅾️</button><button type="button">🆘</button><button type="button">❌</button><button type="button">⭕</button><button type="button">🛑</button><button type="button">⛔</button><button type="button">📛</button><button type="button">🚫</button><button type="button">💯</button><button type="button">💢</button><button type="button">♨️</button><button type="button">🚷</button><button type="button">🚯</button><button type="button">🚳</button><button type="button">🚱</button><button type="button">🔞</button><button type="button">📵</button><button type="button">🚭</button><button type="button">❗</button><button type="button">❕</button><button type="button">❓</button><button type="button">❔</button><button type="button">‼️</button><button type="button">⁉️</button><button type="button">🔅</button><button type="button">🔆</button><button type="button">〽️</button><button type="button">⚠️</button><button type="button">🚸</button><button type="button">🔱</button><button type="button">⚜️</button><button type="button">🔰</button><button type="button">♻️</button><button type="button">✅</button><button type="button">🈯</button><button type="button">💹</button><button type="button">❇️</button><button type="button">✳️</button><button type="button">❎</button><button type="button">🌐</button><button type="button">💠</button><button type="button">Ⓜ️</button><button type="button">🌀</button><button type="button">💤</button><button type="button">🏧</button><button type="button">🚾</button><button type="button">♿</button><button type="button">🅿️</button><button type="button">🛗</button><button type="button">🈳</button><button type="button">🈂️</button><button type="button">🛂</button><button type="button">🛃</button><button type="button">🛄</button><button type="button">🛅</button><button type="button">🚹</button><button type="button">🚺</button><button type="button">🚼</button><button type="button">🚻</button><button type="button">🚮</button><button type="button">🎦</button><button type="button">📶</button><button type="button">🈁</button><button type="button">🔣</button><button type="button">ℹ️</button><button type="button">🔤</button><button type="button">🔡</button><button type="button">🔠</button><button type="button">🆖</button><button type="button">🆗</button><button type="button">🆙</button><button type="button">🆒</button><button type="button">🆕</button><button type="button">🆓</button><button type="button">0️⃣</button><button type="button">1️⃣</button><button type="button">2️⃣</button><button type="button">3️⃣</button><button type="button">4️⃣</button><button type="button">5️⃣</button><button type="button">6️⃣</button><button type="button">7️⃣</button><button type="button">8️⃣</button><button type="button">9️⃣</button><button type="button">🔟</button><button type="button">🔢</button><button type="button">#️⃣</button><button type="button">*️⃣</button><button type="button">⏏️</button><button type="button">▶️</button><button type="button">⏸</button><button type="button">⏯</button><button type="button">⏹</button><button type="button">⏺</button><button type="button">⏭</button><button type="button">⏮</button><button type="button">⏩</button><button type="button">⏪</button><button type="button">⏫</button><button type="button">⏬</button><button type="button">◀️</button><button type="button">🔼</button><button type="button">🔽</button><button type="button">➡️</button><button type="button">⬅️</button><button type="button">⬆️</button><button type="button">⬇️</button><button type="button">↗️</button><button type="button">↘️</button><button type="button">↙️</button><button type="button">↖️</button><button type="button">↕️</button><button type="button">↔️</button><button type="button">↩️</button><button type="button">↪️</button><button type="button">⤴️</button><button type="button">⤵️</button><button type="button">🔀</button><button type="button">🔁</button><button type="button">🔂</button><button type="button">🔄</button><button type="button">🔃</button><button type="button">🎵</button><button type="button">🎶</button><button type="button">➕</button><button type="button">➖</button><button type="button">➗</button><button type="button">✖️</button><button type="button">♾</button><button type="button">💲</button><button type="button">💱</button><button type="button">™️</button><button type="button">©️</button><button type="button">®️</button><button type="button">👁️‍🗨️</button><button type="button">🔚</button><button type="button">🔙</button><button type="button">🔛</button><button type="button">🔝</button><button type="button">🔜</button><button type="button">〰️</button><button type="button">➰</button><button type="button">➿</button><button type="button">✔️</button><button type="button">☑️</button><button type="button">🔘</button><button type="button">🔴</button><button type="button">🟠</button><button type="button">🟡</button><button type="button">🟢</button><button type="button">🔵</button><button type="button">🟣</button><button type="button">⚫</button><button type="button">⚪</button><button type="button">🟤</button><button type="button">🔺</button><button type="button">🔻</button><button type="button">🔸</button><button type="button">🔹</button><button type="button">🔶</button><button type="button">🔷</button><button type="button">🔳</button><button type="button">🔲</button><button type="button">▪️</button><button type="button">▫️</button><button type="button">◾</button><button type="button">◽</button><button type="button">◼️</button><button type="button">◻️</button><button type="button">🟥</button><button type="button">🟧</button><button type="button">🟨</button><button type="button">🟩</button><button type="button">🟦</button><button type="button">🟪</button><button type="button">⬛</button><button type="button">⬜</button><button type="button">🟫</button><button type="button">🔈</button><button type="button">🔇</button><button type="button">🔉</button><button type="button">🔊</button><button type="button">🔔</button><button type="button">🔕</button><button type="button">📣</button><button type="button">📢</button><button type="button">💬</button><button type="button">💭</button><button type="button">🗯</button><button type="button">♠️</button><button type="button">♣️</button><button type="button">♥️</button><button type="button">♦️</button><button type="button">🃏</button><button type="button">🎴</button><button type="button">🀄</button><button type="button">🕐</button><button type="button">🕑</button><button type="button">🕒</button><button type="button">🕓</button><button type="button">🕔</button><button type="button">🕕</button><button type="button">🕖</button><button type="button">🕗</button><button type="button">🕘</button><button type="button">🕙</button><button type="button">🕚</button><button type="button">🕛</button><button type="button">🕜</button><button type="button">🕝</button><button type="button">🕞</button><button type="button">🕟</button><button type="button">🕠</button><button type="button">🕡</button><button type="button">🕢</button><button type="button">🕣</button><button type="button">🕤</button><button type="button">🕥</button><button type="button">🕦</button><button type="button">🕧</button></div>
-<div class="toast" id="toast">✅ Сохранено!</div>
+<div class="toast" id="toast">Сохранено</div>
 <div class="img-zoom-overlay" id="imgZoomOverlay" style="display: none;"><img id="imgZoomImg" src="" alt=""></div>
 
 <div id="loginModal" class="modal-overlay">
